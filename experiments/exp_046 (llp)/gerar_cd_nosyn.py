@@ -29,7 +29,8 @@ from scipy.stats import friedmanchisquare, studentized_range
 # ============================================================
 
 CSV_PATHS = ["results_llp_vs_quantification.csv", "results_sota_nn.csv",
-             "results_nosyn_smq_rerun.csv", "results_nosyn.csv"]
+             "results_nosyn_smq_rerun.csv", "results_nosyn.csv",
+             "results_llp_dys_emq.csv"]
 OS_DIR = "cd_nosyn"
 METRIC = "ae_mean"
 BAG_SIZES = [5, 10, 30, 100]
@@ -69,6 +70,7 @@ label_map = {
     "smq_llp_et": "SMQ-LLP-ET", "smq_llp_gbr": "SMQ-LLP-GBR",
     "nosyn_llp_rf": "NoSyn-LLP-RF", "nosyn_llp_et": "NoSyn-LLP-ET",
     "nosyn_llp_gbr": "NoSyn-LLP-GBR",
+    "LLP_EPRM_DyS": "EPRM-DyS", "LLP_EPRM_EMQ": "EPRM-EMQ",
 }
 
 

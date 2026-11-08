@@ -25,7 +25,8 @@ from scipy.stats import wilcoxon
 from statsmodels.stats.multitest import multipletests
 
 CSV_PATHS = ["results_llp_vs_quantification.csv", "results_sota_nn.csv",
-             "results_nosyn_smq_rerun.csv", "results_nosyn.csv"]
+             "results_nosyn_smq_rerun.csv", "results_nosyn.csv",
+             "results_llp_dys_emq.csv"]
 METRIC = "ae_mean"
 BAG_SIZES = [5, 10, 30, 100]
 REGIMES = ["iid", "hier"]

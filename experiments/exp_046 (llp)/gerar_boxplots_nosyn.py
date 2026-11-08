@@ -30,7 +30,8 @@ import seaborn as sns
 # ============================================================
 
 CSV_PATHS = ["results_llp_vs_quantification.csv", "results_sota_nn.csv",
-             "results_nosyn_smq_rerun.csv", "results_nosyn.csv"]
+             "results_nosyn_smq_rerun.csv", "results_nosyn.csv",
+             "results_llp_dys_emq.csv"]
 OS_DIR = "boxplots_nosyn"
 METRIC = "ae_mean"
 BAG_SIZES = [5, 10, 30, 100]
@@ -91,6 +92,7 @@ label_map = {
     "smq_llp_et": _sub("SMQ\\text{-}LLP", "ET"), "smq_llp_gbr": _sub("SMQ\\text{-}LLP", "GBR"),
     "nosyn_llp_rf": _sub("NoSyn\\text{-}LLP", "RF"), "nosyn_llp_et": _sub("NoSyn\\text{-}LLP", "ET"),
     "nosyn_llp_gbr": _sub("NoSyn\\text{-}LLP", "GBR"),
+    "LLP_EPRM_DyS": _sub("DyS", "EPRM"), "LLP_EPRM_EMQ": _sub("EMQ", "EPRM"),
 }
 
 oraculo = df_master[df_master["grupo"] == "oraculo"].copy()

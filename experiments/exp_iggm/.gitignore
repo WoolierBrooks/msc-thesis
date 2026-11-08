@@ -1,0 +1,6 @@
+# O sweep roda indefinidamente e grava ~600 MB/dia de PDBs aqui.
+# Os resultados que importam (designs.jsonl, scores.jsonl, ranking.csv)
+# ficam versionados; as estruturas brutas, não.
+sweep/runs/
+sweep/conformers/
+__pycache__/

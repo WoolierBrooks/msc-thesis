@@ -1,0 +1,1035 @@
+
+===== results_mf2_binario_rf.csv
+datasets: 30 | repetições: 15 | modelos: 290
+Salvo: boxplots_binario_rf/rank_boxplot_todos.png (30 datasets, 290 modelos)
+Ranking — Binary, RF base classifier — all methods
+  1. nosyn_gbr__emq2                | Median Rank =   4.50 | Mean Rank =  18.33 | Mean AE = 0.034660
+  2. nosyn_rf__emq2                 | Median Rank =   4.50 | Mean Rank =  18.07 | Mean AE = 0.034459
+  3. nosyn_et__emq2                 | Median Rank =   4.50 | Mean Rank =  27.17 | Mean AE = 0.034786
+  4. nosyn_et__mqd_emq2             | Median Rank =   6.50 | Mean Rank =  13.33 | Mean AE = 0.034129
+  5. smq_et__mqd_emq2               | Median Rank =   8.00 | Mean Rank =  13.70 | Mean AE = 0.034192
+  6. nosyn_rf__mqd_emq2             | Median Rank =  10.00 | Mean Rank =  20.60 | Mean AE = 0.034772
+  7. smq_rf__mqd_emq2               | Median Rank =  11.50 | Mean Rank =  20.80 | Mean AE = 0.034817
+  8. nosyn_rf__quant_kde            | Median Rank =  27.00 | Mean Rank =  38.77 | Mean AE = 0.037841
+  9. nosyn_et__quant_kde            | Median Rank =  30.00 | Mean Rank =  37.60 | Mean AE = 0.037276
+ 10. smq_et__quant_kde              | Median Rank =  31.00 | Mean Rank =  38.40 | Mean AE = 0.037302
+ 11. nosyn_et__quant_ecdf           | Median Rank =  34.50 | Mean Rank =  45.30 | Mean AE = 0.037470
+ 12. nosyn_et__mqd_kde              | Median Rank =  35.50 | Mean Rank =  43.17 | Mean AE = 0.036006
+ 13. nosyn_et__completo             | Median Rank =  35.50 | Mean Rank =  42.70 | Mean AE = 0.035824
+ 14. smq_rf__quant_kde              | Median Rank =  36.00 | Mean Rank =  46.10 | Mean AE = 0.037988
+ 15. nosyn_et__mqd_rank             | Median Rank =  36.50 | Mean Rank =  42.30 | Mean AE = 0.035540
+ 16. nosyn_rf__quant_boot           | Median Rank =  36.50 | Mean Rank =  57.20 | Mean AE = 0.038819
+ 17. smq_rf__quant_boot             | Median Rank =  37.00 | Mean Rank =  57.07 | Mean AE = 0.038798
+ 18. smq_et__mqd_rank               | Median Rank =  38.00 | Mean Rank =  47.10 | Mean AE = 0.035631
+ 19. smq_et__completo               | Median Rank =  40.00 | Mean Rank =  43.83 | Mean AE = 0.035845
+ 20. nosyn_et__quant_qua            | Median Rank =  40.00 | Mean Rank =  43.93 | Mean AE = 0.037347
+ 21. nosyn_rf__quant                | Median Rank =  41.00 | Mean Rank =  57.57 | Mean AE = 0.038866
+ 22. smq_et__mqd_kde                | Median Rank =  43.00 | Mean Rank =  48.03 | Mean AE = 0.036126
+ 23. smq_rf__quant_shape            | Median Rank =  43.50 | Mean Rank =  54.23 | Mean AE = 0.038682
+ 24. nosyn_et__quant_shape          | Median Rank =  44.50 | Mean Rank =  50.60 | Mean AE = 0.038103
+ 25. nosyn_rf__quant_shape          | Median Rank =  45.00 | Mean Rank =  53.17 | Mean AE = 0.038653
+ 26. nosyn_rf__quant_qua            | Median Rank =  45.50 | Mean Rank =  50.63 | Mean AE = 0.038230
+ 27. nosyn_et__quant_boot           | Median Rank =  46.00 | Mean Rank =  65.67 | Mean AE = 0.038739
+ 28. smq_et__quant_qua              | Median Rank =  46.50 | Mean Rank =  47.77 | Mean AE = 0.037458
+ 29. nosyn_et__mqd_ecdf             | Median Rank =  46.50 | Mean Rank =  51.97 | Mean AE = 0.035999
+ 30. nosyn_et__mqd_quant            | Median Rank =  47.00 | Mean Rank =  46.00 | Mean AE = 0.037295
+ 31. smq_rf__quant_qua              | Median Rank =  47.50 | Mean Rank =  54.27 | Mean AE = 0.038303
+ 32. smq_et__quant_shape            | Median Rank =  48.50 | Mean Rank =  52.33 | Mean AE = 0.038177
+ 33. smq_et__mqd_quant              | Median Rank =  49.50 | Mean Rank =  48.80 | Mean AE = 0.037367
+ 34. nosyn_et__mqd_shape            | Median Rank =  50.00 | Mean Rank =  58.27 | Mean AE = 0.036868
+ 35. smq_et__quant_boot             | Median Rank =  50.50 | Mean Rank =  65.70 | Mean AE = 0.038709
+ 36. nosyn_et__quant_logit          | Median Rank =  51.50 | Mean Rank =  57.97 | Mean AE = 0.037784
+ 37. nosyn_et__quant                | Median Rank =  52.00 | Mean Rank =  66.23 | Mean AE = 0.038801
+ 38. smq_et__mqd_ecdf               | Median Rank =  52.50 | Mean Rank =  57.83 | Mean AE = 0.036140
+ 39. smq_et__mqd_shape              | Median Rank =  52.50 | Mean Rank =  62.20 | Mean AE = 0.036946
+ 40. nosyn_rf__quant_ecdf           | Median Rank =  52.50 | Mean Rank =  59.90 | Mean AE = 0.038192
+ 41. nosyn_rf__mqd_quant            | Median Rank =  54.00 | Mean Rank =  63.20 | Mean AE = 0.038432
+ 42. nosyn_rf__quant_mix            | Median Rank =  54.00 | Mean Rank =  64.97 | Mean AE = 0.038745
+ 43. nosyn_gbr__quant_boot          | Median Rank =  55.00 | Mean Rank =  63.80 | Mean AE = 0.038944
+ 44. nosyn_gbr__mqd_emq2            | Median Rank =  55.50 | Mean Rank =  63.07 | Mean AE = 0.037811
+ 45. smq_rf__mqd_quant              | Median Rank =  55.50 | Mean Rank =  64.73 | Mean AE = 0.038447
+ 46. smq_gbr__mqd_emq2              | Median Rank =  56.00 | Mean Rank =  67.23 | Mean AE = 0.037909
+ 47. smq_rf__mqd_rank               | Median Rank =  57.00 | Mean Rank =  65.97 | Mean AE = 0.035892
+ 48. smq_gbr__quant_boot            | Median Rank =  57.00 | Mean Rank =  66.97 | Mean AE = 0.039000
+ 49. nosyn_rf__mqd_rank             | Median Rank =  58.00 | Mean Rank =  65.30 | Mean AE = 0.035877
+ 50. smq_et__quant_logit            | Median Rank =  59.50 | Mean Rank =  61.10 | Mean AE = 0.037818
+ 51. nosyn_et__mom_qua              | Median Rank =  59.50 | Mean Rank =  68.93 | Mean AE = 0.036755
+ 52. nosyn_et__quant_mix            | Median Rank =  61.00 | Mean Rank =  68.03 | Mean AE = 0.038539
+ 53. smq_rf__quant_mix              | Median Rank =  61.50 | Mean Rank =  70.93 | Mean AE = 0.038936
+ 54. smq_et__mom_qua                | Median Rank =  62.00 | Mean Rank =  73.40 | Mean AE = 0.036809
+ 55. nosyn_rf__quant_logit          | Median Rank =  63.50 | Mean Rank =  67.20 | Mean AE = 0.038509
+ 56. nosyn_et__mom_qua_dec          | Median Rank =  64.00 | Mean Rank =  68.33 | Mean AE = 0.036807
+ 57. nosyn_gbr__quant               | Median Rank =  65.50 | Mean Rank =  67.63 | Mean AE = 0.039152
+ 58. nosyn_et__mqd_mix              | Median Rank =  65.50 | Mean Rank =  67.77 | Mean AE = 0.036721
+ 59. nosyn_et__mqd_logit            | Median Rank =  66.50 | Mean Rank =  66.10 | Mean AE = 0.036318
+ 60. smq_rf__quant_logit            | Median Rank =  69.00 | Mean Rank =  70.90 | Mean AE = 0.038603
+ 61. smq_et__mqd_logit              | Median Rank =  69.00 | Mean Rank =  69.87 | Mean AE = 0.036457
+ 62. smq_et__mqd_mix                | Median Rank =  70.00 | Mean Rank =  74.17 | Mean AE = 0.036840
+ 63. smq_et__quant_mix              | Median Rank =  70.50 | Mean Rank =  71.40 | Mean AE = 0.038656
+ 64. nosyn_rf__mqd_ecdf             | Median Rank =  73.50 | Mean Rank =  78.43 | Mean AE = 0.036289
+ 65. nosyn_rf__mqd_kde              | Median Rank =  74.00 | Mean Rank =  70.10 | Mean AE = 0.036502
+ 66. smq_rf__mqd_kde                | Median Rank =  74.00 | Mean Rank =  72.43 | Mean AE = 0.036538
+ 67. nosyn_gbr__quant_logit         | Median Rank =  74.00 | Mean Rank =  83.63 | Mean AE = 0.039124
+ 68. nosyn_rf__completo             | Median Rank =  74.50 | Mean Rank =  71.80 | Mean AE = 0.036487
+ 69. smq_et__mom_qua_dec            | Median Rank =  74.50 | Mean Rank =  73.77 | Mean AE = 0.036943
+ 70. smq_rf__mqd_ecdf               | Median Rank =  75.00 | Mean Rank =  78.03 | Mean AE = 0.036292
+ 71. smq_rf__completo               | Median Rank =  75.50 | Mean Rank =  73.60 | Mean AE = 0.036527
+ 72. nosyn_gbr__quant_ecdf          | Median Rank =  76.50 | Mean Rank =  71.87 | Mean AE = 0.038480
+ 73. nosyn_gbr__quant_kde           | Median Rank =  77.50 | Mean Rank =  78.60 | Mean AE = 0.039037
+ 74. smq_gbr__quant_logit           | Median Rank =  79.50 | Mean Rank =  83.50 | Mean AE = 0.039171
+ 75. smq_gbr__quant_mix             | Median Rank =  80.50 | Mean Rank =  82.10 | Mean AE = 0.039364
+ 76. nosyn_rf__mqd_shape            | Median Rank =  82.00 | Mean Rank =  83.83 | Mean AE = 0.037194
+ 77. nosyn_gbr__quant_qua           | Median Rank =  85.00 | Mean Rank =  81.80 | Mean AE = 0.039720
+ 78. smq_rf__mqd_shape              | Median Rank =  88.00 | Mean Rank =  86.50 | Mean AE = 0.037223
+ 79. smq_gbr__quant_kde             | Median Rank =  89.50 | Mean Rank =  84.23 | Mean AE = 0.039226
+ 80. smq_rf__mqd_logit              | Median Rank =  90.50 | Mean Rank =  89.60 | Mean AE = 0.036971
+ 81. nosyn_gbr__quant_shape         | Median Rank =  90.50 | Mean Rank =  90.77 | Mean AE = 0.040156
+ 82. smq_et__intr_quants            | Median Rank =  91.00 | Mean Rank =  96.87 | Mean AE = 0.042813
+ 83. smq_gbr__mqd_quant             | Median Rank =  91.50 | Mean Rank =  96.37 | Mean AE = 0.039929
+ 84. smq_rf__mom_qua_dec            | Median Rank =  91.50 | Mean Rank =  89.87 | Mean AE = 0.037081
+ 85. nosyn_rf__mom_qua              | Median Rank =  92.50 | Mean Rank =  86.70 | Mean AE = 0.036885
+ 86. nosyn_et__mqd_quants_shape     | Median Rank =  94.00 | Mean Rank = 102.20 | Mean AE = 0.043224
+ 87. nosyn_rf__mqd_logit            | Median Rank =  94.00 | Mean Rank =  88.87 | Mean AE = 0.036956
+ 88. nosyn_rf__mom_qua_dec          | Median Rank =  94.00 | Mean Rank =  88.23 | Mean AE = 0.037053
+ 89. nosyn_et__mqd_quants           | Median Rank =  94.00 | Mean Rank = 101.97 | Mean AE = 0.043191
+ 90. smq_gbr__quant_qua             | Median Rank =  94.50 | Mean Rank =  90.23 | Mean AE = 0.039780
+ 91. nosyn_gbr__quant_mix           | Median Rank =  94.50 | Mean Rank =  86.33 | Mean AE = 0.039466
+ 92. nosyn_et__mqd_quants_kde       | Median Rank =  95.50 | Mean Rank =  99.33 | Mean AE = 0.043096
+ 93. smq_et__mqd_quants_shape       | Median Rank =  97.00 | Mean Rank = 101.00 | Mean AE = 0.043092
+ 94. smq_rf__mom_qua                | Median Rank =  97.00 | Mean Rank =  88.33 | Mean AE = 0.036887
+ 95. nosyn_et__intr_quants          | Median Rank =  97.00 | Mean Rank =  96.37 | Mean AE = 0.042872
+ 96. smq_rf__mqd_mix                | Median Rank =  99.50 | Mean Rank =  93.00 | Mean AE = 0.037118
+ 97. smq_gbr__quant_shape           | Median Rank =  99.50 | Mean Rank =  87.93 | Mean AE = 0.039914
+ 98. nosyn_gbr__mqd_rank            | Median Rank = 100.50 | Mean Rank = 100.60 | Mean AE = 0.038946
+ 99. nosyn_rf__mqd_mix              | Median Rank = 100.50 | Mean Rank =  92.20 | Mean AE = 0.037124
+100. smq_et__mqd_quants             | Median Rank = 102.00 | Mean Rank = 102.73 | Mean AE = 0.043232
+101. nosyn_gbr__mqd_quant           | Median Rank = 103.00 | Mean Rank = 100.07 | Mean AE = 0.040057
+102. nosyn_et__mqd_emd              | Median Rank = 103.50 | Mean Rank = 108.00 | Mean AE = 0.038334
+103. smq_et__mqd_quants_kde         | Median Rank = 103.50 | Mean Rank = 100.23 | Mean AE = 0.043033
+104. smq_et__mqd_emd                | Median Rank = 105.00 | Mean Rank = 109.10 | Mean AE = 0.038247
+105. smq_gbr__mqd_rank              | Median Rank = 105.50 | Mean Rank = 104.03 | Mean AE = 0.038972
+106. nosyn_et__ecdf                 | Median Rank = 107.00 | Mean Rank = 108.83 | Mean AE = 0.038877
+107. nosyn_rf__rank                 | Median Rank = 108.00 | Mean Rank = 106.50 | Mean AE = 0.039061
+108. nosyn_rf__ecdf                 | Median Rank = 109.50 | Mean Rank = 110.00 | Mean AE = 0.038786
+109. nosyn_et__quants               | Median Rank = 109.50 | Mean Rank = 109.37 | Mean AE = 0.043704
+110. nosyn_et__momentos             | Median Rank = 111.50 | Mean Rank = 119.13 | Mean AE = 0.040837
+111. nosyn_et__quants_rank          | Median Rank = 112.00 | Mean Rank = 103.80 | Mean AE = 0.043213
+112. nosyn_gbr__momentos            | Median Rank = 113.00 | Mean Rank = 114.90 | Mean AE = 0.040067
+113. smq_gbr__momentos              | Median Rank = 116.00 | Mean Rank = 116.13 | Mean AE = 0.040025
+114. smq_rf__kde                    | Median Rank = 117.00 | Mean Rank = 104.23 | Mean AE = 0.038799
+115. smq_gbr__mqd_ecdf              | Median Rank = 117.00 | Mean Rank = 109.20 | Mean AE = 0.039073
+116. nosyn_gbr__mqd_kde             | Median Rank = 117.50 | Mean Rank = 111.30 | Mean AE = 0.039291
+117. nosyn_gbr__rank                | Median Rank = 118.50 | Mean Rank = 110.00 | Mean AE = 0.039158
+118. smq_gbr__mqd_kde               | Median Rank = 119.00 | Mean Rank = 110.87 | Mean AE = 0.039251
+119. smq_et__momentos               | Median Rank = 119.50 | Mean Rank = 122.17 | Mean AE = 0.040920
+120. nosyn_gbr__mqd_ecdf            | Median Rank = 120.50 | Mean Rank = 113.47 | Mean AE = 0.039449
+121. nosyn_rf__kde                  | Median Rank = 120.50 | Mean Rank = 100.63 | Mean AE = 0.038884
+122. nosyn_rf__momentos             | Median Rank = 122.50 | Mean Rank = 121.20 | Mean AE = 0.040313
+123. nosyn_gbr__mqd_logit           | Median Rank = 124.00 | Mean Rank = 121.97 | Mean AE = 0.040009
+124. nosyn_gbr__ecdf                | Median Rank = 125.00 | Mean Rank = 119.07 | Mean AE = 0.039597
+125. smq_gbr__mqd_logit             | Median Rank = 125.00 | Mean Rank = 122.77 | Mean AE = 0.039886
+126. smq_rf__mqd_emd                | Median Rank = 125.50 | Mean Rank = 132.63 | Mean AE = 0.040119
+127. smq_rf__momentos               | Median Rank = 125.50 | Mean Rank = 120.73 | Mean AE = 0.040321
+128. nosyn_gbr__completo            | Median Rank = 126.00 | Mean Rank = 118.87 | Mean AE = 0.039869
+129. nosyn_gbr__mom_qua_dec         | Median Rank = 126.00 | Mean Rank = 119.27 | Mean AE = 0.039796
+130. nosyn_rf__mqd_emd              | Median Rank = 126.00 | Mean Rank = 131.23 | Mean AE = 0.040097
+131. smq_et__kde                    | Median Rank = 127.00 | Mean Rank = 106.80 | Mean AE = 0.039185
+132. smq_gbr__completo              | Median Rank = 128.00 | Mean Rank = 117.13 | Mean AE = 0.039976
+133. smq_gbr__mom_qua               | Median Rank = 128.00 | Mean Rank = 123.53 | Mean AE = 0.039963
+134. nosyn_gbr__mom_qua             | Median Rank = 129.00 | Mean Rank = 119.10 | Mean AE = 0.039885
+135. nosyn_gbr__mqd_mix             | Median Rank = 130.00 | Mean Rank = 131.00 | Mean AE = 0.040090
+136. nosyn_et__rank                 | Median Rank = 130.00 | Mean Rank = 119.07 | Mean AE = 0.039565
+137. smq_gbr__mqd_mix               | Median Rank = 131.00 | Mean Rank = 127.70 | Mean AE = 0.039947
+138. smq_gbr__mom_qua_dec           | Median Rank = 131.50 | Mean Rank = 123.80 | Mean AE = 0.039700
+139. nosyn_et__tudo                 | Median Rank = 132.00 | Mean Rank = 112.53 | Mean AE = 0.043520
+140. smq_et__tudo                   | Median Rank = 132.50 | Mean Rank = 112.70 | Mean AE = 0.043409
+141. nosyn_et__kde                  | Median Rank = 133.50 | Mean Rank = 112.77 | Mean AE = 0.039488
+142. smq_gbr__mqd_shape             | Median Rank = 136.00 | Mean Rank = 124.13 | Mean AE = 0.039834
+143. nosyn_et__rel                  | Median Rank = 137.50 | Mean Rank = 119.27 | Mean AE = 0.044301
+144. nosyn_gbr__mqd_shape           | Median Rank = 138.50 | Mean Rank = 125.93 | Mean AE = 0.040092
+145. smq_gbr__mqd_emd               | Median Rank = 141.00 | Mean Rank = 144.50 | Mean AE = 0.041171
+146. nosyn_gbr__mqd_emd             | Median Rank = 142.00 | Mean Rank = 145.30 | Mean AE = 0.041363
+147. nosyn_rf__mqd_quants_kde       | Median Rank = 148.50 | Mean Rank = 147.63 | Mean AE = 0.048881
+148. smq_rf__intr_quants            | Median Rank = 150.00 | Mean Rank = 148.27 | Mean AE = 0.048747
+149. nosyn_rf__intr_quants          | Median Rank = 150.00 | Mean Rank = 149.40 | Mean AE = 0.048782
+150. smq_rf__mqd_quants_shape       | Median Rank = 150.50 | Mean Rank = 151.13 | Mean AE = 0.049032
+151. smq_rf__mqd_quants_kde         | Median Rank = 150.50 | Mean Rank = 147.40 | Mean AE = 0.048848
+152. nosyn_rf__mqd_quants_shape     | Median Rank = 151.50 | Mean Rank = 151.57 | Mean AE = 0.049069
+153. nosyn_et__quant_dist           | Median Rank = 152.00 | Mean Rank = 140.90 | Mean AE = 0.043349
+154. nosyn_rf__quants_rank          | Median Rank = 153.00 | Mean Rank = 148.97 | Mean AE = 0.048720
+155. nosyn_rf__mqd_quants           | Median Rank = 153.50 | Mean Rank = 150.67 | Mean AE = 0.049060
+156. smq_rf__mqd_quants             | Median Rank = 154.50 | Mean Rank = 151.57 | Mean AE = 0.049095
+157. nosyn_et__logit                | Median Rank = 154.50 | Mean Rank = 138.00 | Mean AE = 0.040269
+158. smq_et__logit                  | Median Rank = 155.50 | Mean Rank = 138.60 | Mean AE = 0.040233
+159. nosyn_rf__quants               | Median Rank = 156.00 | Mean Rank = 155.23 | Mean AE = 0.049628
+160. smq_rf__tudo                   | Median Rank = 156.50 | Mean Rank = 151.30 | Mean AE = 0.048716
+161. nosyn_rf__tudo                 | Median Rank = 157.00 | Mean Rank = 152.50 | Mean AE = 0.048748
+162. smq_gbr__kde                   | Median Rank = 157.50 | Mean Rank = 145.57 | Mean AE = 0.041817
+163. smq_et__mqd_quant2             | Median Rank = 159.00 | Mean Rank = 144.13 | Mean AE = 0.047146
+164. nosyn_et__mqd_quant2           | Median Rank = 159.50 | Mean Rank = 143.60 | Mean AE = 0.047021
+165. nosyn_et__mqd_dist             | Median Rank = 161.50 | Mean Rank = 156.33 | Mean AE = 0.044041
+166. nosyn_rf__rel                  | Median Rank = 163.50 | Mean Rank = 156.10 | Mean AE = 0.049503
+167. smq_et__mqd_dist               | Median Rank = 164.00 | Mean Rank = 156.33 | Mean AE = 0.044044
+168. nosyn_et__sem_quant            | Median Rank = 164.00 | Mean Rank = 154.93 | Mean AE = 0.043959
+169. nosyn_et__emd_quant2           | Median Rank = 164.00 | Mean Rank = 155.40 | Mean AE = 0.047501
+170. nosyn_rf__logit                | Median Rank = 165.50 | Mean Rank = 146.37 | Mean AE = 0.040863
+171. nosyn_rf__quant_dist           | Median Rank = 166.50 | Mean Rank = 155.67 | Mean AE = 0.045639
+172. nosyn_gbr__kde                 | Median Rank = 167.00 | Mean Rank = 150.03 | Mean AE = 0.042395
+173. smq_rf__logit                  | Median Rank = 168.50 | Mean Rank = 148.53 | Mean AE = 0.040928
+174. nosyn_et__emd                  | Median Rank = 171.00 | Mean Rank = 161.83 | Mean AE = 0.044614
+175. nosyn_gbr__quant_dist          | Median Rank = 173.00 | Mean Rank = 166.30 | Mean AE = 0.046890
+176. nosyn_rf__sem_quant            | Median Rank = 177.00 | Mean Rank = 172.90 | Mean AE = 0.047262
+177. smq_gbr__logit                 | Median Rank = 177.00 | Mean Rank = 159.67 | Mean AE = 0.041989
+178. smq_rf__mqd_dist               | Median Rank = 178.00 | Mean Rank = 172.47 | Mean AE = 0.046862
+179. nosyn_gbr__logit               | Median Rank = 178.00 | Mean Rank = 158.90 | Mean AE = 0.042036
+180. nosyn_rf__mqd_dist             | Median Rank = 180.00 | Mean Rank = 173.57 | Mean AE = 0.046996
+181. smq_rf__shape                  | Median Rank = 181.00 | Mean Rank = 157.47 | Mean AE = 0.048935
+182. nosyn_et__quant2               | Median Rank = 182.50 | Mean Rank = 163.43 | Mean AE = 0.049512
+183. nosyn_gbr__sem_quant           | Median Rank = 182.50 | Mean Rank = 179.30 | Mean AE = 0.048296
+184. nosyn_rf__shape                | Median Rank = 182.50 | Mean Rank = 156.63 | Mean AE = 0.048725
+185. nosyn_rf__mqd_quant2           | Median Rank = 183.00 | Mean Rank = 181.30 | Mean AE = 0.051783
+186. smq_gbr__mqd_dist              | Median Rank = 184.00 | Mean Rank = 177.73 | Mean AE = 0.047536
+187. nosyn_gbr__quants_rank         | Median Rank = 185.00 | Mean Rank = 180.10 | Mean AE = 0.052055
+188. nosyn_gbr__mqd_dist            | Median Rank = 186.50 | Mean Rank = 178.70 | Mean AE = 0.047944
+189. smq_rf__mqd_quant2             | Median Rank = 187.00 | Mean Rank = 181.57 | Mean AE = 0.051702
+190. nosyn_gbr__shape               | Median Rank = 187.50 | Mean Rank = 175.33 | Mean AE = 0.049006
+191. nosyn_et__shape                | Median Rank = 188.50 | Mean Rank = 167.23 | Mean AE = 0.048761
+192. nosyn_gbr__quants              | Median Rank = 188.50 | Mean Rank = 182.80 | Mean AE = 0.052965
+193. nosyn_rf__emd_quant2           | Median Rank = 189.00 | Mean Rank = 188.00 | Mean AE = 0.053292
+194. smq_gbr__mqd_quants_kde        | Median Rank = 189.50 | Mean Rank = 185.93 | Mean AE = 0.052265
+195. smq_et__shape                  | Median Rank = 190.00 | Mean Rank = 169.93 | Mean AE = 0.049362
+196. nosyn_gbr__mqd_quants_kde      | Median Rank = 190.50 | Mean Rank = 185.03 | Mean AE = 0.052231
+197. nosyn_rf__emd                  | Median Rank = 190.50 | Mean Rank = 172.50 | Mean AE = 0.048374
+198. smq_gbr__mqd_quants            | Median Rank = 191.00 | Mean Rank = 185.17 | Mean AE = 0.052300
+199. nosyn_gbr__emd                 | Median Rank = 191.00 | Mean Rank = 174.47 | Mean AE = 0.047418
+200. smq_gbr__shape                 | Median Rank = 191.50 | Mean Rank = 176.50 | Mean AE = 0.049664
+201. nosyn_gbr__mqd_quants          | Median Rank = 193.00 | Mean Rank = 186.53 | Mean AE = 0.052601
+202. nosyn_gbr__rel                 | Median Rank = 193.00 | Mean Rank = 188.90 | Mean AE = 0.053199
+203. nosyn_gbr__mqd_quants_shape    | Median Rank = 194.50 | Mean Rank = 188.63 | Mean AE = 0.052942
+204. smq_gbr__intr_quants           | Median Rank = 196.00 | Mean Rank = 190.97 | Mean AE = 0.052389
+205. nosyn_gbr__intr_quants         | Median Rank = 197.50 | Mean Rank = 190.87 | Mean AE = 0.052599
+206. smq_gbr__mqd_quants_shape      | Median Rank = 199.50 | Mean Rank = 191.63 | Mean AE = 0.052984
+207. nosyn_rf__quant2               | Median Rank = 203.00 | Mean Rank = 195.13 | Mean AE = 0.054764
+208. nosyn_gbr__tudo                | Median Rank = 203.50 | Mean Rank = 196.93 | Mean AE = 0.053342
+209. smq_gbr__tudo                  | Median Rank = 203.50 | Mean Rank = 196.00 | Mean AE = 0.053183
+210. nosyn_gbr__mqd_quant2          | Median Rank = 207.50 | Mean Rank = 205.17 | Mean AE = 0.055377
+211. nosyn_gbr__emd_quant2          | Median Rank = 208.00 | Mean Rank = 204.57 | Mean AE = 0.055892
+212. smq_gbr__mqd_quant2            | Median Rank = 209.00 | Mean Rank = 203.10 | Mean AE = 0.054844
+213. nosyn_et__dist                 | Median Rank = 209.50 | Mean Rank = 200.00 | Mean AE = 0.051611
+214. nosyn_gbr__dist                | Median Rank = 209.50 | Mean Rank = 202.87 | Mean AE = 0.052380
+215. nosyn_rf__dist                 | Median Rank = 211.00 | Mean Rank = 207.17 | Mean AE = 0.053568
+216. nosyn_et__mix                  | Median Rank = 211.00 | Mean Rank = 196.43 | Mean AE = 0.050064
+217. nosyn_gbr__quant2              | Median Rank = 214.50 | Mean Rank = 208.30 | Mean AE = 0.058047
+218. smq_et__mix                    | Median Rank = 214.50 | Mean Rank = 198.67 | Mean AE = 0.050440
+219. nosyn_gbr__mix                 | Median Rank = 217.50 | Mean Rank = 198.93 | Mean AE = 0.052414
+220. smq_gbr__mix                   | Median Rank = 218.50 | Mean Rank = 199.60 | Mean AE = 0.051894
+221. nosyn_rf__mix                  | Median Rank = 220.50 | Mean Rank = 212.37 | Mean AE = 0.056073
+222. smq_rf__mix                    | Median Rank = 221.00 | Mean Rank = 212.23 | Mean AE = 0.056209
+223. smq_iso__momentos              | Median Rank = 222.00 | Mean Rank = 214.13 | Mean AE = 0.069810
+224. smq_iso__mom_qua               | Median Rank = 222.00 | Mean Rank = 210.70 | Mean AE = 0.069849
+225. smq_iso__quant_qua             | Median Rank = 223.50 | Mean Rank = 219.07 | Mean AE = 0.070849
+226. smq_iso__quant_kde             | Median Rank = 227.00 | Mean Rank = 228.93 | Mean AE = 0.082388
+227. smq_iso__kde                   | Median Rank = 227.00 | Mean Rank = 228.93 | Mean AE = 0.082388
+228. smq_iso__mqd_kde               | Median Rank = 227.00 | Mean Rank = 224.43 | Mean AE = 0.075021
+229. smq_iso__mqd_quants_kde        | Median Rank = 227.00 | Mean Rank = 224.43 | Mean AE = 0.075021
+230. smq_iso__mqd_emd               | Median Rank = 231.00 | Mean Rank = 224.77 | Mean AE = 0.076560
+231. smq_iso__mqd_emq2              | Median Rank = 231.00 | Mean Rank = 224.77 | Mean AE = 0.076560
+232. smq_iso__mom_qua_dec           | Median Rank = 231.00 | Mean Rank = 224.77 | Mean AE = 0.076560
+233. smq_iso__mqd_ecdf              | Median Rank = 231.00 | Mean Rank = 224.77 | Mean AE = 0.076560
+234. smq_iso__mqd_quants            | Median Rank = 231.00 | Mean Rank = 224.77 | Mean AE = 0.076560
+235. smq_iso__mqd_rank              | Median Rank = 231.00 | Mean Rank = 224.77 | Mean AE = 0.076560
+236. smq_iso__mqd_quant             | Median Rank = 231.00 | Mean Rank = 224.77 | Mean AE = 0.076560
+237. smq_iso__mqd_quant2            | Median Rank = 231.00 | Mean Rank = 224.77 | Mean AE = 0.076560
+238. smq_iso__mqd_dist              | Median Rank = 231.00 | Mean Rank = 224.77 | Mean AE = 0.076560
+239. smq_iso__mqd_shape             | Median Rank = 239.00 | Mean Rank = 235.33 | Mean AE = 0.083648
+240. smq_iso__mqd_logit             | Median Rank = 242.00 | Mean Rank = 241.47 | Mean AE = 0.088374
+241. smq_iso__mqd_mix               | Median Rank = 243.00 | Mean Rank = 240.20 | Mean AE = 0.087991
+242. smq_iso__completo              | Median Rank = 243.50 | Mean Rank = 243.07 | Mean AE = 0.091705
+243. smq_iso__intr_quants           | Median Rank = 243.50 | Mean Rank = 243.07 | Mean AE = 0.091705
+244. smq_iso__tudo                  | Median Rank = 243.50 | Mean Rank = 243.07 | Mean AE = 0.091705
+245. smq_iso__mqd_quants_shape      | Median Rank = 244.50 | Mean Rank = 241.07 | Mean AE = 0.089862
+246. smq_base__quant_qua            | Median Rank = 248.00 | Mean Rank = 248.70 | Mean AE = 0.130921
+247. smq_base__mom_qua              | Median Rank = 248.00 | Mean Rank = 246.57 | Mean AE = 0.127720
+248. smq_iso__logit                 | Median Rank = 248.50 | Mean Rank = 246.80 | Mean AE = 0.096647
+249. smq_iso__quant_logit           | Median Rank = 248.50 | Mean Rank = 246.80 | Mean AE = 0.096647
+250. smq_base__momentos             | Median Rank = 248.50 | Mean Rank = 246.10 | Mean AE = 0.121320
+251. smq_base__quant_kde            | Median Rank = 253.00 | Mean Rank = 250.33 | Mean AE = 0.121661
+252. smq_base__kde                  | Median Rank = 253.00 | Mean Rank = 250.33 | Mean AE = 0.121661
+253. smq_base__mqd_quants_kde       | Median Rank = 253.50 | Mean Rank = 251.70 | Mean AE = 0.130920
+254. smq_base__mqd_kde              | Median Rank = 253.50 | Mean Rank = 251.70 | Mean AE = 0.130920
+255. smq_base__mqd_quants           | Median Rank = 257.00 | Mean Rank = 255.60 | Mean AE = 0.131748
+256. smq_base__mqd_dist             | Median Rank = 257.00 | Mean Rank = 255.60 | Mean AE = 0.131748
+257. smq_base__mqd_quant2           | Median Rank = 257.00 | Mean Rank = 255.60 | Mean AE = 0.131748
+258. smq_base__mom_qua_dec          | Median Rank = 257.00 | Mean Rank = 255.60 | Mean AE = 0.131748
+259. smq_base__mqd_quant            | Median Rank = 257.00 | Mean Rank = 255.60 | Mean AE = 0.131748
+260. smq_base__mqd_rank             | Median Rank = 257.00 | Mean Rank = 255.60 | Mean AE = 0.131748
+261. smq_base__mqd_emd              | Median Rank = 257.00 | Mean Rank = 255.60 | Mean AE = 0.131748
+262. smq_base__mqd_emq2             | Median Rank = 257.00 | Mean Rank = 255.60 | Mean AE = 0.131748
+263. smq_base__mqd_ecdf             | Median Rank = 257.00 | Mean Rank = 255.60 | Mean AE = 0.131748
+264. smq_base__mqd_shape            | Median Rank = 261.00 | Mean Rank = 260.43 | Mean AE = 0.134255
+265. smq_base__mqd_logit            | Median Rank = 262.50 | Mean Rank = 261.60 | Mean AE = 0.136257
+266. smq_base__mqd_quants_shape     | Median Rank = 264.50 | Mean Rank = 262.37 | Mean AE = 0.136924
+267. smq_base__mqd_mix              | Median Rank = 265.50 | Mean Rank = 263.70 | Mean AE = 0.137059
+268. smq_base__tudo                 | Median Rank = 266.50 | Mean Rank = 265.20 | Mean AE = 0.140302
+269. smq_base__completo             | Median Rank = 266.50 | Mean Rank = 265.20 | Mean AE = 0.140302
+270. smq_base__intr_quants          | Median Rank = 266.50 | Mean Rank = 265.20 | Mean AE = 0.140302
+271. smq_base__quant_logit          | Median Rank = 271.50 | Mean Rank = 268.07 | Mean AE = 0.153718
+272. smq_base__logit                | Median Rank = 271.50 | Mean Rank = 268.07 | Mean AE = 0.153718
+273. smq_iso__mix                   | Median Rank = 273.50 | Mean Rank = 265.33 | Mean AE = 0.155132
+274. smq_iso__quant_mix             | Median Rank = 273.50 | Mean Rank = 265.33 | Mean AE = 0.155132
+275. smq_iso__quant_shape           | Median Rank = 276.50 | Mean Rank = 264.07 | Mean AE = 0.179728
+276. smq_iso__shape                 | Median Rank = 276.50 | Mean Rank = 264.07 | Mean AE = 0.179728
+277. smq_base__shape                | Median Rank = 277.50 | Mean Rank = 275.27 | Mean AE = 0.196679
+278. smq_base__mix                  | Median Rank = 277.50 | Mean Rank = 277.90 | Mean AE = 0.198118
+279. smq_base__quant_shape          | Median Rank = 277.50 | Mean Rank = 275.27 | Mean AE = 0.196679
+280. smq_base__quant_mix            | Median Rank = 277.50 | Mean Rank = 277.90 | Mean AE = 0.198118
+281. nosyn_gbr__boot                | Median Rank = 281.00 | Mean Rank = 274.13 | Mean AE = 0.241505
+282. smq_gbr__boot                  | Median Rank = 282.00 | Mean Rank = 275.10 | Mean AE = 0.242252
+283. smq_rf__boot                   | Median Rank = 283.00 | Mean Rank = 276.47 | Mean AE = 0.243783
+284. nosyn_rf__boot                 | Median Rank = 284.00 | Mean Rank = 277.57 | Mean AE = 0.244975
+285. smq_et__boot                   | Median Rank = 285.00 | Mean Rank = 279.07 | Mean AE = 0.246200
+286. nosyn_et__boot                 | Median Rank = 286.00 | Mean Rank = 279.47 | Mean AE = 0.246624
+287. smq_iso__quant_boot            | Median Rank = 287.00 | Mean Rank = 279.47 | Mean AE = 0.262539
+288. smq_iso__boot                  | Median Rank = 287.00 | Mean Rank = 279.47 | Mean AE = 0.262539
+289. smq_base__quant_boot           | Median Rank = 289.50 | Mean Rank = 284.43 | Mean AE = 0.284962
+290. smq_base__boot                 | Median Rank = 289.50 | Mean Rank = 284.43 | Mean AE = 0.284962
+
+Salvo: boxplots_binario_rf/rank_boxplot_familia_nosyn_et.png (30 datasets, 45 modelos)
+Ranking — Binary, RF base classifier — $\mathrm{NoSyn}_{\mathrm{ET}}$ across feature sets
+  1. nosyn_et__emq2                 | Median Rank =   1.50 | Mean Rank =   7.07 | Mean AE = 0.034786
+  2. nosyn_et__mqd_emq2             | Median Rank =   3.00 | Mean Rank =   4.60 | Mean AE = 0.034129
+  3. nosyn_et__quant_kde            | Median Rank =   8.50 | Mean Rank =  10.07 | Mean AE = 0.037276
+  4. nosyn_et__quant_ecdf           | Median Rank =   9.50 | Mean Rank =  12.53 | Mean AE = 0.037470
+  5. nosyn_et__mqd_rank             | Median Rank =  10.00 | Mean Rank =  11.87 | Mean AE = 0.035540
+  6. nosyn_et__completo             | Median Rank =  10.50 | Mean Rank =  11.80 | Mean AE = 0.035824
+  7. nosyn_et__mqd_kde              | Median Rank =  10.50 | Mean Rank =  11.53 | Mean AE = 0.036006
+  8. nosyn_et__mqd_quant            | Median Rank =  11.00 | Mean Rank =  12.30 | Mean AE = 0.037295
+  9. nosyn_et__quant_qua            | Median Rank =  11.00 | Mean Rank =  11.47 | Mean AE = 0.037347
+ 10. nosyn_et__quant_shape          | Median Rank =  12.00 | Mean Rank =  13.17 | Mean AE = 0.038103
+ 11. nosyn_et__mqd_ecdf             | Median Rank =  13.00 | Mean Rank =  14.47 | Mean AE = 0.035999
+ 12. nosyn_et__mqd_shape            | Median Rank =  15.00 | Mean Rank =  15.57 | Mean AE = 0.036868
+ 13. nosyn_et__quant_boot           | Median Rank =  15.50 | Mean Rank =  16.13 | Mean AE = 0.038739
+ 14. nosyn_et__quant                | Median Rank =  15.50 | Mean Rank =  16.43 | Mean AE = 0.038801
+ 15. nosyn_et__quant_logit          | Median Rank =  16.00 | Mean Rank =  15.70 | Mean AE = 0.037784
+ 16. nosyn_et__quant_mix            | Median Rank =  17.00 | Mean Rank =  17.70 | Mean AE = 0.038539
+ 17. nosyn_et__mom_qua              | Median Rank =  17.50 | Mean Rank =  18.13 | Mean AE = 0.036755
+ 18. nosyn_et__mqd_logit            | Median Rank =  18.00 | Mean Rank =  18.23 | Mean AE = 0.036318
+ 19. nosyn_et__mqd_mix              | Median Rank =  18.00 | Mean Rank =  18.23 | Mean AE = 0.036721
+ 20. nosyn_et__mom_qua_dec          | Median Rank =  19.00 | Mean Rank =  18.33 | Mean AE = 0.036807
+ 21. nosyn_et__intr_quants          | Median Rank =  23.00 | Mean Rank =  21.37 | Mean AE = 0.042872
+ 22. nosyn_et__mqd_quants_kde       | Median Rank =  24.00 | Mean Rank =  22.73 | Mean AE = 0.043096
+ 23. nosyn_et__mqd_quants_shape     | Median Rank =  24.00 | Mean Rank =  23.57 | Mean AE = 0.043224
+ 24. nosyn_et__mqd_quants           | Median Rank =  25.00 | Mean Rank =  23.70 | Mean AE = 0.043191
+ 25. nosyn_et__mqd_emd              | Median Rank =  25.50 | Mean Rank =  25.87 | Mean AE = 0.038334
+ 26. nosyn_et__quants_rank          | Median Rank =  27.00 | Mean Rank =  23.63 | Mean AE = 0.043213
+ 27. nosyn_et__ecdf                 | Median Rank =  27.00 | Mean Rank =  24.93 | Mean AE = 0.038877
+ 28. nosyn_et__quants               | Median Rank =  27.50 | Mean Rank =  26.13 | Mean AE = 0.043704
+ 29. nosyn_et__rank                 | Median Rank =  28.50 | Mean Rank =  26.77 | Mean AE = 0.039565
+ 30. nosyn_et__kde                  | Median Rank =  30.00 | Mean Rank =  25.20 | Mean AE = 0.039488
+ 31. nosyn_et__tudo                 | Median Rank =  30.00 | Mean Rank =  26.20 | Mean AE = 0.043520
+ 32. nosyn_et__momentos             | Median Rank =  30.00 | Mean Rank =  28.33 | Mean AE = 0.040837
+ 33. nosyn_et__rel                  | Median Rank =  31.00 | Mean Rank =  28.17 | Mean AE = 0.044301
+ 34. nosyn_et__mqd_quant2           | Median Rank =  34.50 | Mean Rank =  33.37 | Mean AE = 0.047021
+ 35. nosyn_et__quant_dist           | Median Rank =  35.00 | Mean Rank =  32.73 | Mean AE = 0.043349
+ 36. nosyn_et__emd_quant2           | Median Rank =  36.00 | Mean Rank =  35.67 | Mean AE = 0.047501
+ 37. nosyn_et__mqd_dist             | Median Rank =  36.50 | Mean Rank =  35.13 | Mean AE = 0.044041
+ 38. nosyn_et__logit                | Median Rank =  36.50 | Mean Rank =  29.73 | Mean AE = 0.040269
+ 39. nosyn_et__sem_quant            | Median Rank =  37.50 | Mean Rank =  35.10 | Mean AE = 0.043959
+ 40. nosyn_et__emd                  | Median Rank =  38.00 | Mean Rank =  34.97 | Mean AE = 0.044614
+ 41. nosyn_et__shape                | Median Rank =  39.50 | Mean Rank =  34.20 | Mean AE = 0.048761
+ 42. nosyn_et__quant2               | Median Rank =  39.50 | Mean Rank =  37.07 | Mean AE = 0.049512
+ 43. nosyn_et__dist                 | Median Rank =  42.50 | Mean Rank =  40.53 | Mean AE = 0.051611
+ 44. nosyn_et__mix                  | Median Rank =  43.00 | Mean Rank =  39.57 | Mean AE = 0.050064
+ 45. nosyn_et__boot                 | Median Rank =  45.00 | Mean Rank =  45.00 | Mean AE = 0.246624
+
+Salvo: boxplots_binario_rf/rank_boxplot_familia_nosyn_gbr.png (30 datasets, 45 modelos)
+Ranking — Binary, RF base classifier — $\mathrm{NoSyn}_{\mathrm{GBR}}$ across feature sets
+  1. nosyn_gbr__emq2                | Median Rank =   1.00 | Mean Rank =   2.23 | Mean AE = 0.034660
+  2. nosyn_gbr__mqd_emq2            | Median Rank =   5.00 | Mean Rank =   7.10 | Mean AE = 0.037811
+  3. nosyn_gbr__quant_boot          | Median Rank =   6.50 | Mean Rank =   8.40 | Mean AE = 0.038944
+  4. nosyn_gbr__quant               | Median Rank =   6.50 | Mean Rank =   8.90 | Mean AE = 0.039152
+  5. nosyn_gbr__quant_ecdf          | Median Rank =   8.00 | Mean Rank =   8.87 | Mean AE = 0.038480
+  6. nosyn_gbr__quant_kde           | Median Rank =   9.00 | Mean Rank =   9.77 | Mean AE = 0.039037
+  7. nosyn_gbr__quant_logit         | Median Rank =   9.00 | Mean Rank =  11.37 | Mean AE = 0.039124
+  8. nosyn_gbr__quant_qua           | Median Rank =  10.00 | Mean Rank =  10.67 | Mean AE = 0.039720
+  9. nosyn_gbr__quant_shape         | Median Rank =  11.00 | Mean Rank =  13.13 | Mean AE = 0.040156
+ 10. nosyn_gbr__quant_mix           | Median Rank =  11.00 | Mean Rank =  12.57 | Mean AE = 0.039466
+ 11. nosyn_gbr__mqd_quant           | Median Rank =  13.00 | Mean Rank =  14.77 | Mean AE = 0.040057
+ 12. nosyn_gbr__mqd_rank            | Median Rank =  14.50 | Mean Rank =  13.83 | Mean AE = 0.038946
+ 13. nosyn_gbr__rank                | Median Rank =  15.00 | Mean Rank =  15.67 | Mean AE = 0.039158
+ 14. nosyn_gbr__momentos            | Median Rank =  15.50 | Mean Rank =  17.07 | Mean AE = 0.040067
+ 15. nosyn_gbr__ecdf                | Median Rank =  15.50 | Mean Rank =  17.30 | Mean AE = 0.039597
+ 16. nosyn_gbr__mqd_kde             | Median Rank =  16.00 | Mean Rank =  15.90 | Mean AE = 0.039291
+ 17. nosyn_gbr__mqd_ecdf            | Median Rank =  16.00 | Mean Rank =  16.97 | Mean AE = 0.039449
+ 18. nosyn_gbr__mom_qua             | Median Rank =  18.00 | Mean Rank =  18.27 | Mean AE = 0.039885
+ 19. nosyn_gbr__completo            | Median Rank =  19.00 | Mean Rank =  18.80 | Mean AE = 0.039869
+ 20. nosyn_gbr__mqd_logit           | Median Rank =  19.00 | Mean Rank =  19.37 | Mean AE = 0.040009
+ 21. nosyn_gbr__mom_qua_dec         | Median Rank =  19.00 | Mean Rank =  18.67 | Mean AE = 0.039796
+ 22. nosyn_gbr__mqd_shape           | Median Rank =  20.00 | Mean Rank =  20.20 | Mean AE = 0.040092
+ 23. nosyn_gbr__mqd_mix             | Median Rank =  21.00 | Mean Rank =  20.97 | Mean AE = 0.040090
+ 24. nosyn_gbr__mqd_emd             | Median Rank =  23.00 | Mean Rank =  23.73 | Mean AE = 0.041363
+ 25. nosyn_gbr__kde                 | Median Rank =  26.00 | Mean Rank =  24.53 | Mean AE = 0.042395
+ 26. nosyn_gbr__logit               | Median Rank =  27.00 | Mean Rank =  25.40 | Mean AE = 0.042036
+ 27. nosyn_gbr__quant_dist          | Median Rank =  28.00 | Mean Rank =  26.77 | Mean AE = 0.046890
+ 28. nosyn_gbr__quants_rank         | Median Rank =  30.50 | Mean Rank =  29.60 | Mean AE = 0.052055
+ 29. nosyn_gbr__mqd_dist            | Median Rank =  31.00 | Mean Rank =  31.37 | Mean AE = 0.047944
+ 30. nosyn_gbr__shape               | Median Rank =  31.00 | Mean Rank =  30.37 | Mean AE = 0.049006
+ 31. nosyn_gbr__sem_quant           | Median Rank =  31.00 | Mean Rank =  30.80 | Mean AE = 0.048296
+ 32. nosyn_gbr__mqd_quants          | Median Rank =  32.00 | Mean Rank =  31.80 | Mean AE = 0.052601
+ 33. nosyn_gbr__emd                 | Median Rank =  32.50 | Mean Rank =  30.93 | Mean AE = 0.047418
+ 34. nosyn_gbr__mqd_quants_kde      | Median Rank =  32.50 | Mean Rank =  31.20 | Mean AE = 0.052231
+ 35. nosyn_gbr__mqd_quants_shape    | Median Rank =  33.00 | Mean Rank =  32.67 | Mean AE = 0.052942
+ 36. nosyn_gbr__rel                 | Median Rank =  34.00 | Mean Rank =  32.47 | Mean AE = 0.053199
+ 37. nosyn_gbr__intr_quants         | Median Rank =  34.00 | Mean Rank =  33.17 | Mean AE = 0.052599
+ 38. nosyn_gbr__quants              | Median Rank =  35.00 | Mean Rank =  31.77 | Mean AE = 0.052965
+ 39. nosyn_gbr__tudo                | Median Rank =  36.00 | Mean Rank =  34.57 | Mean AE = 0.053342
+ 40. nosyn_gbr__emd_quant2          | Median Rank =  39.00 | Mean Rank =  37.90 | Mean AE = 0.055892
+ 41. nosyn_gbr__dist                | Median Rank =  40.00 | Mean Rank =  37.50 | Mean AE = 0.052380
+ 42. nosyn_gbr__mqd_quant2          | Median Rank =  40.00 | Mean Rank =  37.27 | Mean AE = 0.055377
+ 43. nosyn_gbr__quant2              | Median Rank =  42.50 | Mean Rank =  39.20 | Mean AE = 0.058047
+ 44. nosyn_gbr__mix                 | Median Rank =  43.00 | Mean Rank =  36.23 | Mean AE = 0.052414
+ 45. nosyn_gbr__boot                | Median Rank =  45.00 | Mean Rank =  45.00 | Mean AE = 0.241505
+
+Salvo: boxplots_binario_rf/rank_boxplot_familia_nosyn_rf.png (30 datasets, 45 modelos)
+Ranking — Binary, RF base classifier — $\mathrm{NoSyn}_{\mathrm{RF}}$ across feature sets
+  1. nosyn_rf__emq2                 | Median Rank =   1.00 | Mean Rank =   4.23 | Mean AE = 0.034459
+  2. nosyn_rf__mqd_emq2             | Median Rank =   3.00 | Mean Rank =   4.87 | Mean AE = 0.034772
+  3. nosyn_rf__quant_kde            | Median Rank =   5.00 | Mean Rank =   7.87 | Mean AE = 0.037841
+  4. nosyn_rf__quant_boot           | Median Rank =   7.50 | Mean Rank =  11.97 | Mean AE = 0.038819
+  5. nosyn_rf__quant                | Median Rank =   8.00 | Mean Rank =  12.33 | Mean AE = 0.038866
+  6. nosyn_rf__quant_qua            | Median Rank =   9.50 | Mean Rank =  10.63 | Mean AE = 0.038230
+  7. nosyn_rf__quant_shape          | Median Rank =   9.50 | Mean Rank =  11.27 | Mean AE = 0.038653
+  8. nosyn_rf__quant_ecdf           | Median Rank =  10.50 | Mean Rank =  12.37 | Mean AE = 0.038192
+  9. nosyn_rf__mqd_quant            | Median Rank =  11.00 | Mean Rank =  13.00 | Mean AE = 0.038432
+ 10. nosyn_rf__quant_mix            | Median Rank =  11.00 | Mean Rank =  13.90 | Mean AE = 0.038745
+ 11. nosyn_rf__mqd_rank             | Median Rank =  13.00 | Mean Rank =  13.60 | Mean AE = 0.035877
+ 12. nosyn_rf__completo             | Median Rank =  13.50 | Mean Rank =  14.37 | Mean AE = 0.036487
+ 13. nosyn_rf__quant_logit          | Median Rank =  14.00 | Mean Rank =  14.03 | Mean AE = 0.038509
+ 14. nosyn_rf__mqd_kde              | Median Rank =  14.00 | Mean Rank =  14.10 | Mean AE = 0.036502
+ 15. nosyn_rf__mqd_shape            | Median Rank =  16.00 | Mean Rank =  17.00 | Mean AE = 0.037194
+ 16. nosyn_rf__mqd_ecdf             | Median Rank =  16.50 | Mean Rank =  16.03 | Mean AE = 0.036289
+ 17. nosyn_rf__mom_qua              | Median Rank =  18.00 | Mean Rank =  17.53 | Mean AE = 0.036885
+ 18. nosyn_rf__mom_qua_dec          | Median Rank =  18.50 | Mean Rank =  17.93 | Mean AE = 0.037053
+ 19. nosyn_rf__mqd_logit            | Median Rank =  19.00 | Mean Rank =  18.37 | Mean AE = 0.036956
+ 20. nosyn_rf__mqd_mix              | Median Rank =  19.00 | Mean Rank =  18.73 | Mean AE = 0.037124
+ 21. nosyn_rf__kde                  | Median Rank =  21.00 | Mean Rank =  20.17 | Mean AE = 0.038884
+ 22. nosyn_rf__rank                 | Median Rank =  22.50 | Mean Rank =  21.90 | Mean AE = 0.039061
+ 23. nosyn_rf__momentos             | Median Rank =  23.50 | Mean Rank =  24.07 | Mean AE = 0.040313
+ 24. nosyn_rf__ecdf                 | Median Rank =  24.00 | Mean Rank =  23.03 | Mean AE = 0.038786
+ 25. nosyn_rf__mqd_emd              | Median Rank =  26.00 | Mean Rank =  26.47 | Mean AE = 0.040097
+ 26. nosyn_rf__intr_quants          | Median Rank =  27.00 | Mean Rank =  27.43 | Mean AE = 0.048782
+ 27. nosyn_rf__mqd_quants_kde       | Median Rank =  28.00 | Mean Rank =  27.20 | Mean AE = 0.048881
+ 28. nosyn_rf__quants_rank          | Median Rank =  29.00 | Mean Rank =  27.90 | Mean AE = 0.048720
+ 29. nosyn_rf__mqd_quants_shape     | Median Rank =  29.00 | Mean Rank =  28.27 | Mean AE = 0.049069
+ 30. nosyn_rf__mqd_quants           | Median Rank =  29.00 | Mean Rank =  28.40 | Mean AE = 0.049060
+ 31. nosyn_rf__tudo                 | Median Rank =  30.00 | Mean Rank =  28.70 | Mean AE = 0.048748
+ 32. nosyn_rf__quants               | Median Rank =  32.00 | Mean Rank =  30.30 | Mean AE = 0.049628
+ 33. nosyn_rf__rel                  | Median Rank =  32.00 | Mean Rank =  30.07 | Mean AE = 0.049503
+ 34. nosyn_rf__quant_dist           | Median Rank =  32.50 | Mean Rank =  30.10 | Mean AE = 0.045639
+ 35. nosyn_rf__logit                | Median Rank =  34.00 | Mean Rank =  29.80 | Mean AE = 0.040863
+ 36. nosyn_rf__shape                | Median Rank =  35.00 | Mean Rank =  30.23 | Mean AE = 0.048725
+ 37. nosyn_rf__mqd_dist             | Median Rank =  36.50 | Mean Rank =  33.87 | Mean AE = 0.046996
+ 38. nosyn_rf__mqd_quant2           | Median Rank =  36.50 | Mean Rank =  35.57 | Mean AE = 0.051783
+ 39. nosyn_rf__sem_quant            | Median Rank =  37.00 | Mean Rank =  33.37 | Mean AE = 0.047262
+ 40. nosyn_rf__emd_quant2           | Median Rank =  38.00 | Mean Rank =  37.47 | Mean AE = 0.053292
+ 41. nosyn_rf__emd                  | Median Rank =  38.50 | Mean Rank =  34.37 | Mean AE = 0.048374
+ 42. nosyn_rf__quant2               | Median Rank =  40.00 | Mean Rank =  38.60 | Mean AE = 0.054764
+ 43. nosyn_rf__dist                 | Median Rank =  42.00 | Mean Rank =  39.33 | Mean AE = 0.053568
+ 44. nosyn_rf__mix                  | Median Rank =  43.50 | Mean Rank =  39.27 | Mean AE = 0.056073
+ 45. nosyn_rf__boot                 | Median Rank =  45.00 | Mean Rank =  45.00 | Mean AE = 0.244975
+
+Salvo: boxplots_binario_rf/rank_boxplot_familia_smq_base.png (30 datasets, 31 modelos)
+Ranking — Binary, RF base classifier — $\mathrm{SMQ}$ across feature sets
+  1. smq_base__mom_qua              | Median Rank =   4.00 | Mean Rank =  10.23 | Mean AE = 0.127720
+  2. smq_base__kde                  | Median Rank =   4.50 | Mean Rank =   9.70 | Mean AE = 0.121661
+  3. smq_base__quant_kde            | Median Rank =   4.50 | Mean Rank =   9.70 | Mean AE = 0.121661
+  4. smq_base__quant_qua            | Median Rank =   4.50 | Mean Rank =  11.83 | Mean AE = 0.130921
+  5. smq_base__momentos             | Median Rank =   5.00 | Mean Rank =   8.87 | Mean AE = 0.121320
+  6. smq_base__mqd_quants_kde       | Median Rank =   6.50 | Mean Rank =  10.30 | Mean AE = 0.130920
+  7. smq_base__mqd_kde              | Median Rank =   6.50 | Mean Rank =  10.30 | Mean AE = 0.130920
+  8. smq_base__mqd_dist             | Median Rank =  12.00 | Mean Rank =  12.10 | Mean AE = 0.131748
+  9. smq_base__mqd_emq2             | Median Rank =  12.00 | Mean Rank =  12.10 | Mean AE = 0.131748
+ 10. smq_base__mqd_quant2           | Median Rank =  12.00 | Mean Rank =  12.10 | Mean AE = 0.131748
+ 11. smq_base__mqd_quants           | Median Rank =  12.00 | Mean Rank =  12.10 | Mean AE = 0.131748
+ 12. smq_base__mqd_rank             | Median Rank =  12.00 | Mean Rank =  12.10 | Mean AE = 0.131748
+ 13. smq_base__mqd_quant            | Median Rank =  12.00 | Mean Rank =  12.10 | Mean AE = 0.131748
+ 14. smq_base__mqd_ecdf             | Median Rank =  12.00 | Mean Rank =  12.10 | Mean AE = 0.131748
+ 15. smq_base__mom_qua_dec          | Median Rank =  12.00 | Mean Rank =  12.10 | Mean AE = 0.131748
+ 16. smq_base__mqd_emd              | Median Rank =  12.00 | Mean Rank =  12.10 | Mean AE = 0.131748
+ 17. smq_base__mqd_logit            | Median Rank =  17.00 | Mean Rank =  16.00 | Mean AE = 0.136257
+ 18. smq_base__mqd_shape            | Median Rank =  17.00 | Mean Rank =  15.47 | Mean AE = 0.134255
+ 19. smq_base__mqd_quants_shape     | Median Rank =  19.00 | Mean Rank =  16.60 | Mean AE = 0.136924
+ 20. smq_base__tudo                 | Median Rank =  20.00 | Mean Rank =  19.23 | Mean AE = 0.140302
+ 21. smq_base__intr_quants          | Median Rank =  20.00 | Mean Rank =  19.23 | Mean AE = 0.140302
+ 22. smq_base__completo             | Median Rank =  20.00 | Mean Rank =  19.23 | Mean AE = 0.140302
+ 23. smq_base__mqd_mix              | Median Rank =  20.00 | Mean Rank =  17.73 | Mean AE = 0.137059
+ 24. smq_base__logit                | Median Rank =  24.50 | Mean Rank =  20.73 | Mean AE = 0.153718
+ 25. smq_base__quant_logit          | Median Rank =  24.50 | Mean Rank =  20.73 | Mean AE = 0.153718
+ 26. smq_base__mix                  | Median Rank =  26.50 | Mean Rank =  25.70 | Mean AE = 0.198118
+ 27. smq_base__quant_mix            | Median Rank =  26.50 | Mean Rank =  25.70 | Mean AE = 0.198118
+ 28. smq_base__shape                | Median Rank =  28.50 | Mean Rank =  23.47 | Mean AE = 0.196679
+ 29. smq_base__quant_shape          | Median Rank =  28.50 | Mean Rank =  23.47 | Mean AE = 0.196679
+ 30. smq_base__boot                 | Median Rank =  30.50 | Mean Rank =  26.43 | Mean AE = 0.284962
+ 31. smq_base__quant_boot           | Median Rank =  30.50 | Mean Rank =  26.43 | Mean AE = 0.284962
+
+Salvo: boxplots_binario_rf/rank_boxplot_familia_smq_et.png (30 datasets, 31 modelos)
+Ranking — Binary, RF base classifier — $\mathrm{SMQ}_{\mathrm{ET}}$ across feature sets
+  1. smq_et__mqd_emq2               | Median Rank =   1.00 | Mean Rank =   3.10 | Mean AE = 0.034192
+  2. smq_et__quant_kde              | Median Rank =   7.00 | Mean Rank =   7.80 | Mean AE = 0.037302
+  3. smq_et__quant_qua              | Median Rank =   7.50 | Mean Rank =   9.20 | Mean AE = 0.037458
+  4. smq_et__mqd_quant              | Median Rank =   8.00 | Mean Rank =   9.67 | Mean AE = 0.037367
+  5. smq_et__mqd_rank               | Median Rank =   8.50 | Mean Rank =   9.40 | Mean AE = 0.035631
+  6. smq_et__completo               | Median Rank =   8.50 | Mean Rank =   8.70 | Mean AE = 0.035845
+  7. smq_et__mqd_kde                | Median Rank =   9.50 | Mean Rank =   8.87 | Mean AE = 0.036126
+  8. smq_et__quant_shape            | Median Rank =  11.00 | Mean Rank =  10.60 | Mean AE = 0.038177
+  9. smq_et__mqd_ecdf               | Median Rank =  11.50 | Mean Rank =  11.77 | Mean AE = 0.036140
+ 10. smq_et__mqd_shape              | Median Rank =  12.00 | Mean Rank =  11.93 | Mean AE = 0.036946
+ 11. smq_et__mqd_logit              | Median Rank =  13.00 | Mean Rank =  14.33 | Mean AE = 0.036457
+ 12. smq_et__quant_logit            | Median Rank =  13.00 | Mean Rank =  12.37 | Mean AE = 0.037818
+ 13. smq_et__quant_boot             | Median Rank =  13.50 | Mean Rank =  12.57 | Mean AE = 0.038709
+ 14. smq_et__mom_qua                | Median Rank =  14.00 | Mean Rank =  14.40 | Mean AE = 0.036809
+ 15. smq_et__mom_qua_dec            | Median Rank =  15.00 | Mean Rank =  14.73 | Mean AE = 0.036943
+ 16. smq_et__quant_mix              | Median Rank =  15.00 | Mean Rank =  14.03 | Mean AE = 0.038656
+ 17. smq_et__mqd_mix                | Median Rank =  16.00 | Mean Rank =  15.17 | Mean AE = 0.036840
+ 18. smq_et__intr_quants            | Median Rank =  19.50 | Mean Rank =  16.93 | Mean AE = 0.042813
+ 19. smq_et__mqd_quants_kde         | Median Rank =  20.00 | Mean Rank =  17.60 | Mean AE = 0.043033
+ 20. smq_et__mqd_quants_shape       | Median Rank =  20.50 | Mean Rank =  18.27 | Mean AE = 0.043092
+ 21. smq_et__mqd_emd                | Median Rank =  20.50 | Mean Rank =  20.00 | Mean AE = 0.038247
+ 22. smq_et__mqd_quants             | Median Rank =  21.50 | Mean Rank =  18.60 | Mean AE = 0.043232
+ 23. smq_et__kde                    | Median Rank =  22.00 | Mean Rank =  18.13 | Mean AE = 0.039185
+ 24. smq_et__tudo                   | Median Rank =  23.00 | Mean Rank =  20.50 | Mean AE = 0.043409
+ 25. smq_et__momentos               | Median Rank =  24.00 | Mean Rank =  21.43 | Mean AE = 0.040920
+ 26. smq_et__mqd_quant2             | Median Rank =  26.50 | Mean Rank =  25.03 | Mean AE = 0.047146
+ 27. smq_et__mqd_dist               | Median Rank =  27.00 | Mean Rank =  25.90 | Mean AE = 0.044044
+ 28. smq_et__logit                  | Median Rank =  27.00 | Mean Rank =  21.70 | Mean AE = 0.040233
+ 29. smq_et__shape                  | Median Rank =  28.50 | Mean Rank =  24.63 | Mean AE = 0.049362
+ 30. smq_et__mix                    | Median Rank =  30.00 | Mean Rank =  27.63 | Mean AE = 0.050440
+ 31. smq_et__boot                   | Median Rank =  31.00 | Mean Rank =  31.00 | Mean AE = 0.246200
+
+Salvo: boxplots_binario_rf/rank_boxplot_familia_smq_gbr.png (30 datasets, 31 modelos)
+Ranking — Binary, RF base classifier — $\mathrm{SMQ}_{\mathrm{GBR}}$ across feature sets
+  1. smq_gbr__mqd_emq2              | Median Rank =   3.00 | Mean Rank =   5.30 | Mean AE = 0.037909
+  2. smq_gbr__quant_boot            | Median Rank =   4.00 | Mean Rank =   6.17 | Mean AE = 0.039000
+  3. smq_gbr__quant_mix             | Median Rank =   5.00 | Mean Rank =   7.83 | Mean AE = 0.039364
+  4. smq_gbr__quant_logit           | Median Rank =   6.00 | Mean Rank =   8.03 | Mean AE = 0.039171
+  5. smq_gbr__quant_kde             | Median Rank =   6.50 | Mean Rank =   7.63 | Mean AE = 0.039226
+  6. smq_gbr__quant_qua             | Median Rank =   7.00 | Mean Rank =   8.70 | Mean AE = 0.039780
+  7. smq_gbr__quant_shape           | Median Rank =   7.50 | Mean Rank =   8.57 | Mean AE = 0.039914
+  8. smq_gbr__mqd_quant             | Median Rank =   8.00 | Mean Rank =   9.57 | Mean AE = 0.039929
+  9. smq_gbr__mqd_rank              | Median Rank =   9.00 | Mean Rank =  10.07 | Mean AE = 0.038972
+ 10. smq_gbr__mqd_ecdf              | Median Rank =  11.50 | Mean Rank =  11.27 | Mean AE = 0.039073
+ 11. smq_gbr__mqd_kde               | Median Rank =  12.00 | Mean Rank =  11.27 | Mean AE = 0.039251
+ 12. smq_gbr__momentos              | Median Rank =  12.50 | Mean Rank =  12.80 | Mean AE = 0.040025
+ 13. smq_gbr__mom_qua               | Median Rank =  14.00 | Mean Rank =  14.13 | Mean AE = 0.039963
+ 14. smq_gbr__mqd_logit             | Median Rank =  14.50 | Mean Rank =  14.17 | Mean AE = 0.039886
+ 15. smq_gbr__mqd_shape             | Median Rank =  14.50 | Mean Rank =  14.57 | Mean AE = 0.039834
+ 16. smq_gbr__mom_qua_dec           | Median Rank =  15.00 | Mean Rank =  14.33 | Mean AE = 0.039700
+ 17. smq_gbr__completo              | Median Rank =  15.00 | Mean Rank =  14.27 | Mean AE = 0.039976
+ 18. smq_gbr__mqd_mix               | Median Rank =  16.00 | Mean Rank =  15.20 | Mean AE = 0.039947
+ 19. smq_gbr__mqd_emd               | Median Rank =  19.00 | Mean Rank =  17.67 | Mean AE = 0.041171
+ 20. smq_gbr__kde                   | Median Rank =  20.00 | Mean Rank =  17.50 | Mean AE = 0.041817
+ 21. smq_gbr__logit                 | Median Rank =  21.00 | Mean Rank =  18.93 | Mean AE = 0.041989
+ 22. smq_gbr__shape                 | Median Rank =  23.00 | Mean Rank =  21.80 | Mean AE = 0.049664
+ 23. smq_gbr__mqd_dist              | Median Rank =  24.00 | Mean Rank =  23.70 | Mean AE = 0.047536
+ 24. smq_gbr__intr_quants           | Median Rank =  25.00 | Mean Rank =  24.00 | Mean AE = 0.052389
+ 25. smq_gbr__mqd_quants_shape      | Median Rank =  25.00 | Mean Rank =  24.37 | Mean AE = 0.052984
+ 26. smq_gbr__mqd_quants            | Median Rank =  25.00 | Mean Rank =  22.77 | Mean AE = 0.052300
+ 27. smq_gbr__mqd_quants_kde        | Median Rank =  25.00 | Mean Rank =  23.27 | Mean AE = 0.052265
+ 28. smq_gbr__tudo                  | Median Rank =  26.50 | Mean Rank =  25.20 | Mean AE = 0.053183
+ 29. smq_gbr__mqd_quant2            | Median Rank =  28.00 | Mean Rank =  26.30 | Mean AE = 0.054844
+ 30. smq_gbr__mix                   | Median Rank =  30.00 | Mean Rank =  25.63 | Mean AE = 0.051894
+ 31. smq_gbr__boot                  | Median Rank =  31.00 | Mean Rank =  31.00 | Mean AE = 0.242252
+
+Salvo: boxplots_binario_rf/rank_boxplot_familia_smq_iso.png (30 datasets, 31 modelos)
+Ranking — Binary, RF base classifier — $\mathrm{SMQ}_{\mathrm{ISO}}$ across feature sets
+  1. smq_iso__mom_qua               | Median Rank =   2.00 | Mean Rank =   3.87 | Mean AE = 0.069849
+  2. smq_iso__momentos              | Median Rank =   3.00 | Mean Rank =   7.67 | Mean AE = 0.069810
+  3. smq_iso__quant_qua             | Median Rank =   5.00 | Mean Rank =   6.43 | Mean AE = 0.070849
+  4. smq_iso__mqd_kde               | Median Rank =   7.00 | Mean Rank =   9.37 | Mean AE = 0.075021
+  5. smq_iso__mqd_quants_kde        | Median Rank =   7.00 | Mean Rank =   9.37 | Mean AE = 0.075021
+  6. smq_iso__quant_kde             | Median Rank =   8.50 | Mean Rank =  11.97 | Mean AE = 0.082388
+  7. smq_iso__kde                   | Median Rank =   8.50 | Mean Rank =  11.97 | Mean AE = 0.082388
+  8. smq_iso__mqd_dist              | Median Rank =  10.50 | Mean Rank =  11.13 | Mean AE = 0.076560
+  9. smq_iso__mqd_emq2              | Median Rank =  10.50 | Mean Rank =  11.13 | Mean AE = 0.076560
+ 10. smq_iso__mqd_quant2            | Median Rank =  10.50 | Mean Rank =  11.13 | Mean AE = 0.076560
+ 11. smq_iso__mqd_quants            | Median Rank =  10.50 | Mean Rank =  11.13 | Mean AE = 0.076560
+ 12. smq_iso__mqd_rank              | Median Rank =  10.50 | Mean Rank =  11.13 | Mean AE = 0.076560
+ 13. smq_iso__mqd_quant             | Median Rank =  10.50 | Mean Rank =  11.13 | Mean AE = 0.076560
+ 14. smq_iso__mqd_ecdf              | Median Rank =  10.50 | Mean Rank =  11.13 | Mean AE = 0.076560
+ 15. smq_iso__mom_qua_dec           | Median Rank =  10.50 | Mean Rank =  11.13 | Mean AE = 0.076560
+ 16. smq_iso__mqd_emd               | Median Rank =  10.50 | Mean Rank =  11.13 | Mean AE = 0.076560
+ 17. smq_iso__mqd_shape             | Median Rank =  17.00 | Mean Rank =  17.47 | Mean AE = 0.083648
+ 18. smq_iso__mqd_logit             | Median Rank =  18.00 | Mean Rank =  18.20 | Mean AE = 0.088374
+ 19. smq_iso__mqd_quants_shape      | Median Rank =  19.00 | Mean Rank =  18.87 | Mean AE = 0.089862
+ 20. smq_iso__mqd_mix               | Median Rank =  19.00 | Mean Rank =  18.00 | Mean AE = 0.087991
+ 21. smq_iso__completo              | Median Rank =  21.00 | Mean Rank =  19.83 | Mean AE = 0.091705
+ 22. smq_iso__tudo                  | Median Rank =  21.00 | Mean Rank =  19.83 | Mean AE = 0.091705
+ 23. smq_iso__intr_quants           | Median Rank =  21.00 | Mean Rank =  19.83 | Mean AE = 0.091705
+ 24. smq_iso__logit                 | Median Rank =  24.50 | Mean Rank =  20.30 | Mean AE = 0.096647
+ 25. smq_iso__quant_logit           | Median Rank =  24.50 | Mean Rank =  20.30 | Mean AE = 0.096647
+ 26. smq_iso__mix                   | Median Rank =  26.50 | Mean Rank =  25.53 | Mean AE = 0.155132
+ 27. smq_iso__quant_mix             | Median Rank =  26.50 | Mean Rank =  25.53 | Mean AE = 0.155132
+ 28. smq_iso__shape                 | Median Rank =  28.50 | Mean Rank =  26.67 | Mean AE = 0.179728
+ 29. smq_iso__quant_shape           | Median Rank =  28.50 | Mean Rank =  26.67 | Mean AE = 0.179728
+ 30. smq_iso__boot                  | Median Rank =  30.50 | Mean Rank =  29.07 | Mean AE = 0.262539
+ 31. smq_iso__quant_boot            | Median Rank =  30.50 | Mean Rank =  29.07 | Mean AE = 0.262539
+
+Salvo: boxplots_binario_rf/rank_boxplot_familia_smq_rf.png (30 datasets, 31 modelos)
+Ranking — Binary, RF base classifier — $\mathrm{SMQ}_{\mathrm{RF}}$ across feature sets
+  1. smq_rf__mqd_emq2               | Median Rank =   1.00 | Mean Rank =   3.30 | Mean AE = 0.034817
+  2. smq_rf__quant_boot             | Median Rank =   5.00 | Mean Rank =   8.87 | Mean AE = 0.038798
+  3. smq_rf__quant_kde              | Median Rank =   5.00 | Mean Rank =   6.20 | Mean AE = 0.037988
+  4. smq_rf__quant_shape            | Median Rank =   5.50 | Mean Rank =   8.27 | Mean AE = 0.038682
+  5. smq_rf__quant_qua              | Median Rank =   6.00 | Mean Rank =   8.07 | Mean AE = 0.038303
+  6. smq_rf__mqd_quant              | Median Rank =   8.00 | Mean Rank =   9.83 | Mean AE = 0.038447
+  7. smq_rf__quant_mix              | Median Rank =   9.50 | Mean Rank =  10.97 | Mean AE = 0.038936
+  8. smq_rf__mqd_rank               | Median Rank =   9.50 | Mean Rank =  10.00 | Mean AE = 0.035892
+  9. smq_rf__mqd_kde                | Median Rank =  10.00 | Mean Rank =  10.40 | Mean AE = 0.036538
+ 10. smq_rf__quant_logit            | Median Rank =  10.50 | Mean Rank =  10.93 | Mean AE = 0.038603
+ 11. smq_rf__completo               | Median Rank =  10.50 | Mean Rank =  10.80 | Mean AE = 0.036527
+ 12. smq_rf__mqd_ecdf               | Median Rank =  13.00 | Mean Rank =  12.30 | Mean AE = 0.036292
+ 13. smq_rf__mqd_shape              | Median Rank =  13.00 | Mean Rank =  13.23 | Mean AE = 0.037223
+ 14. smq_rf__mqd_logit              | Median Rank =  14.50 | Mean Rank =  14.30 | Mean AE = 0.036971
+ 15. smq_rf__mom_qua                | Median Rank =  14.50 | Mean Rank =  13.63 | Mean AE = 0.036887
+ 16. smq_rf__mom_qua_dec            | Median Rank =  15.00 | Mean Rank =  14.00 | Mean AE = 0.037081
+ 17. smq_rf__mqd_mix                | Median Rank =  15.50 | Mean Rank =  14.67 | Mean AE = 0.037118
+ 18. smq_rf__kde                    | Median Rank =  18.00 | Mean Rank =  15.47 | Mean AE = 0.038799
+ 19. smq_rf__momentos               | Median Rank =  19.50 | Mean Rank =  18.27 | Mean AE = 0.040321
+ 20. smq_rf__mqd_emd                | Median Rank =  21.00 | Mean Rank =  20.50 | Mean AE = 0.040119
+ 21. smq_rf__intr_quants            | Median Rank =  21.50 | Mean Rank =  20.93 | Mean AE = 0.048747
+ 22. smq_rf__mqd_quants_kde         | Median Rank =  22.00 | Mean Rank =  20.97 | Mean AE = 0.048848
+ 23. smq_rf__mqd_quants_shape       | Median Rank =  23.00 | Mean Rank =  22.07 | Mean AE = 0.049032
+ 24. smq_rf__mqd_quants             | Median Rank =  23.50 | Mean Rank =  22.43 | Mean AE = 0.049095
+ 25. smq_rf__tudo                   | Median Rank =  24.00 | Mean Rank =  22.00 | Mean AE = 0.048716
+ 26. smq_rf__logit                  | Median Rank =  26.00 | Mean Rank =  22.30 | Mean AE = 0.040928
+ 27. smq_rf__shape                  | Median Rank =  26.50 | Mean Rank =  21.97 | Mean AE = 0.048935
+ 28. smq_rf__mqd_dist               | Median Rank =  27.00 | Mean Rank =  24.70 | Mean AE = 0.046862
+ 29. smq_rf__mqd_quant2             | Median Rank =  28.00 | Mean Rank =  26.17 | Mean AE = 0.051702
+ 30. smq_rf__mix                    | Median Rank =  30.00 | Mean Rank =  27.47 | Mean AE = 0.056209
+ 31. smq_rf__boot                   | Median Rank =  31.00 | Mean Rank =  31.00 | Mean AE = 0.243783
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_boot.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set boot
+  1. nosyn_gbr__boot                | Median Rank =   1.00 | Mean Rank =   1.33 | Mean AE = 0.241505
+  2. smq_gbr__boot                  | Median Rank =   2.00 | Mean Rank =   2.17 | Mean AE = 0.242252
+  3. smq_rf__boot                   | Median Rank =   3.00 | Mean Rank =   3.37 | Mean AE = 0.243783
+  4. nosyn_rf__boot                 | Median Rank =   4.00 | Mean Rank =   4.27 | Mean AE = 0.244975
+  5. smq_et__boot                   | Median Rank =   5.00 | Mean Rank =   5.57 | Mean AE = 0.246200
+  6. nosyn_et__boot                 | Median Rank =   6.00 | Mean Rank =   6.00 | Mean AE = 0.246624
+  7. smq_iso__boot                  | Median Rank =   7.00 | Mean Rank =   5.30 | Mean AE = 0.262539
+  8. smq_base__boot                 | Median Rank =   8.00 | Mean Rank =   8.00 | Mean AE = 0.284962
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_completo.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set ALL
+  1. nosyn_et__completo             | Median Rank =   2.00 | Mean Rank =   1.97 | Mean AE = 0.035824
+  2. smq_et__completo               | Median Rank =   2.00 | Mean Rank =   2.07 | Mean AE = 0.035845
+  3. smq_rf__completo               | Median Rank =   3.00 | Mean Rank =   3.60 | Mean AE = 0.036527
+  4. nosyn_rf__completo             | Median Rank =   3.00 | Mean Rank =   3.20 | Mean AE = 0.036487
+  5. smq_gbr__completo              | Median Rank =   5.00 | Mean Rank =   5.07 | Mean AE = 0.039976
+  6. nosyn_gbr__completo            | Median Rank =   5.00 | Mean Rank =   5.13 | Mean AE = 0.039869
+  7. smq_iso__completo              | Median Rank =   7.00 | Mean Rank =   7.03 | Mean AE = 0.091705
+  8. smq_base__completo             | Median Rank =   8.00 | Mean Rank =   7.93 | Mean AE = 0.140302
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_dist.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set dist
+  1. nosyn_et__dist                 | Median Rank =   1.00 | Mean Rank =   1.73 | Mean AE = 0.051611
+  2. nosyn_gbr__dist                | Median Rank =   2.00 | Mean Rank =   2.00 | Mean AE = 0.052380
+  3. nosyn_rf__dist                 | Median Rank =   2.00 | Mean Rank =   2.27 | Mean AE = 0.053568
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_ecdf.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set ecdf
+  1. nosyn_et__ecdf                 | Median Rank =   2.00 | Mean Rank =   1.83 | Mean AE = 0.038877
+  2. nosyn_rf__ecdf                 | Median Rank =   2.00 | Mean Rank =   1.73 | Mean AE = 0.038786
+  3. nosyn_gbr__ecdf                | Median Rank =   3.00 | Mean Rank =   2.43 | Mean AE = 0.039597
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_emd.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set emd
+  1. nosyn_et__emd                  | Median Rank =   1.00 | Mean Rank =   1.33 | Mean AE = 0.044614
+  2. nosyn_rf__emd                  | Median Rank =   2.00 | Mean Rank =   2.23 | Mean AE = 0.048374
+  3. nosyn_gbr__emd                 | Median Rank =   3.00 | Mean Rank =   2.43 | Mean AE = 0.047418
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_emd_quant2.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set emd_quant2
+  1. nosyn_et__emd_quant2           | Median Rank =   1.00 | Mean Rank =   1.07 | Mean AE = 0.047501
+  2. nosyn_rf__emd_quant2           | Median Rank =   2.00 | Mean Rank =   2.27 | Mean AE = 0.053292
+  3. nosyn_gbr__emd_quant2          | Median Rank =   3.00 | Mean Rank =   2.67 | Mean AE = 0.055892
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_emq2.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set emq2
+  1. nosyn_gbr__emq2                | Median Rank =   2.00 | Mean Rank =   2.00 | Mean AE = 0.034660
+  2. nosyn_rf__emq2                 | Median Rank =   2.00 | Mean Rank =   1.73 | Mean AE = 0.034459
+  3. nosyn_et__emq2                 | Median Rank =   3.00 | Mean Rank =   2.27 | Mean AE = 0.034786
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_intr_quants.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set intr_quants
+  1. nosyn_et__intr_quants          | Median Rank =   1.50 | Mean Rank =   1.57 | Mean AE = 0.042872
+  2. smq_et__intr_quants            | Median Rank =   2.00 | Mean Rank =   1.63 | Mean AE = 0.042813
+  3. smq_rf__intr_quants            | Median Rank =   3.50 | Mean Rank =   3.70 | Mean AE = 0.048747
+  4. nosyn_rf__intr_quants          | Median Rank =   4.00 | Mean Rank =   4.03 | Mean AE = 0.048782
+  5. smq_gbr__intr_quants           | Median Rank =   5.00 | Mean Rank =   5.07 | Mean AE = 0.052389
+  6. nosyn_gbr__intr_quants         | Median Rank =   5.00 | Mean Rank =   5.20 | Mean AE = 0.052599
+  7. smq_iso__intr_quants           | Median Rank =   7.00 | Mean Rank =   6.87 | Mean AE = 0.091705
+  8. smq_base__intr_quants          | Median Rank =   8.00 | Mean Rank =   7.93 | Mean AE = 0.140302
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_kde.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set kde
+  1. nosyn_rf__kde                  | Median Rank =   2.00 | Mean Rank =   2.67 | Mean AE = 0.038884
+  2. smq_rf__kde                    | Median Rank =   2.00 | Mean Rank =   2.53 | Mean AE = 0.038799
+  3. smq_et__kde                    | Median Rank =   3.00 | Mean Rank =   2.77 | Mean AE = 0.039185
+  4. nosyn_et__kde                  | Median Rank =   3.00 | Mean Rank =   3.13 | Mean AE = 0.039488
+  5. smq_gbr__kde                   | Median Rank =   5.00 | Mean Rank =   4.77 | Mean AE = 0.041817
+  6. nosyn_gbr__kde                 | Median Rank =   6.00 | Mean Rank =   5.20 | Mean AE = 0.042395
+  7. smq_iso__kde                   | Median Rank =   7.00 | Mean Rank =   7.07 | Mean AE = 0.082388
+  8. smq_base__kde                  | Median Rank =   8.00 | Mean Rank =   7.87 | Mean AE = 0.121661
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_logit.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set logit
+  1. nosyn_et__logit                | Median Rank =   2.00 | Mean Rank =   2.37 | Mean AE = 0.040269
+  2. smq_et__logit                  | Median Rank =   2.00 | Mean Rank =   2.57 | Mean AE = 0.040233
+  3. nosyn_rf__logit                | Median Rank =   3.00 | Mean Rank =   3.10 | Mean AE = 0.040863
+  4. smq_rf__logit                  | Median Rank =   4.00 | Mean Rank =   3.47 | Mean AE = 0.040928
+  5. smq_gbr__logit                 | Median Rank =   5.00 | Mean Rank =   4.70 | Mean AE = 0.041989
+  6. nosyn_gbr__logit               | Median Rank =   5.00 | Mean Rank =   4.97 | Mean AE = 0.042036
+  7. smq_iso__logit                 | Median Rank =   7.00 | Mean Rank =   6.87 | Mean AE = 0.096647
+  8. smq_base__logit                | Median Rank =   8.00 | Mean Rank =   7.97 | Mean AE = 0.153718
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mix.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mix
+  1. nosyn_et__mix                  | Median Rank =   2.00 | Mean Rank =   2.23 | Mean AE = 0.050064
+  2. smq_et__mix                    | Median Rank =   2.00 | Mean Rank =   2.47 | Mean AE = 0.050440
+  3. smq_gbr__mix                   | Median Rank =   3.00 | Mean Rank =   3.13 | Mean AE = 0.051894
+  4. nosyn_gbr__mix                 | Median Rank =   3.00 | Mean Rank =   2.97 | Mean AE = 0.052414
+  5. smq_rf__mix                    | Median Rank =   5.00 | Mean Rank =   5.17 | Mean AE = 0.056209
+  6. nosyn_rf__mix                  | Median Rank =   5.00 | Mean Rank =   5.03 | Mean AE = 0.056073
+  7. smq_iso__mix                   | Median Rank =   7.00 | Mean Rank =   7.03 | Mean AE = 0.155132
+  8. smq_base__mix                  | Median Rank =   8.00 | Mean Rank =   7.97 | Mean AE = 0.198118
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mom_qua.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set MOM+QUA
+  1. nosyn_et__mom_qua              | Median Rank =   2.00 | Mean Rank =   1.97 | Mean AE = 0.036755
+  2. smq_et__mom_qua                | Median Rank =   2.00 | Mean Rank =   2.57 | Mean AE = 0.036809
+  3. nosyn_rf__mom_qua              | Median Rank =   3.00 | Mean Rank =   3.30 | Mean AE = 0.036885
+  4. smq_rf__mom_qua                | Median Rank =   4.00 | Mean Rank =   3.60 | Mean AE = 0.036887
+  5. smq_gbr__mom_qua               | Median Rank =   5.00 | Mean Rank =   4.93 | Mean AE = 0.039963
+  6. nosyn_gbr__mom_qua             | Median Rank =   5.00 | Mean Rank =   4.63 | Mean AE = 0.039885
+  7. smq_iso__mom_qua               | Median Rank =   7.00 | Mean Rank =   7.07 | Mean AE = 0.069849
+  8. smq_base__mom_qua              | Median Rank =   8.00 | Mean Rank =   7.93 | Mean AE = 0.127720
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mom_qua_dec.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set MOM+QUA+DEC
+  1. nosyn_et__mom_qua_dec          | Median Rank =   1.50 | Mean Rank =   1.97 | Mean AE = 0.036807
+  2. smq_et__mom_qua_dec            | Median Rank =   2.00 | Mean Rank =   2.43 | Mean AE = 0.036943
+  3. nosyn_rf__mom_qua_dec          | Median Rank =   3.00 | Mean Rank =   3.27 | Mean AE = 0.037053
+  4. smq_rf__mom_qua_dec            | Median Rank =   4.00 | Mean Rank =   3.63 | Mean AE = 0.037081
+  5. smq_gbr__mom_qua_dec           | Median Rank =   5.00 | Mean Rank =   4.97 | Mean AE = 0.039700
+  6. nosyn_gbr__mom_qua_dec         | Median Rank =   5.00 | Mean Rank =   4.87 | Mean AE = 0.039796
+  7. smq_iso__mom_qua_dec           | Median Rank =   7.00 | Mean Rank =   6.97 | Mean AE = 0.076560
+  8. smq_base__mom_qua_dec          | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.131748
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_momentos.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set MOM
+  1. smq_gbr__momentos              | Median Rank =   2.00 | Mean Rank =   2.83 | Mean AE = 0.040025
+  2. nosyn_et__momentos             | Median Rank =   3.00 | Mean Rank =   3.47 | Mean AE = 0.040837
+  3. nosyn_gbr__momentos            | Median Rank =   3.00 | Mean Rank =   2.93 | Mean AE = 0.040067
+  4. nosyn_rf__momentos             | Median Rank =   3.50 | Mean Rank =   3.47 | Mean AE = 0.040313
+  5. smq_rf__momentos               | Median Rank =   4.00 | Mean Rank =   3.83 | Mean AE = 0.040321
+  6. smq_et__momentos               | Median Rank =   5.00 | Mean Rank =   4.47 | Mean AE = 0.040920
+  7. smq_iso__momentos              | Median Rank =   7.00 | Mean Rank =   7.03 | Mean AE = 0.069810
+  8. smq_base__momentos             | Median Rank =   8.00 | Mean Rank =   7.97 | Mean AE = 0.121320
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_dist.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_dist
+  1. nosyn_et__mqd_dist             | Median Rank =   2.00 | Mean Rank =   2.07 | Mean AE = 0.044041
+  2. smq_et__mqd_dist               | Median Rank =   2.00 | Mean Rank =   2.10 | Mean AE = 0.044044
+  3. smq_rf__mqd_dist               | Median Rank =   4.00 | Mean Rank =   3.80 | Mean AE = 0.046862
+  4. nosyn_rf__mqd_dist             | Median Rank =   4.00 | Mean Rank =   4.17 | Mean AE = 0.046996
+  5. smq_gbr__mqd_dist              | Median Rank =   5.00 | Mean Rank =   4.47 | Mean AE = 0.047536
+  6. nosyn_gbr__mqd_dist            | Median Rank =   5.00 | Mean Rank =   4.60 | Mean AE = 0.047944
+  7. smq_iso__mqd_dist              | Median Rank =   7.00 | Mean Rank =   6.90 | Mean AE = 0.076560
+  8. smq_base__mqd_dist             | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.131748
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_ecdf.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_ecdf
+  1. nosyn_et__mqd_ecdf             | Median Rank =   1.00 | Mean Rank =   1.83 | Mean AE = 0.035999
+  2. smq_et__mqd_ecdf               | Median Rank =   2.00 | Mean Rank =   2.57 | Mean AE = 0.036140
+  3. nosyn_rf__mqd_ecdf             | Median Rank =   3.00 | Mean Rank =   3.43 | Mean AE = 0.036289
+  4. smq_rf__mqd_ecdf               | Median Rank =   4.00 | Mean Rank =   3.90 | Mean AE = 0.036292
+  5. smq_gbr__mqd_ecdf              | Median Rank =   5.00 | Mean Rank =   4.53 | Mean AE = 0.039073
+  6. nosyn_gbr__mqd_ecdf            | Median Rank =   5.50 | Mean Rank =   4.87 | Mean AE = 0.039449
+  7. smq_iso__mqd_ecdf              | Median Rank =   7.00 | Mean Rank =   6.97 | Mean AE = 0.076560
+  8. smq_base__mqd_ecdf             | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.131748
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_emd.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_emd
+  1. nosyn_et__mqd_emd              | Median Rank =   2.00 | Mean Rank =   2.13 | Mean AE = 0.038334
+  2. smq_et__mqd_emd                | Median Rank =   2.00 | Mean Rank =   2.23 | Mean AE = 0.038247
+  3. smq_rf__mqd_emd                | Median Rank =   3.50 | Mean Rank =   3.97 | Mean AE = 0.040119
+  4. nosyn_rf__mqd_emd              | Median Rank =   4.00 | Mean Rank =   3.53 | Mean AE = 0.040097
+  5. smq_gbr__mqd_emd               | Median Rank =   5.00 | Mean Rank =   4.53 | Mean AE = 0.041171
+  6. nosyn_gbr__mqd_emd             | Median Rank =   5.00 | Mean Rank =   4.63 | Mean AE = 0.041363
+  7. smq_iso__mqd_emd               | Median Rank =   7.00 | Mean Rank =   7.07 | Mean AE = 0.076560
+  8. smq_base__mqd_emd              | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.131748
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_emq2.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_emq2
+  1. nosyn_et__mqd_emq2             | Median Rank =   1.00 | Mean Rank =   1.60 | Mean AE = 0.034129
+  2. smq_et__mqd_emq2               | Median Rank =   2.00 | Mean Rank =   2.20 | Mean AE = 0.034192
+  3. nosyn_rf__mqd_emq2             | Median Rank =   3.00 | Mean Rank =   3.17 | Mean AE = 0.034772
+  4. smq_rf__mqd_emq2               | Median Rank =   4.00 | Mean Rank =   3.53 | Mean AE = 0.034817
+  5. nosyn_gbr__mqd_emq2            | Median Rank =   5.00 | Mean Rank =   5.00 | Mean AE = 0.037811
+  6. smq_gbr__mqd_emq2              | Median Rank =   6.00 | Mean Rank =   5.57 | Mean AE = 0.037909
+  7. smq_iso__mqd_emq2              | Median Rank =   7.00 | Mean Rank =   7.03 | Mean AE = 0.076560
+  8. smq_base__mqd_emq2             | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.131748
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_kde.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_kde
+  1. nosyn_et__mqd_kde              | Median Rank =   1.00 | Mean Rank =   1.63 | Mean AE = 0.036006
+  2. smq_et__mqd_kde                | Median Rank =   2.00 | Mean Rank =   2.27 | Mean AE = 0.036126
+  3. nosyn_rf__mqd_kde              | Median Rank =   3.00 | Mean Rank =   3.20 | Mean AE = 0.036502
+  4. smq_rf__mqd_kde                | Median Rank =   4.00 | Mean Rank =   3.87 | Mean AE = 0.036538
+  5. smq_gbr__mqd_kde               | Median Rank =   5.00 | Mean Rank =   4.93 | Mean AE = 0.039251
+  6. nosyn_gbr__mqd_kde             | Median Rank =   6.00 | Mean Rank =   5.10 | Mean AE = 0.039291
+  7. smq_iso__mqd_kde               | Median Rank =   7.00 | Mean Rank =   7.10 | Mean AE = 0.075021
+  8. smq_base__mqd_kde              | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.130920
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_logit.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_logit
+  1. nosyn_et__mqd_logit            | Median Rank =   1.00 | Mean Rank =   1.73 | Mean AE = 0.036318
+  2. smq_et__mqd_logit              | Median Rank =   2.00 | Mean Rank =   2.57 | Mean AE = 0.036457
+  3. nosyn_rf__mqd_logit            | Median Rank =   3.00 | Mean Rank =   3.33 | Mean AE = 0.036956
+  4. smq_rf__mqd_logit              | Median Rank =   4.00 | Mean Rank =   3.67 | Mean AE = 0.036971
+  5. smq_gbr__mqd_logit             | Median Rank =   5.00 | Mean Rank =   5.03 | Mean AE = 0.039886
+  6. nosyn_gbr__mqd_logit           | Median Rank =   5.00 | Mean Rank =   4.80 | Mean AE = 0.040009
+  7. smq_iso__mqd_logit             | Median Rank =   7.00 | Mean Rank =   6.97 | Mean AE = 0.088374
+  8. smq_base__mqd_logit            | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.136257
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_mix.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_mix
+  1. nosyn_et__mqd_mix              | Median Rank =   1.50 | Mean Rank =   1.87 | Mean AE = 0.036721
+  2. smq_et__mqd_mix                | Median Rank =   2.00 | Mean Rank =   2.53 | Mean AE = 0.036840
+  3. smq_rf__mqd_mix                | Median Rank =   3.00 | Mean Rank =   3.47 | Mean AE = 0.037118
+  4. nosyn_rf__mqd_mix              | Median Rank =   4.00 | Mean Rank =   3.40 | Mean AE = 0.037124
+  5. smq_gbr__mqd_mix               | Median Rank =   5.00 | Mean Rank =   4.73 | Mean AE = 0.039947
+  6. nosyn_gbr__mqd_mix             | Median Rank =   5.50 | Mean Rank =   5.00 | Mean AE = 0.040090
+  7. smq_iso__mqd_mix               | Median Rank =   7.00 | Mean Rank =   7.10 | Mean AE = 0.087991
+  8. smq_base__mqd_mix              | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.137059
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_quant.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_quant
+  1. nosyn_et__mqd_quant            | Median Rank =   1.00 | Mean Rank =   1.87 | Mean AE = 0.037295
+  2. smq_et__mqd_quant              | Median Rank =   2.00 | Mean Rank =   2.60 | Mean AE = 0.037367
+  3. nosyn_rf__mqd_quant            | Median Rank =   3.00 | Mean Rank =   3.40 | Mean AE = 0.038432
+  4. smq_rf__mqd_quant              | Median Rank =   4.00 | Mean Rank =   3.53 | Mean AE = 0.038447
+  5. smq_gbr__mqd_quant             | Median Rank =   5.00 | Mean Rank =   4.80 | Mean AE = 0.039929
+  6. nosyn_gbr__mqd_quant           | Median Rank =   5.50 | Mean Rank =   4.87 | Mean AE = 0.040057
+  7. smq_iso__mqd_quant             | Median Rank =   7.00 | Mean Rank =   7.03 | Mean AE = 0.076560
+  8. smq_base__mqd_quant            | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.131748
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_quant2.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_quant2
+  1. nosyn_et__mqd_quant2           | Median Rank =   1.00 | Mean Rank =   1.53 | Mean AE = 0.047021
+  2. smq_et__mqd_quant2             | Median Rank =   2.00 | Mean Rank =   1.77 | Mean AE = 0.047146
+  3. smq_rf__mqd_quant2             | Median Rank =   4.00 | Mean Rank =   4.03 | Mean AE = 0.051702
+  4. nosyn_rf__mqd_quant2           | Median Rank =   4.00 | Mean Rank =   3.77 | Mean AE = 0.051783
+  5. smq_gbr__mqd_quant2            | Median Rank =   5.00 | Mean Rank =   5.10 | Mean AE = 0.054844
+  6. nosyn_gbr__mqd_quant2          | Median Rank =   6.00 | Mean Rank =   5.57 | Mean AE = 0.055377
+  7. smq_iso__mqd_quant2            | Median Rank =   7.00 | Mean Rank =   6.53 | Mean AE = 0.076560
+  8. smq_base__mqd_quant2           | Median Rank =   8.00 | Mean Rank =   7.70 | Mean AE = 0.131748
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_quants.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_quants
+  1. smq_et__mqd_quants             | Median Rank =   1.00 | Mean Rank =   1.63 | Mean AE = 0.043232
+  2. nosyn_et__mqd_quants           | Median Rank =   2.00 | Mean Rank =   1.67 | Mean AE = 0.043191
+  3. nosyn_rf__mqd_quants           | Median Rank =   3.50 | Mean Rank =   3.67 | Mean AE = 0.049060
+  4. smq_rf__mqd_quants             | Median Rank =   4.00 | Mean Rank =   3.97 | Mean AE = 0.049095
+  5. smq_gbr__mqd_quants            | Median Rank =   5.00 | Mean Rank =   5.03 | Mean AE = 0.052300
+  6. nosyn_gbr__mqd_quants          | Median Rank =   6.00 | Mean Rank =   5.53 | Mean AE = 0.052601
+  7. smq_iso__mqd_quants            | Median Rank =   7.00 | Mean Rank =   6.63 | Mean AE = 0.076560
+  8. smq_base__mqd_quants           | Median Rank =   8.00 | Mean Rank =   7.87 | Mean AE = 0.131748
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_quants_kde.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_quants_kde
+  1. nosyn_et__mqd_quants_kde       | Median Rank =   2.00 | Mean Rank =   1.57 | Mean AE = 0.043096
+  2. smq_et__mqd_quants_kde         | Median Rank =   2.00 | Mean Rank =   1.70 | Mean AE = 0.043033
+  3. smq_rf__mqd_quants_kde         | Median Rank =   4.00 | Mean Rank =   3.70 | Mean AE = 0.048848
+  4. nosyn_rf__mqd_quants_kde       | Median Rank =   4.00 | Mean Rank =   3.83 | Mean AE = 0.048881
+  5. nosyn_gbr__mqd_quants_kde      | Median Rank =   5.00 | Mean Rank =   5.30 | Mean AE = 0.052231
+  6. smq_gbr__mqd_quants_kde        | Median Rank =   6.00 | Mean Rank =   5.50 | Mean AE = 0.052265
+  7. smq_iso__mqd_quants_kde        | Median Rank =   7.00 | Mean Rank =   6.63 | Mean AE = 0.075021
+  8. smq_base__mqd_quants_kde       | Median Rank =   8.00 | Mean Rank =   7.77 | Mean AE = 0.130920
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_quants_shape.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_quants_shape
+  1. smq_et__mqd_quants_shape       | Median Rank =   1.50 | Mean Rank =   1.53 | Mean AE = 0.043092
+  2. nosyn_et__mqd_quants_shape     | Median Rank =   2.00 | Mean Rank =   1.77 | Mean AE = 0.043224
+  3. smq_rf__mqd_quants_shape       | Median Rank =   4.00 | Mean Rank =   3.70 | Mean AE = 0.049032
+  4. nosyn_rf__mqd_quants_shape     | Median Rank =   4.00 | Mean Rank =   3.93 | Mean AE = 0.049069
+  5. nosyn_gbr__mqd_quants_shape    | Median Rank =   5.00 | Mean Rank =   4.97 | Mean AE = 0.052942
+  6. smq_gbr__mqd_quants_shape      | Median Rank =   6.00 | Mean Rank =   5.30 | Mean AE = 0.052984
+  7. smq_iso__mqd_quants_shape      | Median Rank =   7.00 | Mean Rank =   6.90 | Mean AE = 0.089862
+  8. smq_base__mqd_quants_shape     | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.136924
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_rank.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_rank
+  1. nosyn_et__mqd_rank             | Median Rank =   2.00 | Mean Rank =   2.10 | Mean AE = 0.035540
+  2. smq_et__mqd_rank               | Median Rank =   2.00 | Mean Rank =   2.67 | Mean AE = 0.035631
+  3. smq_rf__mqd_rank               | Median Rank =   3.00 | Mean Rank =   3.43 | Mean AE = 0.035892
+  4. nosyn_rf__mqd_rank             | Median Rank =   3.00 | Mean Rank =   3.33 | Mean AE = 0.035877
+  5. smq_gbr__mqd_rank              | Median Rank =   5.00 | Mean Rank =   4.93 | Mean AE = 0.038972
+  6. nosyn_gbr__mqd_rank            | Median Rank =   5.00 | Mean Rank =   4.67 | Mean AE = 0.038946
+  7. smq_iso__mqd_rank              | Median Rank =   7.00 | Mean Rank =   6.97 | Mean AE = 0.076560
+  8. smq_base__mqd_rank             | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.131748
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_mqd_shape.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set mqd_shape
+  1. nosyn_et__mqd_shape            | Median Rank =   1.00 | Mean Rank =   1.97 | Mean AE = 0.036868
+  2. smq_et__mqd_shape              | Median Rank =   2.00 | Mean Rank =   2.53 | Mean AE = 0.036946
+  3. nosyn_rf__mqd_shape            | Median Rank =   3.00 | Mean Rank =   2.97 | Mean AE = 0.037194
+  4. smq_rf__mqd_shape              | Median Rank =   4.00 | Mean Rank =   3.50 | Mean AE = 0.037223
+  5. smq_gbr__mqd_shape             | Median Rank =   5.00 | Mean Rank =   5.03 | Mean AE = 0.039834
+  6. nosyn_gbr__mqd_shape           | Median Rank =   5.50 | Mean Rank =   5.00 | Mean AE = 0.040092
+  7. smq_iso__mqd_shape             | Median Rank =   7.00 | Mean Rank =   7.10 | Mean AE = 0.083648
+  8. smq_base__mqd_shape            | Median Rank =   8.00 | Mean Rank =   7.90 | Mean AE = 0.134255
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set quant
+  1. nosyn_et__quant                | Median Rank =   2.00 | Mean Rank =   2.07 | Mean AE = 0.038801
+  2. nosyn_gbr__quant               | Median Rank =   2.00 | Mean Rank =   2.13 | Mean AE = 0.039152
+  3. nosyn_rf__quant                | Median Rank =   2.00 | Mean Rank =   1.80 | Mean AE = 0.038866
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant2.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set quant2
+  1. nosyn_et__quant2               | Median Rank =   1.00 | Mean Rank =   1.07 | Mean AE = 0.049512
+  2. nosyn_rf__quant2               | Median Rank =   2.00 | Mean Rank =   2.27 | Mean AE = 0.054764
+  3. nosyn_gbr__quant2              | Median Rank =   3.00 | Mean Rank =   2.67 | Mean AE = 0.058047
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant_boot.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set quant_boot
+  1. nosyn_rf__quant_boot           | Median Rank =   3.00 | Mean Rank =   3.17 | Mean AE = 0.038819
+  2. smq_et__quant_boot             | Median Rank =   3.00 | Mean Rank =   3.50 | Mean AE = 0.038709
+  3. smq_rf__quant_boot             | Median Rank =   3.00 | Mean Rank =   3.10 | Mean AE = 0.038798
+  4. nosyn_et__quant_boot           | Median Rank =   4.00 | Mean Rank =   3.67 | Mean AE = 0.038739
+  5. smq_gbr__quant_boot            | Median Rank =   4.00 | Mean Rank =   3.73 | Mean AE = 0.039000
+  6. nosyn_gbr__quant_boot          | Median Rank =   4.00 | Mean Rank =   3.83 | Mean AE = 0.038944
+  7. smq_iso__quant_boot            | Median Rank =   7.00 | Mean Rank =   7.00 | Mean AE = 0.262539
+  8. smq_base__quant_boot           | Median Rank =   8.00 | Mean Rank =   8.00 | Mean AE = 0.284962
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant_dist.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set quant_dist
+  1. nosyn_et__quant_dist           | Median Rank =   1.00 | Mean Rank =   1.33 | Mean AE = 0.043349
+  2. nosyn_rf__quant_dist           | Median Rank =   2.00 | Mean Rank =   2.00 | Mean AE = 0.045639
+  3. nosyn_gbr__quant_dist          | Median Rank =   3.00 | Mean Rank =   2.67 | Mean AE = 0.046890
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant_ecdf.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set quant_ecdf
+  1. nosyn_et__quant_ecdf           | Median Rank =   2.00 | Mean Rank =   1.60 | Mean AE = 0.037470
+  2. nosyn_rf__quant_ecdf           | Median Rank =   2.00 | Mean Rank =   2.03 | Mean AE = 0.038192
+  3. nosyn_gbr__quant_ecdf          | Median Rank =   3.00 | Mean Rank =   2.37 | Mean AE = 0.038480
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant_kde.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set quant_kde
+  1. nosyn_et__quant_kde            | Median Rank =   2.50 | Mean Rank =   2.57 | Mean AE = 0.037276
+  2. nosyn_rf__quant_kde            | Median Rank =   2.50 | Mean Rank =   2.53 | Mean AE = 0.037841
+  3. smq_et__quant_kde              | Median Rank =   3.00 | Mean Rank =   2.93 | Mean AE = 0.037302
+  4. smq_rf__quant_kde              | Median Rank =   3.50 | Mean Rank =   3.47 | Mean AE = 0.037988
+  5. smq_gbr__quant_kde             | Median Rank =   5.00 | Mean Rank =   4.83 | Mean AE = 0.039226
+  6. nosyn_gbr__quant_kde           | Median Rank =   5.00 | Mean Rank =   4.67 | Mean AE = 0.039037
+  7. smq_iso__quant_kde             | Median Rank =   7.00 | Mean Rank =   7.13 | Mean AE = 0.082388
+  8. smq_base__quant_kde            | Median Rank =   8.00 | Mean Rank =   7.87 | Mean AE = 0.121661
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant_logit.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set quant_logit
+  1. nosyn_et__quant_logit          | Median Rank =   3.00 | Mean Rank =   2.57 | Mean AE = 0.037784
+  2. nosyn_rf__quant_logit          | Median Rank =   3.00 | Mean Rank =   2.97 | Mean AE = 0.038509
+  3. smq_et__quant_logit            | Median Rank =   3.00 | Mean Rank =   2.93 | Mean AE = 0.037818
+  4. smq_rf__quant_logit            | Median Rank =   4.00 | Mean Rank =   3.73 | Mean AE = 0.038603
+  5. smq_gbr__quant_logit           | Median Rank =   5.00 | Mean Rank =   4.37 | Mean AE = 0.039171
+  6. nosyn_gbr__quant_logit         | Median Rank =   5.00 | Mean Rank =   4.43 | Mean AE = 0.039124
+  7. smq_iso__quant_logit           | Median Rank =   7.00 | Mean Rank =   7.03 | Mean AE = 0.096647
+  8. smq_base__quant_logit          | Median Rank =   8.00 | Mean Rank =   7.97 | Mean AE = 0.153718
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant_mix.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set quant_mix
+  1. nosyn_et__quant_mix            | Median Rank =   2.00 | Mean Rank =   2.77 | Mean AE = 0.038539
+  2. smq_et__quant_mix              | Median Rank =   2.50 | Mean Rank =   3.27 | Mean AE = 0.038656
+  3. nosyn_rf__quant_mix            | Median Rank =   3.00 | Mean Rank =   3.00 | Mean AE = 0.038745
+  4. smq_rf__quant_mix              | Median Rank =   4.00 | Mean Rank =   3.63 | Mean AE = 0.038936
+  5. smq_gbr__quant_mix             | Median Rank =   5.00 | Mean Rank =   4.10 | Mean AE = 0.039364
+  6. nosyn_gbr__quant_mix           | Median Rank =   5.00 | Mean Rank =   4.23 | Mean AE = 0.039466
+  7. smq_iso__quant_mix             | Median Rank =   7.00 | Mean Rank =   7.03 | Mean AE = 0.155132
+  8. smq_base__quant_mix            | Median Rank =   8.00 | Mean Rank =   7.97 | Mean AE = 0.198118
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant_qua.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set quant_qua
+  1. nosyn_et__quant_qua            | Median Rank =   2.00 | Mean Rank =   2.27 | Mean AE = 0.037347
+  2. smq_et__quant_qua              | Median Rank =   2.50 | Mean Rank =   2.90 | Mean AE = 0.037458
+  3. nosyn_rf__quant_qua            | Median Rank =   3.00 | Mean Rank =   3.00 | Mean AE = 0.038230
+  4. smq_rf__quant_qua              | Median Rank =   4.00 | Mean Rank =   3.50 | Mean AE = 0.038303
+  5. nosyn_gbr__quant_qua           | Median Rank =   5.00 | Mean Rank =   4.40 | Mean AE = 0.039720
+  6. smq_gbr__quant_qua             | Median Rank =   5.50 | Mean Rank =   4.93 | Mean AE = 0.039780
+  7. smq_iso__quant_qua             | Median Rank =   7.00 | Mean Rank =   7.17 | Mean AE = 0.070849
+  8. smq_base__quant_qua            | Median Rank =   8.00 | Mean Rank =   7.83 | Mean AE = 0.130921
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quant_shape.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set quant_shape
+  1. nosyn_et__quant_shape          | Median Rank =   3.00 | Mean Rank =   2.67 | Mean AE = 0.038103
+  2. nosyn_rf__quant_shape          | Median Rank =   3.00 | Mean Rank =   3.10 | Mean AE = 0.038653
+  3. smq_rf__quant_shape            | Median Rank =   3.00 | Mean Rank =   3.17 | Mean AE = 0.038682
+  4. smq_et__quant_shape            | Median Rank =   3.00 | Mean Rank =   3.10 | Mean AE = 0.038177
+  5. smq_gbr__quant_shape           | Median Rank =   5.00 | Mean Rank =   4.57 | Mean AE = 0.039914
+  6. nosyn_gbr__quant_shape         | Median Rank =   5.00 | Mean Rank =   4.60 | Mean AE = 0.040156
+  7. smq_iso__quant_shape           | Median Rank =   7.00 | Mean Rank =   7.07 | Mean AE = 0.179728
+  8. smq_base__quant_shape          | Median Rank =   8.00 | Mean Rank =   7.73 | Mean AE = 0.196679
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quants.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set quants
+  1. nosyn_et__quants               | Median Rank =   1.00 | Mean Rank =   1.07 | Mean AE = 0.043704
+  2. nosyn_rf__quants               | Median Rank =   2.00 | Mean Rank =   2.23 | Mean AE = 0.049628
+  3. nosyn_gbr__quants              | Median Rank =   3.00 | Mean Rank =   2.70 | Mean AE = 0.052965
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_quants_rank.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set quants_rank
+  1. nosyn_et__quants_rank          | Median Rank =   1.00 | Mean Rank =   1.03 | Mean AE = 0.043213
+  2. nosyn_rf__quants_rank          | Median Rank =   2.00 | Mean Rank =   2.27 | Mean AE = 0.048720
+  3. nosyn_gbr__quants_rank         | Median Rank =   3.00 | Mean Rank =   2.70 | Mean AE = 0.052055
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_rank.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set rank
+  1. nosyn_gbr__rank                | Median Rank =   2.00 | Mean Rank =   1.90 | Mean AE = 0.039158
+  2. nosyn_rf__rank                 | Median Rank =   2.00 | Mean Rank =   1.63 | Mean AE = 0.039061
+  3. nosyn_et__rank                 | Median Rank =   3.00 | Mean Rank =   2.47 | Mean AE = 0.039565
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_rel.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set rel
+  1. nosyn_et__rel                  | Median Rank =   1.00 | Mean Rank =   1.03 | Mean AE = 0.044301
+  2. nosyn_rf__rel                  | Median Rank =   2.00 | Mean Rank =   2.23 | Mean AE = 0.049503
+  3. nosyn_gbr__rel                 | Median Rank =   3.00 | Mean Rank =   2.73 | Mean AE = 0.053199
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_sem_quant.png (30 datasets, 3 modelos)
+Ranking — Binary, RF base classifier — feature set sem_quant
+  1. nosyn_et__sem_quant            | Median Rank =   1.00 | Mean Rank =   1.30 | Mean AE = 0.043959
+  2. nosyn_rf__sem_quant            | Median Rank =   2.00 | Mean Rank =   2.23 | Mean AE = 0.047262
+  3. nosyn_gbr__sem_quant           | Median Rank =   3.00 | Mean Rank =   2.47 | Mean AE = 0.048296
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_shape.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set shape
+  1. nosyn_rf__shape                | Median Rank =   2.50 | Mean Rank =   2.93 | Mean AE = 0.048725
+  2. nosyn_et__shape                | Median Rank =   3.00 | Mean Rank =   3.33 | Mean AE = 0.048761
+  3. smq_rf__shape                  | Median Rank =   3.00 | Mean Rank =   3.10 | Mean AE = 0.048935
+  4. nosyn_gbr__shape               | Median Rank =   4.00 | Mean Rank =   3.77 | Mean AE = 0.049006
+  5. smq_gbr__shape                 | Median Rank =   4.00 | Mean Rank =   4.07 | Mean AE = 0.049664
+  6. smq_et__shape                  | Median Rank =   4.00 | Mean Rank =   4.00 | Mean AE = 0.049362
+  7. smq_iso__shape                 | Median Rank =   7.00 | Mean Rank =   7.07 | Mean AE = 0.179728
+  8. smq_base__shape                | Median Rank =   8.00 | Mean Rank =   7.73 | Mean AE = 0.196679
+
+Salvo: boxplots_binario_rf/rank_boxplot_variante_tudo.png (30 datasets, 8 modelos)
+Ranking — Binary, RF base classifier — feature set tudo
+  1. nosyn_et__tudo                 | Median Rank =   2.00 | Mean Rank =   1.70 | Mean AE = 0.043520
+  2. smq_et__tudo                   | Median Rank =   2.00 | Mean Rank =   1.63 | Mean AE = 0.043409
+  3. smq_rf__tudo                   | Median Rank =   3.00 | Mean Rank =   3.60 | Mean AE = 0.048716
+  4. nosyn_rf__tudo                 | Median Rank =   4.00 | Mean Rank =   3.87 | Mean AE = 0.048748
+  5. smq_gbr__tudo                  | Median Rank =   5.00 | Mean Rank =   5.17 | Mean AE = 0.053183
+  6. nosyn_gbr__tudo                | Median Rank =   5.00 | Mean Rank =   5.27 | Mean AE = 0.053342
+  7. smq_iso__tudo                  | Median Rank =   7.00 | Mean Rank =   6.83 | Mean AE = 0.091705
+  8. smq_base__tudo                 | Median Rank =   8.00 | Mean Rank =   7.93 | Mean AE = 0.140302
+

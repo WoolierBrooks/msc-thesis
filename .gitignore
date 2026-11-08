@@ -34,3 +34,26 @@ datasets/multiclass/
 datasets/
 **/moss_outputs/
 **/results/
+# Result CSVs e datasets grandes demais para o GitHub (limite de 100 MB/arquivo).
+# Ficam no disco, fora do versionamento.
+experiments/exp_043 (complete)/results.csv
+experiments/exp_044 (moss_regressors)/results_moss_regressors.csv
+experiments/datasets_multiclass/fashion-mnist.csv
+experiments/datasets_multiclass/fashion-mnist_train.csv
+experiments/datasets_multiclass/Mosquitoes.csv
+
+# Resultados brutos dos experimentos (dezenas de GB; o GitHub recusa
+# arquivos acima de 100 MB). Ficam só no servidor; os gráficos e as
+# tabelas derivadas é que são versionados.
+experiments/*/results*.csv
+experiments/*/teste*.csv
+
+# Cache do MoSS base: é reproduzível com `python moss<NN>.py`, e são
+# vários GB de .pkl que iriam para o Git LFS sem necessidade.
+experiments/*/moss_cache/
+
+# Todos os CSVs: resultados brutos e datasets passam de 100 MB (limite do
+# GitHub). Ficam no servidor e são reproduzíveis pelos scripts.
+# Observação: CSVs que JÁ estão versionados continuam versionados — o
+# .gitignore só vale para arquivos ainda não rastreados.
+*.csv

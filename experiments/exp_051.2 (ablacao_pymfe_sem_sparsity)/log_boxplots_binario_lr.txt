@@ -1,0 +1,111 @@
+
+===== results_ablacao_binario_lr.csv
+datasets: 30 | repetições: 30 | modelos: 24
+Salvo: boxplots_binario_lr/rank_boxplot_todos.png (30 datasets, 24 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — all methods
+  1. nosyn_rf__pymfe                | Median Rank =   4.00 | Mean Rank =   5.67 | Mean AE = 0.043240
+  2. nosyn_rf__ambas                | Median Rank =   5.00 | Mean Rank =   6.10 | Mean AE = 0.043280
+  3. smq_rf__pymfe                  | Median Rank =   5.50 | Mean Rank =   6.70 | Mean AE = 0.043247
+  4. nosyn_et__pymfe                | Median Rank =   6.00 | Mean Rank =   5.97 | Mean AE = 0.043655
+  5. smq_rf__ambas                  | Median Rank =   6.00 | Mean Rank =   6.93 | Mean AE = 0.043284
+  6. smq_et__pymfe                  | Median Rank =   7.00 | Mean Rank =   6.90 | Mean AE = 0.043670
+  7. smq_et__ambas                  | Median Rank =   7.00 | Mean Rank =   6.80 | Mean AE = 0.043719
+  8. nosyn_et__ambas                | Median Rank =   7.00 | Mean Rank =   6.73 | Mean AE = 0.043699
+  9. nosyn_gbr__pymfe               | Median Rank =  10.00 | Mean Rank =  10.20 | Mean AE = 0.044637
+ 10. smq_gbr__pymfe                 | Median Rank =  10.00 | Mean Rank =  10.50 | Mean AE = 0.044617
+ 11. nosyn_gbr__ambas               | Median Rank =  10.00 | Mean Rank =  10.20 | Mean AE = 0.044628
+ 12. smq_gbr__ambas                 | Median Rank =  10.50 | Mean Rank =  10.50 | Mean AE = 0.044528
+ 13. smq_gbr__atual                 | Median Rank =  13.00 | Mean Rank =  12.63 | Mean AE = 0.045654
+ 14. nosyn_gbr__atual               | Median Rank =  13.00 | Mean Rank =  12.43 | Mean AE = 0.045675
+ 15. nosyn_rf__atual                | Median Rank =  15.00 | Mean Rank =  13.07 | Mean AE = 0.046088
+ 16. nosyn_et__atual                | Median Rank =  15.00 | Mean Rank =  13.90 | Mean AE = 0.046423
+ 17. smq_rf__atual                  | Median Rank =  16.00 | Mean Rank =  13.37 | Mean AE = 0.046068
+ 18. smq_et__atual                  | Median Rank =  16.50 | Mean Rank =  13.77 | Mean AE = 0.046603
+ 19. smq_iso__atual                 | Median Rank =  19.00 | Mean Rank =  19.77 | Mean AE = 0.084857
+ 20. smq_iso__ambas                 | Median Rank =  20.00 | Mean Rank =  19.30 | Mean AE = 0.089788
+ 21. smq_iso__pymfe                 | Median Rank =  20.00 | Mean Rank =  19.80 | Mean AE = 0.090198
+ 22. smq_base__atual                | Median Rank =  22.00 | Mean Rank =  22.33 | Mean AE = 0.151026
+ 23. smq_base__ambas                | Median Rank =  23.00 | Mean Rank =  23.03 | Mean AE = 0.155578
+ 24. smq_base__pymfe                | Median Rank =  24.00 | Mean Rank =  23.40 | Mean AE = 0.155664
+
+Salvo: boxplots_binario_lr/rank_boxplot_familia_nosyn_et.png (30 datasets, 3 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — $\mathrm{NoSyn}_{\mathrm{ET}}$ across feature sets
+  1. nosyn_et__pymfe                | Median Rank =   1.00 | Mean Rank =   1.47 | Mean AE = 0.043655
+  2. nosyn_et__ambas                | Median Rank =   2.00 | Mean Rank =   1.67 | Mean AE = 0.043699
+  3. nosyn_et__atual                | Median Rank =   3.00 | Mean Rank =   2.87 | Mean AE = 0.046423
+
+Salvo: boxplots_binario_lr/rank_boxplot_familia_nosyn_gbr.png (30 datasets, 3 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — $\mathrm{NoSyn}_{\mathrm{GBR}}$ across feature sets
+  1. nosyn_gbr__ambas               | Median Rank =   2.00 | Mean Rank =   1.77 | Mean AE = 0.044628
+  2. nosyn_gbr__pymfe               | Median Rank =   2.00 | Mean Rank =   1.90 | Mean AE = 0.044637
+  3. nosyn_gbr__atual               | Median Rank =   3.00 | Mean Rank =   2.33 | Mean AE = 0.045675
+
+Salvo: boxplots_binario_lr/rank_boxplot_familia_nosyn_rf.png (30 datasets, 3 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — $\mathrm{NoSyn}_{\mathrm{RF}}$ across feature sets
+  1. nosyn_rf__pymfe                | Median Rank =   1.50 | Mean Rank =   1.63 | Mean AE = 0.043240
+  2. nosyn_rf__ambas                | Median Rank =   2.00 | Mean Rank =   1.70 | Mean AE = 0.043280
+  3. nosyn_rf__atual                | Median Rank =   3.00 | Mean Rank =   2.67 | Mean AE = 0.046088
+
+Salvo: boxplots_binario_lr/rank_boxplot_familia_smq_base.png (30 datasets, 3 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — $\mathrm{SMQ}$ across feature sets
+  1. smq_base__atual                | Median Rank =   1.00 | Mean Rank =   1.57 | Mean AE = 0.151026
+  2. smq_base__ambas                | Median Rank =   2.00 | Mean Rank =   2.03 | Mean AE = 0.155578
+  3. smq_base__pymfe                | Median Rank =   3.00 | Mean Rank =   2.40 | Mean AE = 0.155664
+
+Salvo: boxplots_binario_lr/rank_boxplot_familia_smq_et.png (30 datasets, 3 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — $\mathrm{SMQ}_{\mathrm{ET}}$ across feature sets
+  1. smq_et__pymfe                  | Median Rank =   1.00 | Mean Rank =   1.50 | Mean AE = 0.043670
+  2. smq_et__ambas                  | Median Rank =   2.00 | Mean Rank =   1.70 | Mean AE = 0.043719
+  3. smq_et__atual                  | Median Rank =   3.00 | Mean Rank =   2.80 | Mean AE = 0.046603
+
+Salvo: boxplots_binario_lr/rank_boxplot_familia_smq_gbr.png (30 datasets, 3 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — $\mathrm{SMQ}_{\mathrm{GBR}}$ across feature sets
+  1. smq_gbr__ambas                 | Median Rank =   2.00 | Mean Rank =   1.83 | Mean AE = 0.044528
+  2. smq_gbr__pymfe                 | Median Rank =   2.00 | Mean Rank =   1.80 | Mean AE = 0.044617
+  3. smq_gbr__atual                 | Median Rank =   3.00 | Mean Rank =   2.37 | Mean AE = 0.045654
+
+Salvo: boxplots_binario_lr/rank_boxplot_familia_smq_iso.png (30 datasets, 3 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — $\mathrm{SMQ}_{\mathrm{ISO}}$ across feature sets
+  1. smq_iso__atual                 | Median Rank =   1.00 | Mean Rank =   1.93 | Mean AE = 0.084857
+  2. smq_iso__ambas                 | Median Rank =   2.00 | Mean Rank =   1.80 | Mean AE = 0.089788
+  3. smq_iso__pymfe                 | Median Rank =   2.00 | Mean Rank =   2.27 | Mean AE = 0.090198
+
+Salvo: boxplots_binario_lr/rank_boxplot_familia_smq_rf.png (30 datasets, 3 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — $\mathrm{SMQ}_{\mathrm{RF}}$ across feature sets
+  1. smq_rf__pymfe                  | Median Rank =   1.00 | Mean Rank =   1.57 | Mean AE = 0.043247
+  2. smq_rf__ambas                  | Median Rank =   2.00 | Mean Rank =   1.77 | Mean AE = 0.043284
+  3. smq_rf__atual                  | Median Rank =   3.00 | Mean Rank =   2.67 | Mean AE = 0.046068
+
+Salvo: boxplots_binario_lr/rank_boxplot_variante_ambas.png (30 datasets, 8 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — feature set 4MF+PyMFE
+  1. nosyn_rf__ambas                | Median Rank =   2.00 | Mean Rank =   2.67 | Mean AE = 0.043280
+  2. smq_rf__ambas                  | Median Rank =   2.50 | Mean Rank =   3.13 | Mean AE = 0.043284
+  3. nosyn_et__ambas                | Median Rank =   3.00 | Mean Rank =   3.20 | Mean AE = 0.043699
+  4. smq_et__ambas                  | Median Rank =   3.50 | Mean Rank =   3.27 | Mean AE = 0.043719
+  5. nosyn_gbr__ambas               | Median Rank =   4.50 | Mean Rank =   4.47 | Mean AE = 0.044628
+  6. smq_gbr__ambas                 | Median Rank =   5.00 | Mean Rank =   4.47 | Mean AE = 0.044528
+  7. smq_iso__ambas                 | Median Rank =   7.00 | Mean Rank =   6.80 | Mean AE = 0.089788
+  8. smq_base__ambas                | Median Rank =   8.00 | Mean Rank =   8.00 | Mean AE = 0.155578
+
+Salvo: boxplots_binario_lr/rank_boxplot_variante_atual.png (30 datasets, 8 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — feature set 4MF
+  1. nosyn_gbr__atual               | Median Rank =   2.00 | Mean Rank =   2.87 | Mean AE = 0.045675
+  2. nosyn_rf__atual                | Median Rank =   3.00 | Mean Rank =   3.37 | Mean AE = 0.046088
+  3. smq_gbr__atual                 | Median Rank =   3.50 | Mean Rank =   3.17 | Mean AE = 0.045654
+  4. nosyn_et__atual                | Median Rank =   4.00 | Mean Rank =   3.80 | Mean AE = 0.046423
+  5. smq_rf__atual                  | Median Rank =   4.00 | Mean Rank =   3.83 | Mean AE = 0.046068
+  6. smq_et__atual                  | Median Rank =   5.00 | Mean Rank =   4.00 | Mean AE = 0.046603
+  7. smq_iso__atual                 | Median Rank =   7.00 | Mean Rank =   6.97 | Mean AE = 0.084857
+  8. smq_base__atual                | Median Rank =   8.00 | Mean Rank =   8.00 | Mean AE = 0.151026
+
+Salvo: boxplots_binario_lr/rank_boxplot_variante_pymfe.png (30 datasets, 8 modelos)
+Ranking — Binary, LR base classifier (PyMFE w/o sparsity) — feature set PyMFE
+  1. nosyn_rf__pymfe                | Median Rank =   2.00 | Mean Rank =   2.57 | Mean AE = 0.043240
+  2. nosyn_et__pymfe                | Median Rank =   3.00 | Mean Rank =   2.93 | Mean AE = 0.043655
+  3. smq_rf__pymfe                  | Median Rank =   3.00 | Mean Rank =   3.20 | Mean AE = 0.043247
+  4. smq_et__pymfe                  | Median Rank =   3.00 | Mean Rank =   3.43 | Mean AE = 0.043670
+  5. smq_gbr__pymfe                 | Median Rank =   5.00 | Mean Rank =   4.67 | Mean AE = 0.044617
+  6. nosyn_gbr__pymfe               | Median Rank =   5.00 | Mean Rank =   4.40 | Mean AE = 0.044637
+  7. smq_iso__pymfe                 | Median Rank =   7.00 | Mean Rank =   6.80 | Mean AE = 0.090198
+  8. smq_base__pymfe                | Median Rank =   8.00 | Mean Rank =   8.00 | Mean AE = 0.155664
+
