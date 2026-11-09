@@ -1,0 +1,104 @@
+% formatacao.tex — normativa do Exame de Qualificação (PGEEC/UNIOESTE)
+% Compila com pdfLaTeX no Overleaf. Sem caminhos absolutos, sem shell-escape.
+
+% ---------------- fonte, idioma, página ----------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{newtxtext,newtxmath}               % Times
+\usepackage[a4paper,margin=2cm,footskip=0.75cm]{geometry}
+% footskip = distância do fim do texto à linha de base do rodapé:
+% margem inferior de 2 cm - 0,75 cm => número a 1,25 cm da borda inferior.
+
+% ---------------- espaçamento e parágrafos ----------------
+\usepackage{setspace}
+\onehalfspacing                                % espaçamento 1,5
+\usepackage{indentfirst}                       % recuo também no 1º parágrafo
+\setlength{\parindent}{1cm}                    % recuo de 1 cm
+\setlength{\parskip}{6pt}                      % 6 pt depois de cada parágrafo
+\usepackage{microtype}
+
+% ---------------- número de página: canto inferior direito ----------------
+\usepackage{fancyhdr}
+\fancypagestyle{quali}{\fancyhf{}\fancyfoot[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\pagestyle{quali}
+
+% ---------------- títulos ----------------
+% Seção "1": negrito 14 pt; subseção "1.1": negrito 12 pt; subsubseção sem
+% número, negrito 12 pt. À esquerda, espaçamento simples, 12 pt antes e
+% depois. O titlesec soma \parskip (6 pt) ao espaço depois do título; por
+% isso o "depois" é 12 pt - 6 pt, e o parágrafo seguinte não ganha espaço
+% extra. No topo da página o espaço antes é descartado (primeiro título).
+\usepackage{titlesec}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\normalfont\setstretch{1}\fontsize{14}{17}\selectfont\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\setstretch{1}\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\setstretch{1}\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+
+% ---------------- matemática, tabelas, figuras ----------------
+\usepackage{amsmath}                           % equações numeradas à direita, (1)
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{caption}
+% Tabelas: legenda acima, centralizada, "Tabela 1: ...", a 3 pt da tabela;
+% "Fonte: ..." abaixo, à esquerda. Figuras: figura, "Fonte: ..." à esquerda,
+% 6 pt, legenda centralizada "Figura 1: ...". 12 pt até o parágrafo seguinte.
+\captionsetup{labelsep=colon,justification=centering,singlelinecheck=false,font=singlespacing}
+\captionsetup[table]{position=top,skip=3pt}
+\captionsetup[figure]{position=bottom,skip=6pt}
+\newcommand{\fonte}[1]{\par\vspace{3pt}{\raggedright\setstretch{1}\noindent Fonte: #1\par}}
+\setlength{\intextsep}{12pt}
+\setlength{\textfloatsep}{12pt}
+\setlength{\floatsep}{12pt}
+\renewcommand{\arraystretch}{1.1}
+
+% ---------------- citações: harvard + dcu (padrão do modelo do PGEEC) ----------------
+% \cite{chave} -> (Autor, ano)   \citeasnoun{chave} -> Autor (ano)
+\usepackage{harvard}
+\citationstyle{dcu}
+\renewcommand{\harvardand}{e}
+\renewcommand{\harvardurl}[1]{Dispon\'{\i}vel em: \url{#1}.}
+\newcommand{\referencias}{%
+  \begin{singlespace}
+  \bibliographystyle{dcu}
+  \bibliography{referencias}
+  \end{singlespace}}
+
+% ---------------- capa ----------------
+\newif\iflogos \logostrue                      % logos na capa (figuras/logo_*.png)
+\newcommand{\capa}{%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \iflogos
+    \IfFileExists{figuras/logo_unioeste.png}{%
+      \noindent\includegraphics[height=1.9cm]{figuras/logo_unioeste.png}\hfill
+      \includegraphics[height=1.5cm]{figuras/logo_pgeec.png}\par\vspace{2pt}}{}%
+  \fi
+  \begin{center}\setstretch{1}
+  {\bfseries CENTRO DE ENGENHARIAS E CI\^ENCIAS EXATAS\par
+   CAMPUS DE FOZ DO IGUA\c{C}U\par
+   PROGRAMA DE P\'OS-GRADUA\c{C}\~AO EM ENGENHARIA EL\'ETRICA E COMPUTA\c{C}\~AO\par}
+  \vfill
+  Exame de Qualifica\c{c}\~ao de Mestrado\par
+  \vfill
+  {\bfseries\Aluno\par}
+  \vfill
+  {\bfseries T\'ITULO: \MakeUppercase{\TituloTrabalho}\par}
+  \vfill
+  Orientador: \Orientador\par
+  \ifx\Coorientador\empty\else\smallskip Coorientador: \Coorientador\par\fi
+  \vfill
+  Foz do Igua\c{c}u - Paran\'a\par
+  \Ano\par
+  \end{center}
+  \end{titlepage}
+  \setcounter{page}{1}}                         % a página seguinte à capa é a 1

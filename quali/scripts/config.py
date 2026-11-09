@@ -1,0 +1,67 @@
+"""Configuração única da análise da qualificação.
+
+Tudo o que aparece no texto (nome do modelo, rótulos dos métodos, ordem,
+caminhos) é definido AQUI. Para trocar o nome do modelo, mude NOME_MODELO e
+rode `make` na pasta quali/.
+"""
+import os
+
+# ------------------------------------------------------------------
+# Nomes
+# ------------------------------------------------------------------
+NOME_MODELO = "MRQ"                          # sigla do modelo proposto
+NOME_MODELO_EXTENSO = "Metafeature Regression Quantifier"
+
+# variante de metacaracterísticas (coluna "variante" do exp_055) -> sufixo
+VARIANTES = {"momentos": "MOM", "sens": "SEN", "emq1": "EMQ"}
+# regressor (coluna "modelo" do exp_055) -> rótulo
+REGRESSORES = {"nosyn_rf": "RF", "nosyn_et": "ET", "nosyn_gbr": "GBR"}
+
+# baselines: nome no CSV -> rótulo no texto (mesma grafia nos dois cenários)
+BASELINES = {
+    "CC": "CC", "PCC": "PCC", "ACC": "ACC", "AC": "ACC", "PACC": "PACC",
+    "EMQ": "EMQ", "EMQ_BCTS": "EMQ-BCTS", "DyS": "DyS", "KDEyML": "KDEy-ML",
+    "FM": "FM", "PWK": "PWK",
+}
+
+
+def rotulo(modelo, variante):
+    """Rótulo de exibição de um método do exp_055."""
+    if modelo in REGRESSORES:
+        return f"{NOME_MODELO}-{VARIANTES[variante]} ({REGRESSORES[modelo]})"
+    return BASELINES[modelo]
+
+
+def eh_proposto(modelo):
+    return modelo in REGRESSORES
+
+# ------------------------------------------------------------------
+# Caminhos (relativos ao repositório; nada absoluto)
+# ------------------------------------------------------------------
+QUALI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = os.path.dirname(QUALI)
+EXP = os.path.join(RAIZ, "experiments", "exp_055 (quali_final)")
+DADOS = os.path.join(QUALI, "dados")
+TABELAS = os.path.join(QUALI, "tabelas")
+FIGURAS = os.path.join(QUALI, "figuras")
+
+CENARIOS = {
+    "binario": {
+        "csv": os.path.join(EXP, "results_binario_lr.csv"),
+        "n_lotes": 1008,          # lotes de teste por (dataset, repetição, método)
+        "n_datasets": 30,
+        "n_reps": 30,
+        "tem_prev": True,         # o CSV binário guarda prev_real/prev_pred
+        "titulo": "binário",
+    },
+    "multiclasse": {
+        "csv": os.path.join(EXP, "results_multiclasse_lr.csv"),
+        "n_lotes": 1000,
+        "n_datasets": 40,
+        "n_reps": 30,
+        "tem_prev": False,
+        "titulo": "multiclasse",
+    },
+}
+
+ALFA = 0.05

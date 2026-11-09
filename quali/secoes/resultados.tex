@@ -1,0 +1,70 @@
+\section{Resultados Alcançados}
+\label{sec:resultados}
+% sufixos das legendas (fora das legendas, para não quebrar o .aux)
+\ifthenelse{\equal{\BinStatus}{final}}{\def\SufBin{}\def\SufTab{}}{\def\SufBin{ (resultados parciais)}\def\SufTab{ com resultados até \DataAnalise}}
+\ifthenelse{\equal{\McStatus}{final}}{\def\SufMc{}}{\def\SufMc{ (resultados parciais)}}
+
+\ifthenelse{\equal{\BinStatus}{final}\AND\equal{\McStatus}{final}}{%
+Esta seção apresenta os resultados do experimento final, concluído nos dois cenários.}{%
+O experimento final está em execução. Até \DataAnalise, haviam sido concluídas \BinTarefasLog{} das \BinTarefasTotal{} tarefas (pares base--repetição) do cenário binário e \McTarefasLog{} das \McTarefasTotal{} do cenário multiclasse. Os resultados a seguir são, portanto, parciais e serão atualizados pelos mesmos \textit{scripts} à medida que as tarefas forem concluídas; as conclusões desta seção devem ser lidas como provisórias.}
+
+\subsection{Cenário binário}
+
+\ifthenelse{\equal{\BinStatus}{final}}{%
+Os resultados abrangem as \BinN{} bases binárias, com \BinRepsMax{} repetições cada.}{%
+Os resultados parciais abrangem \BinN{} das \BinBases{} bases binárias, com \BinRepsMin{} a \BinRepsMax{} repetições concluídas por base; em cada base, todos os métodos são avaliados nas mesmas repetições.}
+A Tabela~\ref{tab:resultados} apresenta o AE médio e o rank médio de cada método. O teste de Friedman \BinFraseFriedman{} ($\chi^2_F=\BinChi$, $p=\BinChiP$; $F_F=\BinFF$, $p=\BinFFP$), o que justifica o pós-teste de Nemenyi, cuja diferença crítica é \BinCD{} (Figura~\ref{fig:cdbin}).
+
+\begin{table}[htbp]
+\centering
+\caption{AE médio e rank médio por método (rank 1 corresponde ao menor AE); as médias são calculadas sobre as bases\SufTab.}
+\label{tab:resultados}
+\small
+\input{tabelas/resultados}
+\fonte{elaboração própria (\Ano).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/cd_binario.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Diagrama de diferença crítica no cenário binário\SufBin. Os números indicam o rank médio, e as barras horizontais unem métodos que o teste de Nemenyi não distingue ($\alpha=\Alfa$).}
+\label{fig:cdbin}
+\end{figure}
+
+A configuração de melhor rank médio foi a \BinMelhorProp{} (rank \BinMelhorPropRank, AE médio \BinMelhorPropAE), e o quantificador de referência mais bem colocado foi o \BinMelhorBase{} (rank \BinMelhorBaseRank, AE médio \BinMelhorBaseAE); \BinFraseNemenyi. Na comparação pareada, \BinFraseWilcoxon. Considerando as \BinNProp{} configurações do \NomeModelo{}, \BinNPropMelhorSig{} apresentaram AE significativamente menor e \BinNPropPiorSig{} significativamente maior que o do \BinMelhorBase{} pelo mesmo teste. Assim, \BinFraseConclusao\ifthenelse{\equal{\BinStatus}{final}}{}{ com os resultados parciais}.
+
+Quanto às metacaracterísticas, o rank médio das configurações foi \BinRankMom{} com MOM, \BinRankSen{} com SEN e \BinRankEmq{} com EMQ, ou seja, \BinFraseEM. Quanto aos regressores, os ranks médios foram \BinRankRf{} (RF), \BinRankEt{} (ET) e \BinRankGbr{} (GBR); \BinFraseRegressores. A amplitude dos ranks médios entre os conjuntos de metacaracterísticas (\BinAmpVar) \ifthenelse{\equal{\BinDescritoresPesamMais}{sim}}{é maior que entre os regressores (\BinAmpReg), o que indica que a escolha dos descritores do lote é, entre os fatores avaliados, o de maior efeito}{não é maior que entre os regressores (\BinAmpReg), de modo que a escolha do regressor tem efeito comparável ao da escolha dos descritores}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/ae_prevalencia_binario.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{AE médio por prevalência real da classe positiva no cenário binário\SufBin: melhor configuração do \NomeModelo{} e os três quantificadores de referência de melhor rank médio.}
+\label{fig:prev}
+\end{figure}
+
+A Figura~\ref{fig:prev} detalha o erro por prevalência real. Nas prevalências extremas ($p\le0{,}1$ ou $p\ge0{,}9$), o AE médio do \BinMelhorProp{} foi \BinAEExtProp, \BinRelExt{} que o do \BinMelhorBase{} (\BinAEExtBase); na faixa central ($0{,}3\le p\le0{,}7$), foi \BinAEMeioProp, \BinRelMeio{} que o do \BinMelhorBase{} (\BinAEMeioBase). Em termos relativos, o AE do \NomeModelo{} foi \BinDifExt{} nas prevalências extremas e \BinDifMeio{} na faixa central, de modo que a comparação agregada da Tabela~\ref{tab:resultados} combina regiões em que a diferença para o melhor quantificador de referência tem magnitudes distintas.
+
+\subsection{Cenário multiclasse}
+
+\ifthenelse{\equal{\McStatus}{sem resultados}}{%
+O cenário multiclasse ainda não tem tarefas concluídas: até \DataAnalise, \McTarefasLog{} das \McTarefasTotal{} tarefas haviam terminado. As primeiras tarefas processadas são as das bases de maior custo computacional, com até \McCMax{} classes e \McFMax{} atributos. Os resultados desse cenário serão incorporados a este texto pelos mesmos \textit{scripts}, com as mesmas análises do cenário binário.}{%
+\ifthenelse{\equal{\McStatus}{final}}{%
+Os resultados abrangem as \McN{} bases multiclasse, com \McRepsMax{} repetições cada.}{%
+Os resultados parciais abrangem \McN{} das \McBases{} bases multiclasse, com \McRepsMin{} a \McRepsMax{} repetições concluídas por base.}
+O teste de Friedman \McFraseFriedman{} ($\chi^2_F=\McChi$, $p=\McChiP$; $F_F=\McFF$, $p=\McFFP$), e a diferença crítica de Nemenyi é \McCD{} (Figura~\ref{fig:cdmc}). A configuração de melhor rank médio foi a \McMelhorProp{} (rank \McMelhorPropRank, AE médio \McMelhorPropAE), e o quantificador de referência mais bem colocado foi o \McMelhorBase{} (rank \McMelhorBaseRank, AE médio \McMelhorBaseAE); \McFraseNemenyi. Na comparação pareada, \McFraseWilcoxon. Quanto às metacaracterísticas, \McFraseEM.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/cd_multiclasse.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Diagrama de diferença crítica no cenário multiclasse\SufMc.}
+\label{fig:cdmc}
+\end{figure}}
+
+\subsection{Discussão}
+
+Os resultados \ifthenelse{\equal{\BinStatus}{final}}{}{parciais }do cenário binário permitem três observações. Primeiro, \ifthenelse{\equal{\BinEMMelhor}{sim}}{as configurações que partem da estimativa do EM superam as baseadas apenas nos momentos dos escores, o que é coerente com o bom desempenho do EM relatado na literatura \cite{alexandari2020} e com sua consistência sob mudança na probabilidade a priori \cite{tasche2017}: essas configurações partem de uma estimativa já competitiva e aprendem a corrigi-la, de forma análoga à combinação de estimativas de métodos de contagem na QuaNet \cite{esuli2018}}{os momentos dos escores bastaram para superar as configurações que partem da estimativa do EM, o que indica que o regressor não se beneficia dessa estimativa nas bases avaliadas}. Segundo, \ifthenelse{\equal{\BinDescritoresPesamMais}{sim}}{o efeito do regressor é menor que o dos descritores}{o efeito do regressor é comparável ao dos descritores}. Terceiro, a diferença entre o \NomeModelo{} e o melhor quantificador de referência varia com a prevalência do lote (Figura~\ref{fig:prev}), o que motiva a análise das condições de ganho e perda prevista nos objetivos específicos.
+
+Os resultados também delimitam o alcance das conclusões. O protocolo considera apenas a mudança na probabilidade a priori, e métodos robustos a esse tipo de mudança não o são necessariamente a outros \cite{gonzalez2024}. Todos os métodos usam o mesmo classificador base, de modo que o efeito do classificador não é avaliado. Por fim, o \NomeModelo{} requer a geração dos lotes de calibração e o treinamento de um regressor para cada base, custo que será quantificado e comparado ao dos quantificadores de referência.

@@ -1,0 +1,25 @@
+% main.tex — Exame de Qualificação de Mestrado (PGEEC/UNIOESTE)
+% Compilar com pdfLaTeX + BibTeX (no Overleaf: Compiler = pdfLaTeX).
+% Números, tabelas e figuras são gerados por scripts/ (ver Makefile);
+% não edite à mão os arquivos de tabelas/ e figuras/.
+\documentclass[12pt,a4paper,oneside]{article}
+
+\input{formatacao}          % normativa da qualificação
+\input{tabelas/numeros}     % resultados do exp_055 (scripts/analise.py)
+\input{tabelas/protocolo}   % protocolo e bases (scripts/protocolo.py)
+\input{dados_capa}          % aluno, orientador, título, ano
+
+\begin{document}
+
+\capa
+
+\input{secoes/introducao}
+\input{secoes/fundamentacao}
+\input{secoes/metodos}
+\input{secoes/resultados}
+\input{secoes/esperados}
+\input{secoes/cronograma}
+
+\referencias
+
+\end{document}

@@ -1,0 +1,107 @@
+"""Macros com o protocolo do exp_055 e as características das bases.
+
+Os valores são lidos do próprio código do exp_055 (constantes) e dos dados,
+para que o texto não tenha números digitados à mão.
+
+Saída: quali/tabelas/protocolo.tex
+"""
+import os
+import re
+
+import config as C
+
+
+def constante(src, nome):
+    m = re.search(rf"^{nome}\s*=\s*([0-9_.]+)", src, re.M)
+    if not m:
+        raise ValueError(f"constante {nome} não encontrada")
+    return m.group(1).replace("_", "")
+
+
+def busca(src, padrao):
+    m = re.search(padrao, src, re.S)
+    if not m:
+        raise ValueError(f"padrão não encontrado: {padrao}")
+    return m.group(1)
+
+
+def bases_binarias(src):
+    import numpy as np
+    import quapy as qp
+    nomes = re.findall(r'"([^"]+)"', busca(src, r"UCI_BINARY_DATASETS = \[(.*?)\]"))
+    n, f = [], []
+    for ds in nomes:
+        d = qp.datasets.fetch_UCIBinaryDataset(ds, verbose=False)
+        tr, te = d.train_test
+        n.append(len(tr) + len(te))
+        f.append(np.asarray(tr.instances).shape[1])
+    return len(nomes), min(n), max(n), min(f), max(f)
+
+
+def bases_multiclasse():
+    log = os.path.join(C.EXP, "run_multiclasse_lr.log")
+    linhas = re.findall(r"📐 (.+?): (\d+) amostras, (\d+) atributos, (\d+) classes", open(log).read())
+    vistos = {}
+    for nome, n, f, c in linhas:
+        vistos[nome] = (int(n), int(f), int(c))
+    v = list(vistos.values())
+    return (len(v), min(x[0] for x in v), max(x[0] for x in v), min(x[1] for x in v),
+            max(x[1] for x in v), min(x[2] for x in v), max(x[2] for x in v))
+
+
+def milhar(x):
+    s = f"{int(x):,}".replace(",", ".")
+    return s
+
+
+def main():
+    b = open(os.path.join(C.EXP, "binario.py")).read()
+    m = open(os.path.join(C.EXP, "multiclasse.py")).read()
+    mac = {
+        "Semente": constante(b, "SEED"),
+        "NRep": constante(b, "N_REPETITIONS"),
+        "TamLote": constante(b, "BATCH_SIZE"),
+        "NArvores": constante(b, "N_TREES"),
+        "NEstGBR": busca(b, r"GradientBoostingRegressor\(n_estimators=(\d+)"),
+        "MinFolha": busca(b, r"min_samples_leaf=(\d+)"),
+        "MaxIterLR": busca(b, r"LogisticRegression\(max_iter=(\d+)"),
+        "PropTeste": busca(b, r"test_size=([0-9.]+)").replace("0.", "").ljust(2, "0"),
+        "NLotesCalMc": constante(m, "N_PREV_CALIB"),
+        "NLotesTesteMc": constante(m, "N_PREV_TEST"),
+        "LarguraKDE": busca(m, r"KDEyML\(learner=lr\(\), bandwidth=([0-9.]+)").replace(".", ","),
+        "VizinhosPWK": busca(m, r"PWK\(n_neighbors=(\d+)"),
+        "MaxTreino": milhar(constante(m, "MAX_TRAIN_SAMPLES")),
+    }
+    # grade APP binária: n_prevalences pontos x round(N/n_prevalences) lotes
+    n_prev = int(busca(b, r"n_prevalences=(\d+)"))
+    n_cal = int(constante(b, "N_CALIB_BATCHES"))
+    mac["NPrevAPP"] = str(n_prev)
+    mac["PassoAPP"] = f"{1 / (n_prev - 1):.2f}".replace(".", ",")
+    mac["NLotesBin"] = str(n_prev * round(n_cal / n_prev))
+    mac["RepPorPontoBin"] = str(round(n_cal / n_prev))
+    mac["KFolds"] = busca(m, r"cross_val_predict\(make_clf\(rep_seed\), Xtr, ytr, cv=(\d+)")
+    teste = float(busca(b, r"test_size=([0-9.]+)"))
+    mac["PropTreino"] = str(round(100 * (1 - teste)))
+    mac["McBasesQuapy"] = str(len(re.findall(r"'([^']+)'", busca(m, r"QUAPY_MULTICLASS_DATASETS = \[(.*?)\]"))))
+    mf = open(os.path.join(C.EXP, "metafeats.py")).read()
+    mac["EMIter"] = constante(mf, "EMQ_ITERS")
+    deltas = [float(x) for x in busca(mf, r"SENS_DELTAS = \(([^)]*)\)").split(",")]
+    pos = sorted({abs(d) for d in deltas})
+    mac["SensDeltas"] = " e ".join(f"$\\pm{round(100 * d)}\\%$" for d in pos)
+    mac["Nucleos"] = str(os.cpu_count())
+    nb, nmin, nmax, fmin, fmax = bases_binarias(b)
+    mac.update({"BinBases": str(nb), "BinNMin": milhar(nmin), "BinNMax": milhar(nmax),
+                "BinFMin": str(fmin), "BinFMax": str(fmax)})
+    nm, nmin, nmax, fmin, fmax, cmin, cmax = bases_multiclasse()
+    mac.update({"McBases": str(nm), "McNMin": milhar(nmin), "McNMax": milhar(nmax),
+                "McFMin": str(fmin), "McFMax": milhar(fmax), "McCMin": str(cmin), "McCMax": str(cmax)})
+    os.makedirs(C.TABELAS, exist_ok=True)
+    with open(os.path.join(C.TABELAS, "protocolo.tex"), "w") as f:
+        f.write("% gerado por scripts/protocolo.py — não editar à mão\n")
+        for k, v in mac.items():
+            f.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
+    print(mac)
+
+
+if __name__ == "__main__":
+    main()

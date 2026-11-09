@@ -57,3 +57,13 @@ experiments/*/moss_cache/
 # Observação: CSVs que JÁ estão versionados continuam versionados — o
 # .gitignore só vale para arquivos ainda não rastreados.
 *.csv
+
+# Qualificação: os agregados do exp_055 são pequenos e versionados (geram tabelas e figuras)
+!quali/dados/*.csv
+!quali/cronograma.csv
+quali/dados/agg_*.json
+quali/*.aux
+quali/*.bbl
+quali/*.blg
+quali/*.out
+quali/bibtex.out

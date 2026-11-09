@@ -1,0 +1,52 @@
+\section{Fundamentação Teórica}
+\label{sec:fundamentacao}
+
+\subsection{Quantificação sob mudança na probabilidade a priori}
+
+Seja $\mathcal{Y}=\{1,\dots,c\}$ o conjunto de classes e $D=\{(\mathbf{x}_i,y_i)\}_{i=1}^{m}$ o conjunto de treinamento. Um lote é um conjunto $S=\{\mathbf{x}_1,\dots,\mathbf{x}_n\}$ de exemplos não rotulados, cuja prevalência é o vetor $\mathbf{p}(S)=(p_1,\dots,p_c)$, em que $p_j$ é a fração de exemplos da classe $j$ em $S$. Um quantificador é uma função que associa a cada lote uma estimativa no simplex de probabilidades \cite{esuli2023}:
+\begin{equation}
+q: S \mapsto \hat{\mathbf{p}}(S) \in \Delta^{c-1}=\Big\{\mathbf{p}\in[0,1]^{c} : \textstyle\sum_{j=1}^{c} p_j = 1\Big\}.
+\label{eq:quantificador}
+\end{equation}
+A mudança na probabilidade a priori ocorre quando a distribuição das classes difere entre treinamento e teste, mas a distribuição dos atributos condicionada à classe se mantém \cite{morenotorres2012}:
+\begin{equation}
+P_{\mathrm{te}}(y) \neq P_{\mathrm{tr}}(y), \qquad P_{\mathrm{te}}(\mathbf{x}\mid y) = P_{\mathrm{tr}}(\mathbf{x}\mid y).
+\label{eq:priorshift}
+\end{equation}
+Neste trabalho, o erro de uma estimativa é medido pelo erro absoluto (AE, do inglês \textit{absolute error}), uma das medidas analisadas por \citeasnoun{sebastiani2020}:
+\begin{equation}
+\mathrm{AE}(\mathbf{p},\hat{\mathbf{p}}) = \frac{1}{c}\sum_{j=1}^{c}\big|\hat{p}_j - p_j\big|.
+\label{eq:ae}
+\end{equation}
+
+\subsection{Quantificadores de referência}
+
+A maioria dos quantificadores parte de um classificador $h$ que fornece, para cada exemplo, escores $s_j(\mathbf{x})$ que estimam $P(y=j\mid\mathbf{x})$. O CC conta as classes preditas, e o \textit{Probabilistic Classify and Count} (PCC) calcula a média dos escores \cite{bella2010}:
+\begin{equation}
+\hat{p}^{\,\mathrm{CC}}_j = \frac{1}{n}\sum_{\mathbf{x}\in S}\mathbb{1}\big[h(\mathbf{x})=j\big],
+\qquad
+\hat{p}^{\,\mathrm{PCC}}_j = \frac{1}{n}\sum_{\mathbf{x}\in S} s_j(\mathbf{x}).
+\label{eq:cc}
+\end{equation}
+O \textit{Adjusted Classify and Count} (ACC) corrige a contagem pelas taxas de verdadeiros positivos ($\mathit{tpr}$) e de falsos positivos ($\mathit{fpr}$) do classificador, estimadas no treinamento por validação cruzada \cite{forman2005,forman2008}; no caso binário,
+\begin{equation}
+\hat{p}^{\,\mathrm{ACC}} = \frac{\hat{p}^{\,\mathrm{CC}} - \mathit{fpr}}{\mathit{tpr} - \mathit{fpr}},
+\label{eq:acc}
+\end{equation}
+e, no multiclasse, a correção resolve um sistema linear com a matriz de confusão \cite{esuli2023}. O \textit{Probabilistic Adjusted Classify and Count} (PACC) aplica a mesma correção ao PCC \cite{bella2010}. O EMQ (\textit{Expectation-Maximization for Quantification}) reajusta iterativamente os escores à prevalência estimada, partindo das prevalências de treinamento $\pi_j$ \cite{saerens2002}:
+\begin{equation}
+s^{(t)}_j(\mathbf{x}) = \frac{\big(\hat{p}^{(t)}_j/\pi_j\big)\, s_j(\mathbf{x})}{\sum_{k=1}^{c}\big(\hat{p}^{(t)}_k/\pi_k\big)\, s_k(\mathbf{x})},
+\qquad
+\hat{p}^{(t+1)}_j = \frac{1}{n}\sum_{\mathbf{x}\in S} s^{(t)}_j(\mathbf{x}),
+\qquad \hat{\mathbf{p}}^{(0)} = \boldsymbol{\pi}.
+\label{eq:em}
+\end{equation}
+O ACC e o EM são estimadores consistentes no sentido de Fisher sob mudança na probabilidade a priori \cite{tasche2017}. Como o EM supõe escores calibrados, \citeasnoun{alexandari2020} propuseram combiná-lo a uma calibração com correção de viés (BCTS, \textit{bias-corrected temperature scaling}), derivada do \textit{temperature scaling} \cite{guo2017}; essa combinação é aqui denominada EMQ-BCTS.
+
+Os métodos de correspondência de distribuições modelam a distribuição dos escores do lote como uma mistura das distribuições condicionadas a cada classe, estimadas no treinamento, e buscam as proporções da mistura que minimizam uma medida de dissimilaridade. O HDy utiliza histogramas e a distância de Hellinger \cite{gonzalezcastro2013}; o DyS (\textit{Distribution y-Similarity}) generaliza essa família e avalia diferentes dissimilaridades e números de intervalos dos histogramas \cite{maletzke2019}; o KDEy-ML substitui os histogramas por densidades multivariadas estimadas por núcleos e obtém as proporções por máxima verossimilhança \cite{moreo2025}. Completam o conjunto de referência o método de Friedman (FM), que esteve entre os melhores nos cenários binário e multiclasse da avaliação de \citeasnoun{schumacher2025}, e o PWK, baseado em um classificador de $k$ vizinhos mais próximos ponderados \cite{barranquero2013}.
+
+\subsection{Quantificação como regressão em nível de lote}
+
+No meta-aprendizado, metacaracterísticas são medidas que descrevem um conjunto de dados e permitem aprender sobre o próprio processo de aprendizado \cite{brazdil2022,rivolli2022}. Na quantificação, \citeasnoun{gomes2024} as empregaram para recomendar quantificadores para cada base. No \NomeModelo{}, a unidade descrita não é a base, mas o lote: cada lote é representado por um vetor de metacaracterísticas da distribuição de seus escores, e o alvo é o seu vetor de prevalências. O problema é, assim, um caso de regressão sobre distribuições, em que cada distribuição é observada apenas por uma amostra finita \cite{szabo2016}.
+
+Abordagens neurais também aprendem a quantificar a partir de lotes. A QuaNet processa as predições do classificador com uma rede recorrente e as combina às estimativas de métodos de contagem \cite{esuli2018}; a HistNetQ usa camadas invariantes à permutação baseadas em histogramas e pode ser treinada apenas com as prevalências de uma coleção de lotes \cite{perezmon2024}. O \NomeModelo{} segue o mesmo princípio de aprender com lotes de prevalência conhecida, mas com descritores explícitos e de baixa dimensão e com regressores de comitês de árvores: florestas aleatórias (RF, \textit{random forests}) \cite{breiman2001}, árvores extremamente aleatorizadas (ET, \textit{extremely randomized trees}) \cite{geurts2006} e \textit{gradient boosting} (GBR) \cite{friedman2001}.
