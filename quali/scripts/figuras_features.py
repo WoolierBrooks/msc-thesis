@@ -60,7 +60,7 @@ def figura_prevalencia(F, emq_ae):
     for j, (ds, nivel) in enumerate(EXEMPLOS):
         for conj, cor, est in (("calibracao", AZUL, "-"), ("teste", "0.45", "--")):
             d = F[(F.dataset == ds) & (F.conjunto == conj)]
-            g = d.groupby("prev")
+            g = d.groupby("prev_grade")
             for i, f in enumerate(PAINEIS):
                 ax = axs[i, j]
                 med = g[f].median()
@@ -90,7 +90,7 @@ def figura_prevalencia(F, emq_ae):
 
 def nulas(F):
     """Metacaracterísticas identicamente nulas (|valor| < 1e-10 em todos os lotes)."""
-    cols = [c for c in F.columns if c not in ("dataset", "conjunto", "lote", "prev")]
+    cols = [c for c in F.columns if c not in ("dataset", "conjunto", "lote", "prev", "prev_grade")]
     mx = F[cols].abs().max()
     return list(mx[mx < 1e-10].index), float(mx[mx < 1e-10].max()) if (mx < 1e-10).any() else 0.0
 
@@ -100,7 +100,7 @@ def figura_eta2(F, macros, excluir):
     linhas = []
     for ds, d in cal.groupby("dataset"):
         for f in [x for x in ROTULOS if x not in excluir]:
-            linhas.append({"dataset": ds, "feature": f, "eta2": eta2(d[f].values, d["prev"].values)})
+            linhas.append({"dataset": ds, "feature": f, "eta2": eta2(d[f].values, d["prev_grade"].values)})
     E = pd.DataFrame(linhas)
     E.to_csv(os.path.join(C.DADOS, "features_eta2.csv"), index=False)
     ordem = E.groupby("feature")["eta2"].median().sort_values().index
@@ -167,7 +167,7 @@ def figura_desajuste(F, M, macros):
     import json
     from scipy.stats import spearmanr
     melhor = json.load(open(os.path.join(C.DADOS, "resumo_binario.json")))["melhor_proposto"]
-    med = F.groupby(["dataset", "conjunto", "prev"])["em_p1"].median().unstack("conjunto")
+    med = F.groupby(["dataset", "conjunto", "prev_grade"])["em_p1"].median().unstack("conjunto")
     desaj = (med["teste"] - med["calibracao"]).abs().groupby("dataset").mean()
     razao = (M[melhor] / M["EMQ"])[desaj.index]
     fig, ax = plt.subplots(figsize=(4.2, 2.8))

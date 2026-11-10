@@ -1,0 +1,153 @@
+% Apêndices (material que antes ficava em suplementar.tex). Para voltar ao documento
+% de no máximo 15 páginas, troque \apendicestrue por \apendicesfalse em main.tex.
+\appendix
+\titleformat{\section}{\normalfont\setstretch{1}\fontsize{14}{17}\selectfont\bfseries}{Apêndice \thesection:}{0.5em}{}
+\clearpage
+
+\section{Resultados por base}
+\label{ap:porbase}
+
+As Tabelas~\ref{tab:porbasebin} e \ref{tab:porbasemc} trazem o AE médio ($\times 100$) de cada método em cada base, calculado sobre todos os lotes de teste das \NRep{} repetições, com o \NomeModelo{} do exp\_056 e as referências do exp\_055. A célula sombreada marca o menor AE da linha; as duas últimas linhas repetem o AE médio e o rank médio da Tabela~\ref{tab:resultados}.
+
+\begin{landscape}
+\begin{table}[p]
+\centering
+\caption{AE médio ($\times 100$) por base e método no cenário binário.}
+\label{tab:porbasebin}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\input{tabelas/porbase_binario}
+\fonte{elaboração própria (\Ano).}
+\end{table}
+\end{landscape}
+
+\begin{landscape}
+\begin{table}[p]
+\centering
+\caption{AE médio ($\times 100$) por base e método no cenário multiclasse.}
+\label{tab:porbasemc}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.92}
+\input{tabelas/porbase_multiclasse}
+\fonte{elaboração própria (\Ano).}
+\end{table}
+\end{landscape}
+
+\section{Testes por configuração e efeito da correção}
+\label{ap:wilcoxon}
+
+As Tabelas~\ref{tab:wilbin} e \ref{tab:wilmc} comparam cada configuração do \NomeModelo{} ao quantificador de referência de melhor rank médio em cada cenário (\BinWilcoxonRef{} no binário e \McWilcoxonRef{} no multiclasse). Vitórias e derrotas contam as bases em que a configuração teve AE menor ou maior; o asterisco indica $p$ ajustado menor que $\alpha=\Alfa$. As Tabelas~\ref{tab:antesbin} e \ref{tab:antesmc} mostram o AE médio de cada configuração com a calibração do exp\_055, em que as prevalências coincidiam com as do teste, e com a calibração independente do exp\_056.
+
+\begin{table}[htbp]
+\centering
+\caption{Wilcoxon com correção de Holm no cenário binário: cada configuração contra o \BinWilcoxonRef.}
+\label{tab:wilbin}
+\small
+\input{tabelas/wilcoxon_binario}
+\fonte{elaboração própria (\Ano).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Wilcoxon com correção de Holm no cenário multiclasse: cada configuração contra o \McWilcoxonRef.}
+\label{tab:wilmc}
+\small
+\input{tabelas/wilcoxon_multiclasse}
+\fonte{elaboração própria (\Ano).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{AE médio de cada configuração do \NomeModelo{} no cenário binário antes (exp\_055) e depois (exp\_056) da correção da calibração.}
+\label{tab:antesbin}
+\small
+\input{tabelas/antes_depois_binario}
+\fonte{elaboração própria (\Ano).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{AE médio de cada configuração do \NomeModelo{} no cenário multiclasse antes (exp\_055) e depois (exp\_056) da correção da calibração.}
+\label{tab:antesmc}
+\small
+\input{tabelas/antes_depois_multiclasse}
+\fonte{elaboração própria (\Ano).}
+\end{table}
+
+\section{Número de classes e dificuldade da base}
+\label{ap:classes}
+
+A Figura~\ref{fig:classestodos} repete a Figura~\ref{fig:classes} com as nove configurações do \NomeModelo{} e os oito quantificadores de referência, sem agregar por regressor. A Figura~\ref{fig:dificuldade} relaciona o AE do PCC em cada base, uma medida da dificuldade da base para o classificador que não entra na razão, à razão entre o AE das configurações \NomeModelo-EMQ e o do EMQ; valores abaixo de 1 indicam que o \NomeModelo{} errou menos. A correlação de Spearman entre as duas grandezas é \BinRhoDifEt{} com ET no binário e \McRhoDifEt{} com ET, \McRhoDifRf{} com RF e \McRhoDifGbr{} com GBR no multiclasse.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/rank_por_classes_todos.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Rank médio no cenário multiclasse considerando apenas as bases com pelo menos $k$ classes: (a) configurações do \NomeModelo{}; (b) quantificadores de referência.}
+\label{fig:classestodos}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/dificuldade.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Razão entre o AE do \NomeModelo-EMQ e o do EMQ em função do AE do PCC na base (escalas logarítmicas).}
+\label{fig:dificuldade}
+\end{figure}
+
+\section{Metacaracterísticas e prevalência}
+\label{ap:features}
+
+Esta análise usa a primeira repetição de cada base binária e as mesmas funções do exp\_055 e do exp\_056: divisão dos dados, classificador, lotes de calibração (prevalência uniforme, como no exp\_056) e de teste, e extração das metacaracterísticas. No binário, as metacaracterísticas da classe negativa são funções das da classe positiva (por exemplo, a média dos escores da classe 0 é 1 menos a da classe 1), e por isso só as da classe positiva aparecem. As \NFeatNulas{} metacaracterísticas do conjunto SEN ligadas à perturbação das prevalências de treinamento ficaram nulas em todos os lotes (valor absoluto máximo de \FeatNulasMax) e foram omitidas.
+
+A Figura~\ref{fig:featprev} mostra quatro metacaracterísticas em função da prevalência real em três bases de dificuldade crescente. A estimativa do EM e a média dos escores crescem de forma quase linear com a prevalência; a variância tem máximo na faixa central, o que um regressor baseado em árvores aproveita e uma correção linear não. A diferença entre as metades do lote varia pouco com a prevalência. Na base difícil, as curvas dos lotes de calibração e de teste se separam.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/features_prevalencia.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Metacaracterísticas em função da prevalência real em três bases binárias. Linha azul: mediana nos lotes de calibração, com a faixa entre os percentis 10 e 90; linha cinza tracejada: mediana nos lotes de teste. Na terceira linha, a linha pontilhada é a diagonal.}
+\label{fig:featprev}
+\end{figure}
+
+A Figura~\ref{fig:eta} resume as \BinBases{} bases: para cada metacaracterística, $\eta^2$ é a fração da sua variância entre os lotes explicada pela prevalência (agrupada em faixas de 0,05). A mediana é \EtaMedEm{} para a estimativa do EM, \EtaMedMedia{} para a média dos escores, \EtaMedIter{} para o número de iterações do EM e \EtaMedSenMetades{} para a diferença entre metades. A Figura~\ref{fig:imp} mostra a importância de cada metacaracterística no regressor RF ajustado nos lotes de calibração; as importâncias de cada par espelhado (classes 0 e 1) foram somadas. A Figura~\ref{fig:desajuste} relaciona o desajuste entre lotes de calibração e de teste, medido como a diferença média entre as medianas da estimativa do EM nos dois conjuntos ao longo das prevalências, à razão entre o AE do \DesajMelhor{} e o do EMQ; a correlação de Spearman é \DesajRhoRazao, e o desajuste tem correlação \DesajRhoEMQ{} com o AE do EMQ, de modo que os dois efeitos não podem ser separados com esta análise.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/features_eta2.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Fração da variância de cada metacaracterística explicada pela prevalência ($\eta^2$) nos lotes de calibração das \BinBases{} bases binárias. Cores: MOM (claro), EMQ (azul) e SEN (verde).}
+\label{fig:eta}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/features_importancia.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Importância das metacaracterísticas (redução de impureza) no regressor RF de cada conjunto: mediana entre as bases e intervalo interquartil.}
+\label{fig:imp}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figuras/features_desajuste.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Desajuste entre lotes de calibração e de teste e razão entre o AE do \DesajMelhor{} e o do EMQ, por base binária.}
+\label{fig:desajuste}
+\end{figure}
+
+\section{Reprodutibilidade entre máquinas}
+\label{ap:repro}
+
+O cenário multiclasse rodou em mais de uma máquina, com o mesmo código e as mesmas sementes, tanto no exp\_055 quanto no exp\_056. A Tabela~\ref{tab:repro} compara, para \ReproTarefas{} tarefas do exp\_055 que vieram de outra máquina, o resultado final com uma nova execução no servidor. Nos métodos que não aparecem com diferença, ela está no nível do erro de arredondamento.
+
+\begin{table}[htbp]
+\centering
+\caption{Diferenças entre a reexecução no servidor e o resultado final em \ReproTarefas{} tarefas multiclasse do exp\_055.}
+\label{tab:repro}
+\small
+\input{tabelas/reprodutibilidade_tab}
+\fonte{elaboração própria (\Ano).}
+\end{table}

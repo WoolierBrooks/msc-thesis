@@ -298,6 +298,55 @@ def sensibilidade_duplicatas(M, macros):
                    "McDedupCD": A.num(st["CD"], 2)})
 
 
+def escrever_discussao(macros):
+    """Primeiro parágrafo da discussão, gerado a partir dos testes dos dois cenários."""
+    def cen(nome):
+        r = json.load(open(os.path.join(C.DADOS, f"resumo_{nome}.json")))
+        sig = [w["metodo"] for w in r["wilcoxon_vs_melhor_baseline"]
+               if w["p_holm"] < C.ALFA and w["vitorias"] > w["derrotas"]]
+        rm = r["rank_medio"]
+        nemenyi_sep = abs(rm[r["melhor_proposto"]] - rm[r["melhor_baseline"]]) >= r["CD"]
+        return sig, r["melhor_baseline"], nemenyi_sep
+    sb, rb, nb = cen("binario")
+    sm, rmc, nm = cen("multiclasse")
+    N = C.NOME_MODELO
+    f = []
+    f.append(f"No binário, com a calibração corrigida, " + (
+        f"nenhuma configuração do {N} teve AE significativamente menor que o do {rb}, e o modelo empata "
+        f"com a melhor referência." if not sb else
+        f"{len(sb)} configurações do {N} tiveram AE significativamente menor que o do {rb}."))
+    dedup_sig = int(macros.get("McDedupNSigMelhor", "0"))
+    if sm:
+        f.append(f"No multiclasse, {len(sm)} configurações ({' e '.join(sm)}) tiveram AE significativamente "
+                 f"menor que o do {rmc} pelo teste de Wilcoxon" +
+                 ("" if nm else ", mas o teste de Nemenyi não separa a melhor delas da melhor referência") +
+                 ("" if dedup_sig else
+                  f"; sem as {macros['McDedupFora']} bases quase duplicadas, a diferença deixa de ser "
+                  f"significativa ($p$ ajustado de {macros['McDedupGbrPHolm']})") + ".")
+    else:
+        f.append(f"No multiclasse, nenhuma configuração foi significativamente melhor que o {rmc}.")
+    if not sb and sm and not dedup_sig:
+        f.append("A hipótese não se confirma no binário e tem apoio apenas parcial no multiclasse, "
+                 "que depende de bases derivadas de uma mesma fonte.")
+    elif not sb and sm:
+        f.append("A hipótese se sustenta, portanto, no cenário multiclasse e não no binário.")
+    elif not sb and not sm:
+        f.append("A hipótese não se confirma em nenhum dos dois cenários.")
+    elif sb and sm:
+        f.append("A hipótese se sustenta nos dois cenários.")
+    else:
+        f.append("A hipótese se sustenta no binário e não no multiclasse.")
+    f.append("Como a melhor configuração de cada cenário foi escolhida nos mesmos lotes de teste, essas "
+             "conclusões devem ser confirmadas com uma configuração fixada antes da análise. As "
+             "configurações com a estimativa do EM e o regressor GBR foram as melhores, o que é coerente "
+             "com o bom desempenho do EM sob mudança na probabilidade a priori "
+             "\\cite{tasche2017,alexandari2020}: o regressor parte de uma estimativa competitiva e aprende "
+             "a corrigi-la, como a QuaNet faz com estimativas de métodos de contagem \\cite{esuli2018}.")
+    with open(os.path.join(C.TABELAS, "discussao.tex"), "w") as fh:
+        fh.write("% gerado por scripts/figuras_extra.py — não editar à mão\n")
+        fh.write(" ".join(f) + "\n")
+
+
 def main():
     macros = {}
     Ms, Rs = {}, {}
@@ -311,6 +360,7 @@ def main():
     for nome in ("binario", "multiclasse"):
         tabela_por_base(nome, Ms[nome], Rs[nome])
         macros[("Bin" if nome == "binario" else "Mc") + "WilcoxonRef"] = tabela_wilcoxon(nome)
+    escrever_discussao(macros)
     with open(os.path.join(C.TABELAS, "numeros_extra.tex"), "w") as f:
         f.write("% gerado por scripts/figuras_extra.py — não editar à mão\n")
         for k, v in macros.items():

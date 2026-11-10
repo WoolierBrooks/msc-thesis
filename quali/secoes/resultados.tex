@@ -5,11 +5,16 @@
 \ifthenelse{\equal{\BinStatus}{final}}{\def\SufBin{}\def\SufTab{}}{\def\SufBin{ (resultados parciais)}\def\SufTab{ com resultados até \DataAnalise}}
 \ifthenelse{\equal{\McStatus}{final}}{\def\SufMc{}}{\def\SufMc{ (resultados parciais)}}
 
-O experimento final (exp\_055) foi concluído nos dois cenários: \BinTarefas{} tarefas (pares base--repetição) no binário e \McTarefas{} no multiclasse, cada uma com os \BinK{} métodos avaliados nos mesmos lotes de teste. As Seções~\ref{sec:resbin} a \ref{sec:resfeat} descrevem o exp\_055 como foi executado. A Seção~\ref{sec:vazamento} mostra que, nele, as prevalências dos lotes de calibração do \NomeModelo{} coincidiam com as dos lotes de teste, o que favorece o \NomeModelo{}, e mede esse efeito com um piloto; a discussão (Seção~\ref{sec:discussao}) leva isso em conta.
+A primeira versão do experimento final (exp\_055) tinha um problema: as prevalências dos lotes de calibração do \NomeModelo{} coincidiam com as dos lotes de teste (Seção~\ref{sec:vazamento}). Os resultados desta seção usam o \NomeModelo{} do exp\_056, que corrige o problema, e os quantificadores de referência do exp\_055, que não usam os lotes de calibração e foram avaliados nos mesmos lotes de teste. São \BinTarefas{} tarefas (pares base--repetição) no binário e \McTarefas{} no multiclasse.
+
+\subsection{Coincidência de prevalências no exp\_055 e correção}
+\label{sec:vazamento}
+
+No binário do exp\_055, os lotes de calibração e os de teste usavam a mesma grade de \NPrevAPP{} prevalências, e o regressor aprendia a responder com esses valores: fora de $p=0$ e $p=1$, o \VazExatoProp{} acertava a prevalência exata (erro menor que 0,0005) em uma mediana de \VazExatoIntProp\% dos lotes por base, contra \VazExatoIntEmq\% do EMQ. No multiclasse, os dois sorteios UPP usavam a mesma semente, e os vetores de prevalência da calibração eram idênticos aos do teste (\VazMcFrac\% dos lotes nas bases \VazMcBases{} verificadas). No exp\_056, a prevalência de cada lote de calibração é sorteada uniformemente em $[0,1]$ no binário, e o UPP da calibração usa outra semente no multiclasse; todo o resto é igual. Com isso, a taxa de acertos exatos do \VazExatoProp{} caiu para \VazExatoIntDepoisProp\%, e o AE médio das configurações do \NomeModelo{} mudou entre \VazBinVarMin\% e \VazBinVarMax\% no binário e entre \VazMcVarMin\% e \VazMcVarMax\% no multiclasse (Apêndice~\ref{ap:wilcoxon}).
 
 \begin{table}[htbp]
 \centering
-\caption{AE médio e rank médio por método no exp\_055 (rank 1 corresponde ao menor AE)\SufTab.}
+\caption{AE médio e rank médio por método (rank 1 corresponde ao menor AE), com o \NomeModelo{} do exp\_056 e as referências do exp\_055\SufTab.}
 \label{tab:resultados}
 \small
 \input{tabelas/resultados}
@@ -23,54 +28,53 @@ O experimento final (exp\_055) foi concluído nos dois cenários: \BinTarefas{} 
 {\small (b) Multiclasse}\par
 \includegraphics[width=0.95\textwidth]{figuras/cd_multiclasse.pdf}
 \fonte{elaboração própria (\Ano).}
-\caption{Diagramas de diferença crítica no exp\_055\SufBin. Os números indicam o rank médio, e as barras horizontais unem métodos que o teste de Nemenyi não distingue ($\alpha=\Alfa$).}
+\caption{Diagramas de diferença crítica\SufBin. Os números indicam o rank médio, e as barras horizontais unem métodos que o teste de Nemenyi não distingue ($\alpha=\Alfa$).}
 \label{fig:cd}
 \end{figure}
 
-\subsection{Cenário binário}
-\label{sec:resbin}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/boxplot_ranks.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Rank de cada método por base, ordenado pela mediana (1 = menor AE); caixas do \NomeModelo{} em azul.}
+\label{fig:boxplot}
+\end{figure}
 
-Nas \BinN{} bases binárias, o teste de Friedman \BinFraseFriedman{} ($\chi^2_F=\BinChi$, $p=\BinChiP$; $F_F=\BinFF$, $p=\BinFFP$), e a diferença crítica de Nemenyi é \BinCD{} (Tabela~\ref{tab:resultados} e Figura~\ref{fig:cd}). A configuração de melhor rank médio foi a \BinMelhorProp{} (rank \BinMelhorPropRank, AE médio \BinMelhorPropAE); o quantificador de referência mais bem colocado foi o \BinMelhorBase{} (rank \BinMelhorBaseRank, AE médio \BinMelhorBaseAE), e \BinFraseNemenyi. Pelo teste de Wilcoxon com correção de Holm, \BinNPropMelhorSig{} das \BinNProp{} configurações do \NomeModelo{} tiveram AE significativamente menor que o do \BinMelhorBase{} e \BinNPropPiorSig{}, significativamente maior. Para a melhor delas, \BinFraseWilcoxon.\BinFraseLimite{} O rank médio das configurações foi \BinRankMom{} com MOM, \BinRankSen{} com SEN e \BinRankEmq{} com EMQ, e \BinRankRf{} com RF, \BinRankEt{} com ET e \BinRankGbr{} com GBR.
+\subsection{Cenário binário}
+
+Nas \BinN{} bases binárias, o teste de Friedman \BinFraseFriedman{} ($\chi^2_F=\BinChi$, $p=\BinChiP$; $F_F=\BinFF$, $p=\BinFFP$), e a diferença crítica de Nemenyi é \BinCD{} (Tabela~\ref{tab:resultados} e Figura~\ref{fig:cd}). A configuração de melhor rank médio foi a \BinMelhorProp{} (rank \BinMelhorPropRank, AE médio \BinMelhorPropAE); o quantificador de referência mais bem colocado foi o \BinMelhorBase{} (rank \BinMelhorBaseRank, AE médio \BinMelhorBaseAE), e \BinFraseNemenyi. Pelo teste de Wilcoxon com correção de Holm, \BinNPropMelhorSig{} das \BinNProp{} configurações do \NomeModelo{} tiveram AE significativamente menor que o do \BinMelhorBase{} e \BinNPropPiorSig{}, significativamente maior; para a melhor delas, \BinFraseWilcoxon.\BinFraseLimite{} Na Figura~\ref{fig:boxplot}a, as caixas das melhores configurações do \NomeModelo{} se sobrepõem às do EMQ e do EMQ-BCTS, o que explica um rank médio melhor sem diferença significativa. O rank médio foi \BinRankMom{} com MOM, \BinRankSen{} com SEN e \BinRankEmq{} com EMQ, e \BinRankRf{} com RF, \BinRankEt{} com ET e \BinRankGbr{} com GBR.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figuras/ae_prevalencia_binario.pdf}
 \fonte{elaboração própria (\Ano).}
-\caption{AE médio por prevalência real da classe positiva no exp\_055, cenário binário\SufBin: melhor configuração do \NomeModelo{} e os três quantificadores de referência de melhor rank médio.}
+\caption{AE médio por prevalência real da classe positiva no cenário binário\SufBin: melhor configuração do \NomeModelo{} e os três quantificadores de referência de melhor rank médio.}
 \label{fig:prev}
 \end{figure}
 
-Por prevalência real (Figura~\ref{fig:prev}), o AE médio do \BinMelhorProp{} nas prevalências extremas ($p\le0{,}1$ ou $p\ge0{,}9$) foi \BinAEExtProp, contra \BinAEExtBase{} do \BinMelhorBase{} (\BinDifExt); na faixa central ($0{,}3\le p\le0{,}7$), foi \BinAEMeioProp, contra \BinAEMeioBase{} (\BinDifMeio). A vantagem relativa é, portanto, maior perto de 0 e de 1.
+Por prevalência real (Figura~\ref{fig:prev}), o AE médio do \BinMelhorProp{} nas prevalências extremas ($p\le0{,}1$ ou $p\ge0{,}9$) foi \BinAEExtProp, contra \BinAEExtBase{} do \BinMelhorBase{} (\BinDifExt); na faixa central ($0{,}3\le p\le0{,}7$), foi \BinAEMeioProp, contra \BinAEMeioBase{} (\BinDifMeio).
 
 \subsection{Cenário multiclasse}
 
-Nas \McN{} bases multiclasse, o teste de Friedman \McFraseFriedman{} ($\chi^2_F=\McChi$, $p=\McChiP$; $F_F=\McFF$, $p=\McFFP$), e a diferença crítica é \McCD. A configuração de melhor rank médio foi a \McMelhorProp{} (rank \McMelhorPropRank, AE médio \McMelhorPropAE), e a melhor referência foi o \McMelhorBase{} (rank \McMelhorBaseRank, AE médio \McMelhorBaseAE); \McFraseNemenyi. Pelo teste de Wilcoxon com correção de Holm, \McNPropMelhorSig{} das \McNProp{} configurações tiveram AE significativamente menor que o do \McMelhorBase{} e \McNPropPiorSig{}, significativamente maior. Para a melhor delas, \McFraseWilcoxon.\McFraseLimite{} Sem as \McDedupFora{} bases quase duplicadas (versões de digits, letter, fashion-mnist e das avaliações da Amazon), restam \McDedupN{} bases, e a \McDedupMelhorProp{} continua à frente do \McDedupMelhorBase{} (ranks \McDedupMelhorPropRank{} e \McDedupMelhorBaseRank; $p$ ajustado de Wilcoxon de \McDedupGbrPHolm). Os ranks médios por regressor foram \McRankRf{} (RF), \McRankEt{} (ET) e \McRankGbr{} (GBR), e por conjunto, \McRankMom{} (MOM), \McRankSen{} (SEN) e \McRankEmq{} (EMQ).
+Nas \McN{} bases multiclasse, o teste de Friedman \McFraseFriedman{} ($\chi^2_F=\McChi$, $p=\McChiP$; $F_F=\McFF$, $p=\McFFP$), e a diferença crítica é \McCD. A configuração de melhor rank médio foi a \McMelhorProp{} (rank \McMelhorPropRank, AE médio \McMelhorPropAE), e a melhor referência foi o \McMelhorBase{} (rank \McMelhorBaseRank, AE médio \McMelhorBaseAE); \McFraseNemenyi. Pelo teste de Wilcoxon com correção de Holm, \McNPropMelhorSig{} das \McNProp{} configurações tiveram AE significativamente menor que o do \McMelhorBase{} e \McNPropPiorSig{}, significativamente maior; para a melhor delas, \McFraseWilcoxon.\McFraseLimite{} Sem as \McDedupFora{} bases quase duplicadas (versões de digits, letter, fashion-mnist e das avaliações da Amazon), restam \McDedupN{} bases; nelas, a melhor configuração foi a \McDedupMelhorProp{} (rank \McDedupMelhorPropRank) e a melhor referência, o \McDedupMelhorBase{} (rank \McDedupMelhorBaseRank), e o $p$ ajustado de Wilcoxon da \NomeModelo-EMQ (GBR) contra essa referência foi \McDedupGbrPHolm. Os ranks médios por regressor foram \McRankRf{} (RF), \McRankEt{} (ET) e \McRankGbr{} (GBR), e por conjunto, \McRankMom{} (MOM), \McRankSen{} (SEN) e \McRankEmq{} (EMQ).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figuras/rank_por_classes.pdf}
 \fonte{elaboração própria (\Ano).}
-\caption{Rank médio no exp\_055, cenário multiclasse, considerando apenas as bases com pelo menos $k$ classes (eixo superior: número de bases). As curvas do \NomeModelo{} são a média das três configurações de cada regressor; as tracejadas são os quatro quantificadores de referência de melhor rank médio.}
+\caption{Rank médio no cenário multiclasse considerando apenas as bases com pelo menos $k$ classes (eixo superior: número de bases). As curvas do \NomeModelo{} são a média das três configurações de cada regressor; as tracejadas são os quatro quantificadores de referência de melhor rank médio.}
 \label{fig:classes}
 \end{figure}
 
-A Figura~\ref{fig:classes} repete o cálculo restringindo as bases às que têm pelo menos $k$ classes: \McFraseClasses. Com todas as bases, as configurações com ET têm rank médio \McFamEtKmin; com $k\ge\McKmax$, \McFamEtKmax. Para o GBR, os valores são \McFamGbrKmin{} e \McFamGbrKmax, e para o \McMelhorBaseNome, \McMelhorBaseKmin{} e \McMelhorBaseKmax. Os pontos da direita reúnem poucas bases e pouco independentes (com $k\ge\McKmax$ restam \McNKmax{}, todas derivadas das avaliações da Amazon), e o número de classes se confunde com a dificuldade das bases. Nas bases em que o EMQ já erra pouco, como \McPiorEtBases, o AE do \NomeModelo-EMQ (ET) chega a \McPiorEtRazao{} vezes o do EMQ, o que sugere um limite de resolução de RF e ET, que calculam médias nas folhas.
+A Figura~\ref{fig:classes} repete o cálculo restringindo as bases às que têm pelo menos $k$ classes: \McFraseClasses. Com todas as bases, as configurações com ET têm rank médio \McFamEtKmin; com $k\ge\McKmax$, \McFamEtKmax. Para o GBR, os valores são \McFamGbrKmin{} e \McFamGbrKmax, e para o \McMelhorBaseNome, \McMelhorBaseKmin{} e \McMelhorBaseKmax. Os pontos da direita reúnem poucas bases e pouco independentes (com $k\ge\McKmax$ restam \McNKmax{}, todas derivadas das avaliações da Amazon), e o número de classes se confunde com a dificuldade das bases (Apêndice~\ref{ap:classes}).
 
 \subsection{O que as metacaracterísticas capturam}
-\label{sec:resfeat}
 
-Nos lotes de calibração da primeira repetição de cada base binária, a fração da variância de cada metacaracterística associada à prevalência real ($\eta^2$) tem mediana \EtaMedEm{} para a estimativa do EM e \EtaMedMedia{} para a média dos escores, mas apenas \EtaMedSenMetades{} para a diferença entre as metades do lote. No RF, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto MOM (importância mediana de \ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EMQ (\ImpEmqTopVal) e SEN (\ImpSenTopVal). Nas configurações com a estimativa do EM, o regressor funciona, portanto, como uma correção não linear dessa estimativa.
-
-\subsection{Prevalências da calibração e do teste}
-\label{sec:vazamento}
-
-A revisão do protocolo encontrou um problema que favorece o \NomeModelo{} no exp\_055. No binário, os lotes de calibração e os de teste usam a mesma grade de \NPrevAPP{} prevalências, e o regressor aprende a responder com esses valores: fora de $p=0$ e $p=1$, o \VazExatoProp{} acertou a prevalência exata (erro menor que 0,0005) em uma mediana de \VazExatoIntProp\% dos lotes por base, contra \VazExatoIntEmq\% do EMQ, e em \VazNBasesMuitos{} bases acertou mais de 25\% dos lotes. No multiclasse, os dois sorteios UPP usaram a mesma semente, e os vetores de prevalência dos lotes de calibração são idênticos aos dos lotes de teste (\VazMcFrac\% dos lotes nas bases \VazMcBases{} verificadas). Os quantificadores de referência não usam esses lotes e não são afetados.
-
-Para medir o efeito, um piloto (exp\_056) refez o \NomeModelo{} na primeira repetição com lotes de calibração independentes: prevalência sorteada uniformemente em $[0,1]$ no binário e UPP com outra semente no multiclasse, mantendo os mesmos lotes de teste. No binário (\BinPilNBases{} bases), o AE médio do \NomeModelo-EMQ (GBR) passou de \BinPilAlvoAEAntes{} para \BinPilAlvoAEDepois, e seu rank médio ficou em \BinPilAlvoRank, contra \BinPilRefRank{} do \BinPilRefNome{} (\BinPilAlvoVit{} vitórias, \BinPilAlvoDer{} derrotas, $p=\BinPilAlvoP$ no teste de Wilcoxon). No multiclasse, nas \McPilNBases{} bases de menor custo, o AE médio dessa configuração foi \McPilAlvoAEAntes{} antes e \McPilAlvoAEDepois{} depois, com rank \McPilAlvoRank{} contra \McPilRefRank{} do \McPilRefNome{} (\McPilAlvoVit{} vitórias, \McPilAlvoDer{} derrotas, $p=\McPilAlvoP$). As bases com muitas classes, em que o \NomeModelo{} se destacou, não entraram no piloto por custo. A rodada completa, com \NRep{} repetições, já está em execução.
+Nos lotes de calibração da primeira repetição de cada base binária, a fração da variância de cada metacaracterística associada à prevalência real ($\eta^2$) tem mediana \EtaMedEm{} para a estimativa do EM e \EtaMedMedia{} para a média dos escores, mas apenas \EtaMedSenMetades{} para a diferença entre as metades do lote; no RF, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto MOM (\ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EMQ (\ImpEmqTopVal) e SEN (\ImpSenTopVal). Nas configurações com a estimativa do EM, o regressor funciona, portanto, como uma correção não linear dessa estimativa (Apêndice~\ref{ap:features}).
 
 \subsection{Discussão}
 \label{sec:discussao}
 
-O exp\_055 indicava o \NomeModelo{} à frente das referências nos dois cenários, mas o piloto mostra que, no binário, essa vantagem vinha principalmente da coincidência entre as prevalências da calibração e do teste: com lotes de calibração independentes, o \NomeModelo{} empata com o \BinPilRefNome. No multiclasse, nas bases de menor custo, o resultado da configuração \NomeModelo-EMQ (GBR) praticamente não mudou, e o efeito nas bases com muitas classes ainda precisa ser medido. A hipótese deste trabalho continua, portanto, em aberto, e será avaliada com a rodada completa do exp\_056. Nessa rodada, a comparação principal usará uma única configuração do \NomeModelo{}, fixada antes de ver os resultados, porque no exp\_055 a melhor configuração foi escolhida nos mesmos lotes de teste.
+\input{tabelas/discussao}
 
-Outras limitações permanecem. O protocolo cobre apenas a mudança na probabilidade a priori, e métodos que funcionam bem nesse caso podem falhar em outros \cite{gonzalez2024}. Todos os métodos usam a regressão logística como classificador base, e os conjuntos de referência diferem entre os cenários: DyS e PACC só entram no binário, e FM e PWK só no multiclasse, em que o FM teve o pior rank médio, ao contrário do que relatam \citeasnoun{schumacher2025}. A perturbação de prevalências do conjunto SEN não teve efeito (Seção~\ref{sec:metodos}). Por fim, o custo computacional do \NomeModelo{} ainda não foi medido.
+Outras limitações permanecem. O protocolo cobre apenas a mudança na probabilidade a priori, e métodos que funcionam bem nesse caso podem falhar em outros \cite{gonzalez2024}. Todos os métodos usam a regressão logística como classificador base, e os conjuntos de referência diferem entre os cenários: DyS e PACC só entram no binário, e FM e PWK só no multiclasse, em que o FM teve o pior rank médio, ao contrário do que relatam \citeasnoun{schumacher2025}. A melhor configuração de cada cenário foi escolhida nos mesmos lotes de teste, e a perturbação de prevalências do conjunto SEN não teve efeito (Seção~\ref{sec:metodos}). Por fim, o custo computacional do \NomeModelo{} ainda não foi medido.

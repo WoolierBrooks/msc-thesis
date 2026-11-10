@@ -9,8 +9,8 @@ Detalhes da Fase 0: [fase0_reconhecimento.md](fase0_reconhecimento.md).
 |---|---|---|
 | 0 Reconhecimento | concluída | 09/11/2026 |
 | 1 Seleção de modelos | substituída por decisão do aluno: só o exp_055 entra | 09/11/2026 |
-| 2 Experimento final | exp_055 concluído: binário 900/900, multiclasse 1200/1200 | 09/11/2026 |
-| 3 Escrita | versão final (15 páginas) + material suplementar (9 páginas) | 10/11/2026 |
+| 2 Experimento final | exp_055 (com vazamento) e exp_056 (MRQ corrigido) concluídos: 900 + 1200 tarefas cada | 10/11/2026 |
+| 3 Escrita | versão com o exp_056: 15 páginas de texto + 9 de apêndices (24 no total) | 10/11/2026 |
 | 4 Revisão como banca | concluída: REVISAO.md e quali_overleaf.zip | 10/11/2026 |
 
 ## Decisões do aluno
@@ -38,9 +38,11 @@ Detalhes da Fase 0: [fase0_reconhecimento.md](fase0_reconhecimento.md).
 0. **Calibração com as mesmas prevalências do teste (exp_055).** Binário: mesma grade de 21
    prevalências; multiclasse: os dois UPP com random_state = semente (vetores 100% iguais).
    O MRQ acertava a prevalência exata com frequência (mediana de 30,8% dos lotes, EMQ 0,8%).
-   Piloto exp_056 (calibração independente, rep 1): binário, o MRQ empata com o EMQ (p = 0,87);
-   multiclasse (12 bases baratas), AE do MRQ-EMQ (GBR) igual. Rodada completa do exp_056 rodando
-   (`experiments/exp_056 (calibracao_independente)/rodar.sh`, log `run_completo.log`).
+   exp_056 (calibração independente) concluído em 10/11/2026: servidor + máquina local
+   (`experiments/exp056_local/`) + 1 tarefa extra; junção em `juntar_056.py`. O texto usa o MRQ do
+   exp_056 e as referências do exp_055 (`config.FONTE_MRQ = "exp056"`). Resultado: binário, o MRQ
+   empata com o EMQ; multiclasse, 2 configurações GBR significativas (Wilcoxon), mas não sem as 9
+   bases quase duplicadas (p = 0,105) e não pelo Nemenyi. Ablações retomadas (SIGCONT).
 
 1. **SEN degenerado.** Em `metafeats.py` (exp_054/055), a perturbação do prior multiplica todas
    as classes pelo mesmo fator e renormaliza, o que devolve o prior original. As 4c variações e os

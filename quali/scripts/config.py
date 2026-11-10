@@ -55,6 +55,10 @@ def eh_proposto(modelo):
 QUALI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAIZ = os.path.dirname(QUALI)
 EXP = os.path.join(RAIZ, "experiments", "exp_055 (quali_final)")
+# MRQ com calibração independente do teste (exp_056); as referências continuam as do exp_055,
+# que não usam os lotes de calibração. "exp055" volta à versão com a coincidência de prevalências.
+EXP056 = os.path.join(RAIZ, "experiments", "exp_056 (calibracao_independente)")
+FONTE_MRQ = "exp056"
 DADOS = os.path.join(QUALI, "dados")
 TABELAS = os.path.join(QUALI, "tabelas")
 FIGURAS = os.path.join(QUALI, "figuras")
@@ -66,6 +70,7 @@ CENARIOS = {
         "n_datasets": 30,
         "n_reps": 30,
         "tem_prev": True,         # o CSV binário guarda prev_real/prev_pred
+        "csv_mrq": os.path.join(EXP056, "results_mrq_binario_final.csv"),
         "titulo": "binário",
     },
     "multiclasse": {
@@ -74,6 +79,7 @@ CENARIOS = {
         "n_datasets": 40,
         "n_reps": 30,
         "tem_prev": False,
+        "csv_mrq": os.path.join(EXP056, "results_mrq_multiclasse_final.csv"),
         "titulo": "multiclasse",
     },
 }

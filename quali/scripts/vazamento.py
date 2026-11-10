@@ -7,8 +7,8 @@ e o efeito de corrigi-la (piloto do exp_056).
 2. Multiclasse (exp_055): os dois UPP usam a mesma semente. Reproduz, com o código do
    exp_055, os lotes de algumas bases e mede a fração de lotes de calibração com as mesmas
    contagens por classe do lote de teste correspondente.
-3. Piloto (exp_056, repetição 1): MRQ com calibração independente contra o MRQ do exp_055
-   e as referências do exp_055, nos mesmos lotes de teste.
+3. exp_056 (30 repetições): MRQ com calibração independente; AE de cada configuração antes
+   (exp_055) e depois (exp_056), nos mesmos lotes de teste, e acertos exatos no binário.
 
 Saídas: quali/dados/vazamento_*.csv e quali/tabelas/vazamento.tex (macros).
 Uso: python vazamento.py
@@ -70,53 +70,53 @@ def coincidencia_multiclasse(bases=("cmc", "mhr", "yeast")):
     return bases, fr
 
 
-def piloto(nome, macros, P):
-    arq = os.path.join(EXP056, f"results_mrq_{nome}_piloto.csv")
-    if not os.path.exists(arq):
-        return None
-    novo = pd.read_csv(arq)
-    novo["metodo"] = [C.rotulo(m, v) for m, v in zip(novo.modelo, novo.variante)]
+def exatos_056():
+    """Fração de acertos exatos (fora de p = 0 e 1) do MRQ do exp_056 no binário."""
+    out = os.path.join(C.DADOS, "vazamento_binario_056.csv")
+    if os.path.exists(out):
+        return pd.read_csv(out)
+    acc = {}
+    for ch in pd.read_csv(C.CENARIOS["binario"]["csv_mrq"], chunksize=5_000_000,
+                          usecols=["dataset", "modelo", "variante", "prev_real", "prev_pred"]):
+        ch["interior"] = (ch.prev_real > 1e-4) & (ch.prev_real < 1 - 1e-4)
+        ch["exato_int"] = ((ch.prev_pred - ch.prev_real).abs() < TOL) & ch.interior
+        g = ch.groupby(["dataset", "modelo", "variante"])[["exato_int", "interior"]].sum()
+        for k, r in g.iterrows():
+            a = acc.setdefault(k, np.zeros(2))
+            a += r.values
+    d = pd.DataFrame([dict(dataset=k[0], modelo=k[1], variante=k[2], exato_interior=v[0] / v[1])
+                      for k, v in acc.items()])
+    d["metodo"] = [C.rotulo(m, v) for m, v in zip(d.modelo, d.variante)]
+    d.to_csv(out, index=False)
+    return d
+
+
+def antes_depois(nome, macros, P):
+    """AE médio de cada configuração do MRQ no exp_055 (com a coincidência) e no exp_056."""
     nb = C.CENARIOS[nome]["n_lotes"]
-    cont = novo.groupby(["dataset", "metodo"]).size()
-    ok = cont[cont == nb].reset_index()[["dataset", "metodo"]]
-    novo = novo.merge(ok, on=["dataset", "metodo"])
-    N = novo.groupby(["dataset", "metodo"])["erro"].mean().unstack()
-    agg = pd.read_csv(os.path.join(C.DADOS, f"agg_{nome}.csv"))
-    agg = agg[(agg.repetition == 1) & (agg["count"] == nb)]
-    agg["metodo"] = [C.rotulo(m, v) for m, v in zip(agg.modelo, agg.variante)]
-    V = agg.assign(ae=agg["sum"] / agg["count"]).pivot_table(index="dataset", columns="metodo", values="ae")
-    bases = [d for d in N.index if d in V.index and N.loc[d].notna().all()]
-    N, V = N.loc[bases], V.loc[bases]
-    props = list(N.columns)
-    refs = [m for m in V.columns if not m.startswith(C.NOME_MODELO)]
-    # ranks com as referências do exp_055 e o MRQ do exp_056 (repetição 1)
-    T = pd.concat([V[refs], N[props]], axis=1)
-    R = T.rank(axis=1)
-    rm = R.mean()
-    melhor_ref = rm[refs].idxmin()
-    resumo = pd.DataFrame({"AE_exp055": V[props].mean(), "AE_exp056": N[props].mean(),
-                           "rank_exp056": rm[props]})
-    resumo.to_csv(os.path.join(C.DADOS, f"vazamento_piloto_{nome}.csv"))
-    alvo = f"{C.NOME_MODELO}-EMQ (GBR)"                        # configuração de referência
-    dif = N[alvo] - V[melhor_ref]
-    w = wilcoxon(N[alvo], V[melhor_ref])
-    macros.update({
-        f"{P}PilNBases": str(len(bases)),
-        f"{P}PilAlvoAEAntes": A.num(V[alvo].mean()), f"{P}PilAlvoAEDepois": A.num(N[alvo].mean()),
-        f"{P}PilRefNome": melhor_ref, f"{P}PilRefAE": A.num(V[melhor_ref].mean()),
-        f"{P}PilAlvoRank": A.num(rm[alvo], 2), f"{P}PilRefRank": A.num(rm[melhor_ref], 2),
-        f"{P}PilAlvoVit": str(int((dif < 0).sum())), f"{P}PilAlvoDer": str(int((dif > 0).sum())),
-        f"{P}PilAlvoP": A.pval(w.pvalue),
-        f"{P}PilMelhorProp": rm[props].idxmin(), f"{P}PilMelhorPropRank": A.num(rm[props].min(), 2),
-        f"{P}PilAumentoMedio": A.num(100 * (N[props].mean().mean() / V[props].mean().mean() - 1), 0),
-    })
-    if nome == "binario":
-        novo["exato_int"] = ((novo.prev_pred - novo.prev_real).abs() < TOL) & \
-                            (novo.prev_real > 1e-4) & (novo.prev_real < 1 - 1e-4)
-        novo["interior"] = (novo.prev_real > 1e-4) & (novo.prev_real < 1 - 1e-4)
-        g = novo.groupby(["dataset", "metodo"])[["exato_int", "interior"]].sum()
-        macros[f"{P}PilExatoInt"] = A.num(100 * (g.exato_int / g.interior).unstack()[alvo].median(), 1)
-    return resumo
+    def ae(arq):
+        d = pd.read_csv(os.path.join(C.DADOS, arq))
+        d = d[(d["count"] == nb) & d.modelo.isin(list(C.REGRESSORES))]
+        d["metodo"] = [C.rotulo(m, v) for m, v in zip(d.modelo, d.variante)]
+        return (d["sum"] / d["count"]).groupby([d.dataset, d.metodo]).mean().unstack()
+    A55, A56 = ae(f"agg_{nome}.csv"), ae(f"agg_{nome}_mrq056.csv")
+    comuns = A55.index.intersection(A56.index)
+    a55, a56 = A55.loc[comuns].mean(), A56.loc[comuns].mean()
+    tab = pd.DataFrame({"AE_exp055": a55, "AE_exp056": a56})
+    tab["variacao_%"] = 100 * (a56 / a55 - 1)
+    tab.to_csv(os.path.join(C.DADOS, f"vazamento_antes_depois_{nome}.csv"))
+    alvo = f"{C.NOME_MODELO}-EMQ (GBR)"
+    macros.update({f"{P}AntesAlvo": A.num(a55[alvo]), f"{P}DepoisAlvo": A.num(a56[alvo]),
+                   f"{P}VarMin": A.num(tab["variacao_%"].min(), 0), f"{P}VarMax": A.num(tab["variacao_%"].max(), 0)})
+    # tabela para o apêndice
+    with open(os.path.join(C.TABELAS, f"antes_depois_{nome}.tex"), "w") as f:
+        f.write("% gerado por scripts/vazamento.py — não editar à mão\n")
+        f.write("\\begin{tabular}{lccc}\n\\toprule\n")
+        f.write("Configuração & AE no exp\\_055 & AE no exp\\_056 & Variação \\\\\n\\midrule\n")
+        for m, r in tab.sort_index().iterrows():
+            f.write(f"{m} & {A.num(r.AE_exp055)} & {A.num(r.AE_exp056)} & {A.num(r['variacao_%'], 1)}\\% \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    return tab
 
 
 def main():
@@ -134,8 +134,13 @@ def main():
     bases, fr = coincidencia_multiclasse()
     macros["VazMcBases"] = ", ".join(bases[:-1]) + " e " + bases[-1]
     macros["VazMcFrac"] = A.num(100 * min(fr), 0)
+    d56 = exatos_056()
+    p56 = d56.pivot_table(index="dataset", columns="metodo", values="exato_interior")
+    macros["VazExatoIntDepoisGbr"] = A.num(100 * p56[f"{C.NOME_MODELO}-EMQ (GBR)"].median(), 1)
+    macros["VazExatoIntDepoisProp"] = A.num(100 * p56[melhor].median(), 1)
     for nome, P in (("binario", "Bin"), ("multiclasse", "Mc")):
-        piloto(nome, macros, P)
+        if os.path.exists(os.path.join(C.DADOS, f"agg_{nome}_mrq056.csv")):
+            antes_depois(nome, macros, "Vaz" + P)
     with open(os.path.join(C.TABELAS, "vazamento.tex"), "w") as f:
         f.write("% gerado por scripts/vazamento.py — não editar à mão\n")
         for k, v in macros.items():

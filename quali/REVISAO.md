@@ -1,14 +1,14 @@
 # REVISÃO: Exame de Qualificação (Fase 4)
 
-Documento revisado: `quali/main.pdf` (15 páginas) e o material suplementar `quali/suplementar.pdf`
-(9 páginas, fora do limite). Revisão feita por um subagente no papel de membro da banca, seguida de
+Documento revisado: `quali/main.pdf` (24 páginas: 15 de texto e referências + 9 de apêndices; com
+`\apendicesfalse` em main.tex, fica com as 15 da normativa). Revisão feita por um subagente no papel de membro da banca, seguida de
 verificações automáticas.
 
 ## 1. Checklist da normativa
 
 | Item da normativa | Situação | Como foi verificado |
 |---|---|---|
-| Máximo de 15 páginas (capa + texto + referências) | ok: 15 (a última com 7 linhas) | `pdfinfo main.pdf` |
+| Máximo de 15 páginas (capa + texto + referências) | ok sem apêndices (15); com apêndices, 24 | `pdfinfo main.pdf`; apêndices a pedido do aluno |
 | A4 retrato, uma face, margens de 2 cm | ok | `pdfinfo` (595 × 842 pt); `geometry` com margin=2cm |
 | Times 12 | ok | `newtxtext`/`newtxmath`, classe 12pt; `pdffonts` mostra TeX Gyre Termes |
 | Espaçamento 1,5; referências em espaçamento simples | ok* | `\onehalfspacing` (setspace); `singlespace` nas referências. *Ver pendência 4 |
@@ -98,3 +98,13 @@ A revisão (subagente no papel de banca, 10/11/2026) apontou, e o Claude confirm
 3. Confirmar a configuração do MRQ a fixar na nova rodada (sugestão: MRQ-EMQ (GBR)).
 4. Acompanhar o exp_056 (rodada completa): binário em cerca de 1 a 2 h; multiclasse, de 7 a 8 h
    com o servidor livre (mais, enquanto as ablações 052.2 e 053 rodarem).
+
+## 6. Atualização com o exp_056 (10/11/2026)
+
+O texto passou a usar o MRQ do exp_056 (calibração independente do teste) e as referências do
+exp_055. Mudanças nas respostas acima: no binário, o MRQ empata com o EMQ (15 vitórias e 15
+derrotas, p ajustado = 1,0); no multiclasse, MRQ-SEN (GBR) e MRQ-EMQ (GBR) têm AE
+significativamente menor que o EMQ pelo Wilcoxon (p ajustado de 0,0005), mas não pelo Nemenyi e
+não sem as 9 bases quase duplicadas (p = 0,105). Pergunta provável nova: "o resultado multiclasse
+não depende das bases Amazon?" Resposta: depende em parte; está declarado na Seção 4.3 e na
+Discussão, e a confirmação com configuração fixada está no cronograma.

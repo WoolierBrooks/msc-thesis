@@ -26,15 +26,15 @@ def assinatura(path):
     return {"tamanho": st.st_size, "mtime": st.st_mtime}
 
 
-def agregar(nome):
+def agregar(nome, chave="csv", sufixo=""):
     cen = CENARIOS[nome]
-    src = cen["csv"]
+    src = cen[chave]
     if not os.path.exists(src):
         print(f"[{nome}] sem resultados ainda ({src})")
         return
     os.makedirs(DADOS, exist_ok=True)
-    out = os.path.join(DADOS, f"agg_{nome}.csv")
-    meta = os.path.join(DADOS, f"agg_{nome}.json")
+    out = os.path.join(DADOS, f"agg_{nome}{sufixo}.csv")
+    meta = os.path.join(DADOS, f"agg_{nome}{sufixo}.json")
     sig = assinatura(src)
     if os.path.exists(out) and os.path.exists(meta):
         with open(meta) as f:
@@ -62,9 +62,10 @@ def agregar(nome):
 
     acc.reset_index().to_csv(out, index=False)
     if accp is not None:
-        accp.reset_index().to_csv(os.path.join(DADOS, f"agg_{nome}_prev.csv"), index=False)
-    pd.Series(ncl, name="n_classes").rename_axis("dataset").reset_index().to_csv(
-        os.path.join(DADOS, f"info_{nome}.csv"), index=False)
+        accp.reset_index().to_csv(os.path.join(DADOS, f"agg_{nome}{sufixo}_prev.csv"), index=False)
+    if not sufixo:
+        pd.Series(ncl, name="n_classes").rename_axis("dataset").reset_index().to_csv(
+            os.path.join(DADOS, f"info_{nome}.csv"), index=False)
     with open(meta, "w") as f:
         json.dump(sig, f)
     print(f"[{nome}] {len(acc)} grupos agregados")
@@ -73,3 +74,4 @@ def agregar(nome):
 if __name__ == "__main__":
     for nome in (sys.argv[1:] or list(CENARIOS)):
         agregar(nome)
+        agregar(nome, "csv_mrq", "_mrq056")

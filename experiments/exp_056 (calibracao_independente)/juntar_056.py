@@ -18,6 +18,9 @@ N_MOD = 9
 
 def ler(arq, n_lotes):
     caminho = os.path.join(HERE, arq)
+    if not os.path.exists(caminho):                      # pasta subida da máquina local
+        alt = os.path.join(os.path.dirname(HERE), "exp056_local", arq)
+        caminho = alt if os.path.exists(alt) else caminho
     if not os.path.exists(caminho):
         print(f"  {arq}: ausente")
         return None
@@ -26,7 +29,7 @@ def ler(arq, n_lotes):
     d["repetition"] = d["repetition"].astype(int)
     d = d.drop_duplicates(KEY)
     g = d.groupby(["dataset", "repetition"])
-    ok = g.size()[(g.size() == N_MOD * n_lotes) & (g.apply(lambda x: (x.modelo + "|" + x.variante).nunique()) == N_MOD)]
+    ok = g.size()[(g.size() == N_MOD * n_lotes) & ((d.modelo + "|" + d.variante).groupby([d.dataset, d.repetition]).nunique() == N_MOD)]
     print(f"  {arq}: {g.ngroups} (dataset, rep) lidos, {len(ok)} completos")
     return d.set_index(["dataset", "repetition"]).loc[ok.index].reset_index()
 
@@ -56,5 +59,6 @@ def juntar(fontes, n_lotes, saida, n_datasets):
 print("binário:")
 juntar(["results_mrq_binario.csv"], 1008, "results_mrq_binario_final.csv", 30)
 print("multiclasse:")
-juntar(["results_mrq_multiclasse.csv", "results_mrq_multiclasse_local.csv"], 1000,
+juntar(["results_mrq_multiclasse.csv", "results_mrq_multiclasse_local.csv",
+        "results_mrq_multiclasse_extra.csv"], 1000,
        "results_mrq_multiclasse_final.csv", 40)

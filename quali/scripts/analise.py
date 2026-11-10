@@ -58,12 +58,26 @@ def pval(p):
 # ------------------------------------------------------------------
 
 
-def carregar(nome):
-    cen = C.CENARIOS[nome]
-    path = os.path.join(C.DADOS, f"agg_{nome}.csv")
+def ler_agg(nome, prev=False):
+    """Agregados com as referências do exp_055 e o MRQ da fonte escolhida em config.FONTE_MRQ."""
+    suf = "_prev" if prev else ""
+    path = os.path.join(C.DADOS, f"agg_{nome}{suf}.csv")
     if not os.path.exists(path):
         return None
     d = pd.read_csv(path)
+    if C.FONTE_MRQ == "exp056":
+        p2 = os.path.join(C.DADOS, f"agg_{nome}_mrq056{suf}.csv")
+        if not os.path.exists(p2):
+            return None
+        d = pd.concat([d[~d["modelo"].isin(list(C.REGRESSORES))], pd.read_csv(p2)], ignore_index=True)
+    return d
+
+
+def carregar(nome):
+    cen = C.CENARIOS[nome]
+    d = ler_agg(nome)
+    if d is None:
+        return None
     d = d[d["count"] == cen["n_lotes"]].copy()            # lotes completos
     d["metodo"] = [C.rotulo(m, v) for m, v in zip(d["modelo"], d["variante"])]
     d["ae"] = d["sum"] / d["count"]
@@ -183,7 +197,7 @@ def diagrama_cd(ranks, cd, path, propostos=()):
 def figura_prevalencia(nome, metodos_sel, path):
     """AE médio por prevalência real da classe 1 (média nos datasets)."""
     cen = C.CENARIOS[nome]
-    d = pd.read_csv(os.path.join(C.DADOS, f"agg_{nome}_prev.csv"))
+    d = ler_agg(nome, prev=True)
     d["metodo"] = [C.rotulo(m, v) for m, v in zip(d["modelo"], d["variante"])]
     # só tarefas completas (mesmo critério da análise principal)
     tot = d.groupby(["dataset", "repetition", "metodo"])["count"].sum()
@@ -421,6 +435,51 @@ def tabela_resultados(out):
                 f.write("\\midrule\n")
             f.write(f"{m} & " + " & ".join(cel) + " \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
+
+
+def escrever_discussao(out, macros):
+    """Primeiro parágrafo da discussão, gerado a partir do resultado dos dois cenários."""
+    def resumo(nome, P):
+        o = out.get(nome)
+        if o is None:
+            return None
+        W = o["W"]
+        sig = W[(W["p_holm"] < C.ALFA) & W["melhor"]]
+        return dict(n_sig=len(sig), melhor=macros[f"{P}MelhorProp"], ref=macros[f"{P}MelhorBase"])
+    b, m = resumo("binario", "Bin"), resumo("multiclasse", "Mc")
+    frases = []
+    if b:
+        frases.append(
+            ("No binário, com a calibração corrigida, nenhuma configuração do " + C.NOME_MODELO +
+             f" teve AE significativamente menor que o do {b['ref']}: o modelo empata com a melhor referência"
+             if b["n_sig"] == 0 else
+             f"No binário, com a calibração corrigida, {b['n_sig']} configurações do {C.NOME_MODELO} tiveram AE "
+             f"significativamente menor que o do {b['ref']}") + ".")
+    if m:
+        frases.append(
+            ("No multiclasse, nenhuma configuração foi significativamente melhor que o " + m["ref"] + "."
+             if m["n_sig"] == 0 else
+             f"No multiclasse, {m['n_sig']} configurações do {C.NOME_MODELO} tiveram AE significativamente "
+             f"menor que o do {m['ref']}, com o teste de Wilcoxon; o teste de Nemenyi, mais conservador, "
+             f"não separa a melhor delas da melhor referência."))
+    if b and m:
+        if b["n_sig"] == 0 and m["n_sig"] > 0:
+            frases.append("A hipótese se sustenta, portanto, no cenário multiclasse e não no binário.")
+        elif b["n_sig"] == 0 and m["n_sig"] == 0:
+            frases.append("A hipótese não se sustenta em nenhum dos dois cenários.")
+        elif b["n_sig"] > 0 and m["n_sig"] > 0:
+            frases.append("A hipótese se sustenta nos dois cenários.")
+        else:
+            frases.append("A hipótese se sustenta, portanto, no cenário binário e não no multiclasse.")
+    frases.append("Como a melhor configuração foi escolhida nos mesmos lotes de teste, essas conclusões "
+                  "devem ser confirmadas com uma configuração fixada antes da análise. "
+                  "As configurações com a estimativa do EM foram as melhores, o que é coerente com o "
+                  "bom desempenho do EM sob mudança na probabilidade a priori \\cite{tasche2017,alexandari2020}: "
+                  "o regressor parte de uma estimativa competitiva e aprende a corrigi-la, como a QuaNet faz "
+                  "com estimativas de métodos de contagem \\cite{esuli2018}.")
+    with open(os.path.join(C.TABELAS, "discussao.tex"), "w") as f:
+        f.write("% gerado por scripts/analise.py — não editar à mão\n")
+        f.write(" ".join(frases) + "\n")
 
 
 def main():

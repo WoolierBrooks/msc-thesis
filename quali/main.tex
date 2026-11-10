@@ -4,7 +4,11 @@
 % não edite à mão os arquivos de tabelas/ e figuras/.
 \documentclass[12pt,a4paper,oneside]{article}
 
+\PassOptionsToPackage{table}{xcolor}   % células sombreadas nas tabelas dos apêndices
 \input{formatacao}          % normativa da qualificação
+\usepackage{xcolor}
+\usepackage{pdflscape}      % tabelas por base em página deitada (apêndice)
+\newif\ifapendices \apendicestrue   % \apendicesfalse = só o texto de até 15 páginas
 \input{tabelas/numeros}           % resultados do exp_055 (scripts/analise.py)
 \input{tabelas/numeros_extra}     % número de classes, dificuldade (scripts/figuras_extra.py)
 \input{tabelas/numeros_features}  % metacaracterísticas x prevalência (scripts/figuras_features.py)
@@ -25,5 +29,9 @@
 \input{secoes/cronograma}
 
 \referencias
+
+\ifapendices
+\input{secoes/apendices}
+\fi
 
 \end{document}

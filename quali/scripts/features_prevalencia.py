@@ -57,8 +57,11 @@ def processar(ds, rep=0):
     Xtr, Xte = sc.transform(Xtr), sc.transform(Xte)
     rng = np.random.default_rng(rep_seed)
     teste = list(B.artificial_prevalence_batches(Xte, yte, 2, B.N_TEST_BATCHES, B.BATCH_SIZE, rng))
+    # lotes de calibração como no exp_056 (prevalência uniforme em [0, 1], independente do teste)
+    sys.path.insert(0, C.EXP056)
+    from mrq import lotes_uniformes
     rng_cal = np.random.default_rng(rep_seed + B.CALIB_SEED_OFFSET)
-    cal = list(B.artificial_prevalence_batches(Xtr, ytr, 2, B.N_CALIB_BATCHES, B.BATCH_SIZE, rng_cal))
+    cal = list(lotes_uniformes(ytr, len(teste), B.BATCH_SIZE, rng_cal))
     clf = B.make_clf(rep_seed).fit(Xtr, ytr)
     S_te = clf.predict_proba(Xte)
     oof = cross_val_predict(B.make_clf(rep_seed), Xtr, ytr, cv=B.n_folds(ytr), method="predict_proba")
@@ -67,7 +70,8 @@ def processar(ds, rep=0):
     for conj, lotes, S in (("calibracao", cal, oof), ("teste", teste, S_te)):
         idx = [i for i, _ in lotes]
         prev = np.array([p[1] for _, p in lotes])
-        cols = {"dataset": ds, "conjunto": conj, "lote": np.arange(len(idx)), "prev": prev}
+        cols = {"dataset": ds, "conjunto": conj, "lote": np.arange(len(idx)), "prev": prev,
+                "prev_grade": np.round(prev * 20) / 20}          # faixa de 0,05 (agrupamento)
         mats = {}
         for g in ("momentos", "emq1", "sens"):
             mats[g] = np.nan_to_num(M.matriz_grupo(S, idx, 2, g, ref=oof, ref_y=ytr),
