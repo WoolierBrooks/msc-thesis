@@ -40,13 +40,13 @@ def main():
     xs = [0.05 + i * (w + gap) for i in range(5)]
     y1, y2 = 1.42, 0.22
     ax.text(0.05, 2.15, "(a) Treinamento", fontsize=8.5, style="italic")
-    ax.text(0.05, 0.95, "(b) Aplicação a um lote de teste", fontsize=8.5, style="italic")
+    ax.text(0.05, 0.95, "(b) Aplicação a um batch de teste", fontsize=8.5, style="italic")
     topo = ["Conjunto de\ntreinamento $D$",
             "Escores\n$\\mathit{out\\text{-}of\\text{-}fold}$\n(validação cruzada)",
-            "Lotes de calibração\n$S_b$ com prevalência\nconhecida $\\mathbf{p}_b$",
+            "Batches de calibração\n$S_b$ com prevalência\nconhecida $\\mathbf{p}_b$",
             "Metacaracterísticas\n$\\phi(S_b)$",
             "Regressor\nmultissaída $f$\n(RF, ET ou GBR)"]
-    baixo = ["Lote de teste $S$\n(sem rótulos)",
+    baixo = ["Batch de teste $S$\n(sem rótulos)",
              "Escores do\nclassificador\ntreinado em $D$",
              "Metacaracterísticas\n$\\phi(S)$",
              "Predição\n$f(\\phi(S))$",

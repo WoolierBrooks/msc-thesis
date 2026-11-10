@@ -1,12 +1,12 @@
 \section{Resultados e contribuições esperadas}
 \label{sec:esperados}
 
-O primeiro resultado esperado é a confirmação dos resultados da Seção~\ref{sec:resultados} com uma única configuração do \NomeModelo{}, fixada antes da análise e avaliada com novas sementes. Em seguida, espera-se explicar em que condições o \NomeModelo{} reduz ou aumenta o erro, relacionando o ganho à prevalência real, ao número de classes, à dificuldade da base e ao desajuste entre os lotes de calibração e de teste. Também se espera avaliar o conjunto SEN com a perturbação de prevalências corrigida, verificar se o limite de resolução observado com RF e ET se confirma, medir o custo computacional e analisar a sensibilidade do \NomeModelo{} ao tamanho do lote, ao número de lotes de calibração e ao classificador base.
+O primeiro resultado esperado é a confirmação dos resultados da Seção~\ref{sec:resultados} com uma única configuração do \NomeModelo{}, fixada antes da análise e avaliada com novas sementes. Em seguida, espera-se explicar em que condições o \NomeModelo{} reduz ou aumenta o erro, relacionando o ganho à prevalência real, ao número de classes, à dificuldade do \dataset e ao desajuste entre os \batches de calibração e de teste. Também se espera avaliar o conjunto SEN com a perturbação de prevalências corrigida, medir o custo computacional e analisar a sensibilidade do \NomeModelo{} ao tamanho do \batch, ao número de \batches de calibração e ao classificador base.
 
 As contribuições esperadas são:
 \begin{enumerate}
-\item um quantificador formulado como regressão em nível de lote sobre metacaracterísticas da distribuição de escores, treinado apenas com lotes extraídos do conjunto de treinamento e com regressores de uso corrente;
-\item uma avaliação pareada em \BinBases{} bases binárias e \McBases{} multiclasse, com \NRep{} repetições, contra quantificadores clássicos e recentes, como o EMQ-BCTS, o KDEy-ML e o FM;
+\item um quantificador formulado como regressão em nível de \batch sobre metacaracterísticas da distribuição de escores, treinado apenas com \batches extraídos do conjunto de treinamento e com regressores de uso corrente;
+\item uma avaliação pareada em \BinBases{} \datasets binários e \McBases{} multiclasse, com \NRep{} repetições, contra quantificadores clássicos e recentes, como o EMQ-BCTS, o KDEy-ML e o FM;
 \item evidências sobre quais metacaracterísticas e quais regressores determinam o desempenho, incluindo o papel da estimativa do EM e o efeito do número de classes.
 \end{enumerate}
 O código e os resultados ficam reprodutíveis, com tabelas e figuras geradas dos arquivos de resultados, e está prevista a submissão de ao menos um artigo.

@@ -9,9 +9,31 @@ Detalhes da Fase 0: [fase0_reconhecimento.md](fase0_reconhecimento.md).
 |---|---|---|
 | 0 Reconhecimento | concluída | 09/11/2026 |
 | 1 Seleção de modelos | substituída por decisão do aluno: só o exp_055 entra | 09/11/2026 |
-| 2 Experimento final | exp_055 (com vazamento) e exp_056 (MRQ corrigido) concluídos: 900 + 1200 tarefas cada | 10/11/2026 |
-| 3 Escrita | versão com o exp_056: 15 páginas de texto + 9 de apêndices (24 no total) | 10/11/2026 |
+| 2 Experimento final | exp_056 concluído; reexecução no Linux concluída às 17h12: as 1200 tarefas multiclasse do MRQ e as 1200 das referências vêm do servidor (`procedencia.json`: todos_linux = true) | 10/11/2026 |
+| 3 Escrita | versão com uma configuração principal + ablação; 15 páginas (capa, texto e referências) + 10 de apêndices | 10/11/2026 |
 | 4 Revisão como banca | concluída: REVISAO.md e quali_overleaf.zip | 10/11/2026 |
+
+### Reexecução no Linux (exp_056): concluída
+
+Resultado (10/11/2026, 17h12): 832 tarefas de referência e 181 do MRQ refeitas no servidor, sem
+falhas. As referências mudaram no máximo na quarta casa do AE ×100 (EMQ idêntico); só as
+configurações SEN e o PWK variaram um pouco, como já se via entre máquinas. Única mudança visível no
+texto: na ablação multiclasse, MRQ-SEN (GBR) 3,55 → 3,48 e MRQ-EMQ (GBR) 3,58 → 3,65 (terceira
+posição). Ablações do exp_054 retomadas (SIGCONT) às 17h13.
+
+
+O texto deve dizer que tudo rodou no servidor Linux. Em 10/11/2026 havia 832 tarefas multiclasse
+de referência (exp_055) e 181 do MRQ (exp_056) vindas de outras máquinas. `rodar_linux.sh` reexecuta
+as duas partes no servidor (`multiclasse_mrq.py --modo referencias` e o resume do MRQ). Ao terminar:
+
+    cd "experiments/exp_056 (calibracao_independente)" && python juntar_linux.py
+    # confere procedencia.json -> "todos_linux": true
+    cd ../../quali && make tabelas && make pdf && make zip
+
+`protocolo.py` só escreve "Todos os experimentos foram executados em um servidor Linux" se
+`procedencia.json` confirmar; caso contrário, a frase diz que parte do multiclasse rodou em outra
+máquina. As ablações do exp_054 (grupos 2370202 e 2370203) foram pausadas (SIGSTOP) para dar
+prioridade à reexecução; retomar com `kill -CONT -2370202 -2370203`.
 
 ## Decisões do aluno
 
@@ -29,46 +51,73 @@ Detalhes da Fase 0: [fase0_reconhecimento.md](fase0_reconhecimento.md).
 - Manter os logos na capa.
 - Narrativa: quantificação → meta-aprendizado → proposta.
 - Pedidos: gráfico de rank por número mínimo de classes, boxplots, diagramas CD, análise de
-  como as metacaracterísticas variam com a prevalência, tabela por base (linhas = bases,
-  colunas = métodos), gráficos com o nome MRQ. O que não coube nas 15 páginas foi para
-  `suplementar.tex` (material suplementar, fora do limite).
+  como as metacaracterísticas variam com a prevalência, tabela por base, gráficos com o nome MRQ.
+  O que não coube nas 15 páginas foi para os apêndices (`secoes/apendices.tex`).
+- Último pedido do dia: "batch" no lugar de "lote" e "dataset" no lugar de "base" (macros
+  `\batch`, `\dataset` em itálico, em `formatacao.tex`); nenhuma menção ao experimento anterior
+  (exp_055 com vazamento) no texto nem nos apêndices; afirmar que tudo rodou no Linux; boxplot
+  principal com uma única configuração do MRQ contra as referências e as nove variantes em uma
+  figura separada de ablação, "para evitar inflar os resultados"; Figura de AE por prevalência com
+  cores distintas para KDEy, EMQ e EMQ-BCTS.
+- Boxplots ordenados pelo rank médio (como a Tabela 1 e o diagrama CD), com a média marcada; frase
+  gerada explica por que, no binário, o EMQ tem a menor mediana e o MRQ-EMQ (GBR) a menor média.
+- Figura do rank por número mínimo de classes (opção A, escolhida pelo aluno): sai do texto principal.
+  O aluno queria mostrar que o modelo melhora com mais classes (padrão do MRQ-EMQ (ET)); a análise
+  mostrou que não se sustenta: em faixas disjuntas o rank do ET não é monotônico (2,25; 3,50; 7,55;
+  4,12; 1,86), o salto na curva acumulada vem da saída dos datasets de 10 e de 26 classes, e a
+  correlação de Spearman entre nº de classes e razão de AE MRQ/EMQ é nula (ET −0,05, p = 0,77;
+  GBR −0,16, p = 0,31). O AE bruto cai com o nº de classes para todos os métodos (efeito da métrica).
+  No texto fica só a frase com o resultado nulo; as curvas ficam no Apêndice C com a nota de composição.
+
+## Como a versão atual foi montada (10/11/2026)
+
+- Configuração principal: a de menor rank médio entre as nove, na média dos dois cenários
+  (`analise.escolher_principal`): MRQ-EMQ (GBR). Comparação principal com k = 9 métodos
+  (principal + 8 referências): Friedman/Iman-Davenport, Nemenyi (CD), Wilcoxon-Holm (8 comparações).
+  Ablação: as nove configurações entre si (Friedman, Nemenyi, figura `boxplot_ablacao.pdf`; tabela
+  no Apêndice B por causa do limite de páginas).
+- Removidos (estão no commit f27706b): `scripts/vazamento.py`, `scripts/reprodutibilidade.py`,
+  `suplementar.tex`, as tabelas antes/depois e as de reprodutibilidade, e os CSV de `dados/` que eles
+  geravam.
 
 ## Achados que o aluno precisa conhecer
 
-0. **Calibração com as mesmas prevalências do teste (exp_055).** Binário: mesma grade de 21
-   prevalências; multiclasse: os dois UPP com random_state = semente (vetores 100% iguais).
-   O MRQ acertava a prevalência exata com frequência (mediana de 30,8% dos lotes, EMQ 0,8%).
-   exp_056 (calibração independente) concluído em 10/11/2026: servidor + máquina local
-   (`experiments/exp056_local/`) + 1 tarefa extra; junção em `juntar_056.py`. O texto usa o MRQ do
-   exp_056 e as referências do exp_055 (`config.FONTE_MRQ = "exp056"`). Resultado: binário, o MRQ
-   empata com o EMQ; multiclasse, 2 configurações GBR significativas (Wilcoxon), mas não sem as 9
-   bases quase duplicadas (p = 0,105) e não pelo Nemenyi. Ablações retomadas (SIGCONT).
-
-1. **SEN degenerado.** Em `metafeats.py` (exp_054/055), a perturbação do prior multiplica todas
+0. **Calibração com as mesmas prevalências do teste (exp_055).** Corrigido no exp_056, que é o
+   que o texto usa (MRQ do exp_056; referências do exp_055 ou da reexecução no Linux, que não usam
+   os lotes de calibração). O texto não menciona mais o exp_055.
+1. **Escolha da configuração principal com os mesmos lotes de teste.** É um viés de seleção a favor
+   do MRQ; o texto declara isso e propõe confirmar com novas sementes (primeira atividade do
+   cronograma).
+2. **SEN degenerado.** Em `metafeats.py` (exp_054/055), a perturbação do prior multiplica todas
    as classes pelo mesmo fator e renormaliza, o que devolve o prior original. As 4c variações e os
    2 resumos ficam nulos (≤ 2e-15 nas 30 bases binárias). O SEN efetivo = estimativa do EM +
    variação entre metades do lote. O texto descreve isso; corrigir exige rodar o SEN de novo.
-2. **Reprodutibilidade entre máquinas.** O multiclasse rodou em 3 máquinas. Reexecutando no
-   servidor 2 tarefas do Windows (mhr e cmc, rep 1): 13 de 17 métodos idênticos; PWK e os 3 SEN
-   variam até 0,0009 no AE médio da tarefa (`scripts/reprodutibilidade.py`).
-3. **Número de classes.** Com k crescente, RF e ET melhoram de posição e GBR piora; os baselines
-   pioram. Os dois últimos pontos (k ≥ 46 e k ≥ 50) dependem quase só das bases amazon.
-4. **Limite de resolução de RF/ET.** No multiclasse, RF e ET erram mais que o EMQ nas bases em que
-   o EMQ já erra pouco (isolet, digits); GBR não tem esse problema.
-5. **Desajuste calibração/teste.** No binário, a vantagem do MRQ some nas bases difíceis, em que
-   as metacaracterísticas dos lotes de calibração (escores out-of-fold) e de teste divergem.
+3. **Número de classes.** Não explica o desempenho relativo do MRQ (Spearman da razão de AE
+   MRQ-EMQ (GBR)/EMQ com o nº de classes: −0,16, p = 0,31; −0,28, p = 0,13 sem duplicatas). Com
+   k ≥ 46, o PCC tem rank médio menor que o do MRQ-EMQ (GBR) (Wilcoxon p = 0,938, 7 bases); com
+   k ≥ 50, também o CC (0 x 6, p = 0,031 sem correção), mas são 6 bases da Amazon, 5 delas
+   subamostras quase idênticas (no Apêndice C). O nome `nclasses_10` dessas subamostras engana: os
+   arquivos têm 50 classes (conferido).
+4. **Binário.** MRQ-EMQ (GBR) empata com o EMQ (15 x 15, p ajustado 0,382); melhor que 6 das 8
+   referências. Multiclasse: melhor que as 8 (Wilcoxon-Holm), inclusive sem as 9 bases quase
+   duplicadas (p = 0,0117 contra o EMQ-BCTS); o Nemenyi não o separa do EMQ.
+5. **Desajuste calibração/teste.** Correlação de Spearman 0,17 (p = 0,367) com a razão de AE,
+   sem significância; o desajuste correlaciona 0,81 com o AE do EMQ.
 
 ## Como regenerar
 
-`cd quali && make` (tabelas, figuras, main.pdf e suplementar.pdf). `make zip` gera
-`quali_overleaf.zip` na raiz do repositório (main.tex e suplementar.tex na raiz). Análises
-custosas sob demanda: `make features`, `make repro`. O nome do modelo fica em
-`scripts/config.py`; capa em `dados_capa.tex`; cronograma em `cronograma.csv`.
+`cd quali && make` (tabelas, figuras e main.pdf com apêndices). `make zip` gera
+`quali_overleaf.zip` na raiz do repositório (main.tex na raiz). Análise custosa sob demanda:
+`make features`. O nome do modelo fica em `scripts/config.py`; capa em `dados_capa.tex`;
+cronograma em `cronograma.csv`.
 
 ## Pendências com o aluno
 
 1. **Nome completo do aluno** para a capa (ainda é um marcador em `dados_capa.tex`).
 2. Ler as entradas "% VERIFICAR" do `referencias.bib`.
-3. Decidir se corrige o SEN (nova rodada do exp_055 só com o SEN) antes da dissertação.
-4. Espaçamento 1,5: o texto usa \onehalfspacing (padrão LaTeX/abnTeX2) e fecha em 14 páginas;
-   com o 1,5 do Word passaria de 15.
+3. Confirmar a regra de escolha da configuração principal (menor rank médio na média dos dois
+   cenários). Alternativa: fixar uma configuração por cenário (binário MRQ-EMQ (GBR), multiclasse
+   MRQ-SEN (GBR)), o que aumenta o viés de seleção.
+4. Decidir se corrige o SEN (nova rodada só com o SEN) antes da dissertação.
+5. Espaçamento 1,5: o texto usa \onehalfspacing (padrão LaTeX/abnTeX2); com o 1,5 do Word
+   passaria de 15 páginas.

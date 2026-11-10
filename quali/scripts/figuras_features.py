@@ -65,8 +65,8 @@ def figura_prevalencia(F, emq_ae):
                 ax = axs[i, j]
                 med = g[f].median()
                 ax.plot(med.index, med.values, ls=est, color=cor, lw=1.1,
-                        label="lotes de calibração (escores out-of-fold)" if conj == "calibracao"
-                        else "lotes de teste")
+                        label="batches de calibração (escores out-of-fold)" if conj == "calibracao"
+                        else "batches de teste")
                 if conj == "calibracao":
                     ax.fill_between(med.index, g[f].quantile(0.1).values, g[f].quantile(0.9).values,
                                     color=cor, alpha=0.18, lw=0)
@@ -114,7 +114,7 @@ def figura_eta2(F, macros, excluir):
         patch.set_alpha(0.75)
     ax.set_yticks(range(1, len(ordem) + 1))
     ax.set_yticklabels([f"{ROTULOS[f]} ({CONJUNTO[f]})" for f in ordem], fontsize=7)
-    ax.set_xlabel("$\\eta^2$: fração da variância explicada pela prevalência (30 bases binárias)")
+    ax.set_xlabel("$\\eta^2$: fração da variância explicada pela prevalência (30 datasets binários)")
     ax.set_xlim(0, 1.02)
     ax.grid(axis="x", alpha=0.3, lw=0.4)
     ax.xaxis.set_major_formatter(virgula)
@@ -166,7 +166,7 @@ def figura_desajuste(F, M, macros):
     da grade de prevalências, entre as medianas da estimativa do EM nos dois conjuntos."""
     import json
     from scipy.stats import spearmanr
-    melhor = json.load(open(os.path.join(C.DADOS, "resumo_binario.json")))["melhor_proposto"]
+    melhor = json.load(open(os.path.join(C.DADOS, "resumo_binario.json")))["principal"]
     med = F.groupby(["dataset", "conjunto", "prev_grade"])["em_p1"].median().unstack("conjunto")
     desaj = (med["teste"] - med["calibracao"]).abs().groupby("dataset").mean()
     razao = (M[melhor] / M["EMQ"])[desaj.index]
@@ -187,8 +187,10 @@ def figura_desajuste(F, M, macros):
     fig.savefig(os.path.join(C.FIGURAS, "features_desajuste.pdf"))
     plt.close(fig)
     macros["DesajMelhor"] = melhor
-    macros["DesajRhoRazao"] = A.num(spearmanr(desaj, razao).statistic, 2)
-    macros["DesajRhoEMQ"] = A.num(spearmanr(desaj, M.loc[desaj.index, "EMQ"]).statistic, 2)
+    r1, r2 = spearmanr(desaj, razao), spearmanr(desaj, M.loc[desaj.index, "EMQ"])
+    coef = lambda x: f"\\ensuremath{{{A.num(x, 2)}}}"            # sinal de menos em modo matemático
+    macros["DesajRhoRazao"], macros["DesajRhoRazaoP"] = coef(r1.statistic), A.pval(r1.pvalue)
+    macros["DesajRhoEMQ"], macros["DesajRhoEMQP"] = coef(r2.statistic), A.pval(r2.pvalue)
 
 
 def main():

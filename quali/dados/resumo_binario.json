@@ -2,28 +2,19 @@
  "cenario": "binario",
  "final": true,
  "n_datasets": 30,
- "reps_min": 30,
- "reps_max": 30,
- "n_tarefas": 900,
- "metodos": [
-  "ACC",
-  "CC",
-  "DyS",
-  "EMQ",
-  "EMQ-BCTS",
-  "KDEy-ML",
-  "MRQ-EMQ (ET)",
-  "MRQ-EMQ (GBR)",
-  "MRQ-EMQ (RF)",
-  "MRQ-MOM (ET)",
-  "MRQ-MOM (GBR)",
-  "MRQ-MOM (RF)",
-  "MRQ-SEN (ET)",
-  "MRQ-SEN (GBR)",
-  "MRQ-SEN (RF)",
-  "PACC",
-  "PCC"
- ],
+ "principal": "MRQ-EMQ (GBR)",
+ "melhor_baseline": "EMQ",
+ "rank_medio": {
+  "ACC": 6.4,
+  "CC": 7.466666666666667,
+  "DyS": 4.2,
+  "EMQ": 3.0,
+  "EMQ-BCTS": 3.3,
+  "KDEy-ML": 3.7333333333333334,
+  "PACC": 5.633333333333334,
+  "PCC": 8.666666666666666,
+  "MRQ-EMQ (GBR)": 2.6
+ },
  "ae_medio": {
   "ACC": 0.07252351542579931,
   "CC": 0.1536945458553792,
@@ -31,6 +22,22 @@
   "EMQ": 0.04503694707006215,
   "EMQ-BCTS": 0.0457071574335687,
   "KDEy-ML": 0.048254390468916226,
+  "PACC": 0.051050821978405894,
+  "PCC": 0.14763668652407028,
+  "MRQ-EMQ (GBR)": 0.042824259964142825
+ },
+ "rank_ablacao": {
+  "MRQ-EMQ (ET)": 4.633333333333334,
+  "MRQ-EMQ (GBR)": 2.3666666666666667,
+  "MRQ-EMQ (RF)": 4.7,
+  "MRQ-MOM (ET)": 8.1,
+  "MRQ-MOM (GBR)": 7.2,
+  "MRQ-MOM (RF)": 7.3,
+  "MRQ-SEN (ET)": 3.6666666666666665,
+  "MRQ-SEN (GBR)": 3.6666666666666665,
+  "MRQ-SEN (RF)": 3.3666666666666667
+ },
+ "ae_ablacao": {
   "MRQ-EMQ (ET)": 0.04326797992640861,
   "MRQ-EMQ (GBR)": 0.042824259964142825,
   "MRQ-EMQ (RF)": 0.043336073465069784,
@@ -39,180 +46,103 @@
   "MRQ-MOM (RF)": 0.047232115864872,
   "MRQ-SEN (ET)": 0.043356127988060635,
   "MRQ-SEN (GBR)": 0.04324776184480298,
-  "MRQ-SEN (RF)": 0.04327620362996384,
-  "PACC": 0.051050821978405894,
-  "PCC": 0.14763668652407028
+  "MRQ-SEN (RF)": 0.04327620362996384
  },
- "rank_medio": {
-  "ACC": 13.866666666666667,
-  "CC": 14.666666666666666,
-  "DyS": 8.966666666666667,
-  "EMQ": 6.1,
-  "EMQ-BCTS": 6.233333333333333,
-  "KDEy-ML": 8.2,
-  "MRQ-EMQ (ET)": 6.433333333333334,
-  "MRQ-EMQ (GBR)": 3.966666666666667,
-  "MRQ-EMQ (RF)": 6.533333333333333,
-  "MRQ-MOM (ET)": 11.3,
-  "MRQ-MOM (GBR)": 10.333333333333334,
-  "MRQ-MOM (RF)": 10.5,
-  "MRQ-SEN (ET)": 5.4,
-  "MRQ-SEN (GBR)": 5.366666666666666,
-  "MRQ-SEN (RF)": 5.066666666666666,
-  "PACC": 13.4,
-  "PCC": 16.666666666666668
- },
- "melhor_baseline": "EMQ",
- "melhor_proposto": "MRQ-EMQ (GBR)",
+ "wilcoxon_principal": [
+  {
+   "referencia": "ACC",
+   "vitorias": 28,
+   "derrotas": 2,
+   "p": 4.6566128730773926e-08,
+   "mediana": -0.012632375756011834,
+   "p_holm": 2.3283064365386963e-07
+  },
+  {
+   "referencia": "CC",
+   "vitorias": 27,
+   "derrotas": 3,
+   "p": 2.60770320892334e-08,
+   "mediana": -0.07637595675898616,
+   "p_holm": 1.564621925354004e-07
+  },
+  {
+   "referencia": "DyS",
+   "vitorias": 25,
+   "derrotas": 5,
+   "p": 0.00011058151721954346,
+   "mediana": -0.0016612268136228635,
+   "p_holm": 0.00044232606887817383
+  },
+  {
+   "referencia": "EMQ",
+   "vitorias": 15,
+   "derrotas": 15,
+   "p": 0.19092952087521553,
+   "mediana": -0.00013075192419777053,
+   "p_holm": 0.38185904175043106
+  },
+  {
+   "referencia": "EMQ-BCTS",
+   "vitorias": 15,
+   "derrotas": 15,
+   "p": 0.5425279382616282,
+   "mediana": 8.285606386374943e-05,
+   "p_holm": 0.5425279382616282
+  },
+  {
+   "referencia": "KDEy-ML",
+   "vitorias": 22,
+   "derrotas": 8,
+   "p": 0.0012321043759584427,
+   "mediana": -0.001721088568118122,
+   "p_holm": 0.003696313127875328
+  },
+  {
+   "referencia": "PACC",
+   "vitorias": 30,
+   "derrotas": 0,
+   "p": 1.862645149230957e-09,
+   "mediana": -0.005749744036648248,
+   "p_holm": 1.4901161193847656e-08
+  },
+  {
+   "referencia": "PCC",
+   "vitorias": 30,
+   "derrotas": 0,
+   "p": 1.862645149230957e-09,
+   "mediana": -0.10115739156729787,
+   "p_holm": 1.4901161193847656e-08
+  }
+ ],
  "grupos_nemenyi": [
   [
    "MRQ-EMQ (GBR)",
-   "MRQ-SEN (RF)",
-   "MRQ-SEN (GBR)",
-   "MRQ-SEN (ET)",
    "EMQ",
    "EMQ-BCTS",
-   "MRQ-EMQ (ET)",
-   "MRQ-EMQ (RF)",
-   "KDEy-ML"
-  ],
-  [
-   "MRQ-SEN (RF)",
-   "MRQ-SEN (GBR)",
-   "MRQ-SEN (ET)",
-   "EMQ",
-   "EMQ-BCTS",
-   "MRQ-EMQ (ET)",
-   "MRQ-EMQ (RF)",
    "KDEy-ML",
    "DyS"
   ],
   [
-   "EMQ",
-   "EMQ-BCTS",
-   "MRQ-EMQ (ET)",
-   "MRQ-EMQ (RF)",
    "KDEy-ML",
    "DyS",
-   "MRQ-MOM (GBR)",
-   "MRQ-MOM (RF)"
-  ],
-  [
-   "KDEy-ML",
-   "DyS",
-   "MRQ-MOM (GBR)",
-   "MRQ-MOM (RF)",
-   "MRQ-MOM (ET)"
-  ],
-  [
-   "DyS",
-   "MRQ-MOM (GBR)",
-   "MRQ-MOM (RF)",
-   "MRQ-MOM (ET)",
    "PACC"
   ],
   [
-   "MRQ-MOM (GBR)",
-   "MRQ-MOM (RF)",
-   "MRQ-MOM (ET)",
    "PACC",
    "ACC",
    "CC"
   ],
   [
-   "PACC",
-   "ACC",
    "CC",
    "PCC"
   ]
  ],
- "baselines_piores_que_melhor_proposto_nemenyi": [
-  "ACC",
-  "CC",
-  "DyS",
-  "PACC",
-  "PCC"
- ],
- "wilcoxon_vs_melhor_baseline": [
-  {
-   "metodo": "MRQ-EMQ (ET)",
-   "vitorias": 14,
-   "empates": 0,
-   "derrotas": 16,
-   "p": 0.4521643426269293,
-   "p_holm": 1.0
-  },
-  {
-   "metodo": "MRQ-EMQ (GBR)",
-   "vitorias": 15,
-   "empates": 0,
-   "derrotas": 15,
-   "p": 0.19092952087521553,
-   "p_holm": 1.0
-  },
-  {
-   "metodo": "MRQ-EMQ (RF)",
-   "vitorias": 14,
-   "empates": 0,
-   "derrotas": 16,
-   "p": 0.46454504504799843,
-   "p_holm": 1.0
-  },
-  {
-   "metodo": "MRQ-MOM (ET)",
-   "vitorias": 7,
-   "empates": 0,
-   "derrotas": 23,
-   "p": 0.018529480323195457,
-   "p_holm": 0.16676532290875912
-  },
-  {
-   "metodo": "MRQ-MOM (GBR)",
-   "vitorias": 7,
-   "empates": 0,
-   "derrotas": 23,
-   "p": 0.03272089920938015,
-   "p_holm": 0.23460686206817627
-  },
-  {
-   "metodo": "MRQ-MOM (RF)",
-   "vitorias": 6,
-   "empates": 0,
-   "derrotas": 24,
-   "p": 0.029325857758522034,
-   "p_holm": 0.23460686206817627
-  },
-  {
-   "metodo": "MRQ-SEN (ET)",
-   "vitorias": 15,
-   "empates": 0,
-   "derrotas": 15,
-   "p": 0.31839608028531075,
-   "p_holm": 1.0
-  },
-  {
-   "metodo": "MRQ-SEN (GBR)",
-   "vitorias": 15,
-   "empates": 0,
-   "derrotas": 15,
-   "p": 0.2710056286305189,
-   "p_holm": 1.0
-  },
-  {
-   "metodo": "MRQ-SEN (RF)",
-   "vitorias": 15,
-   "empates": 0,
-   "derrotas": 15,
-   "p": 0.28936620615422726,
-   "p_holm": 1.0
-  }
- ],
  "N": 30,
- "k": 17,
- "chi2": 281.87712418300663,
- "p_chi2": 1.4252658810406247e-50,
- "FF": 41.259428360296674,
- "p_FF": 1.3793658535360953e-78,
- "q_alfa": 3.4584247073473247,
- "CD": 4.509234134070189
+ "k": 9,
+ "chi2": 147.13777777777773,
+ "p_chi2": 7.74810721046493e-28,
+ "FF": 45.94974633866178,
+ "p_FF": 9.372963585273354e-44,
+ "q_alfa": 3.1017303413033805,
+ "CD": 2.193254557747685
 }

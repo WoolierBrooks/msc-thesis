@@ -5,6 +5,7 @@ para que o texto não tenha números digitados à mão.
 
 Saída: quali/tabelas/protocolo.tex
 """
+import json
 import os
 import re
 
@@ -98,6 +99,13 @@ def main():
     mac.update({"McBases": str(nm), "McNMin": milhar(nmin), "McNMax": milhar(nmax),
                 "McFMin": str(fmin), "McFMax": milhar(fmax), "McCMin": str(cmin), "McCMax": str(cmax),
                 "McBasesLocais": str(nloc), "McBasesOpenML": str(nopenml)})
+    # procedência: só afirma "tudo no Linux" se a junção do experimento confirmar
+    proc = os.path.join(C.EXP056, "procedencia.json")
+    todos_linux = os.path.exists(proc) and json.load(open(proc)).get("todos_linux", False)
+    mac["Procedencia"] = (
+        f"Todos foram executados em um servidor Linux de {os.cpu_count()} núcleos." if todos_linux else
+        f"O cenário binário foi executado em um servidor Linux de {os.cpu_count()} núcleos; parte das tarefas do "
+        f"multiclasse rodou em outra máquina, com o mesmo código e as mesmas sementes.")
     os.makedirs(C.TABELAS, exist_ok=True)
     with open(os.path.join(C.TABELAS, "protocolo.tex"), "w") as f:
         f.write("% gerado por scripts/protocolo.py — não editar à mão\n")

@@ -74,7 +74,10 @@ CENARIOS = {
         "titulo": "binário",
     },
     "multiclasse": {
-        "csv": os.path.join(EXP, "results_multiclasse_lr_final.csv"),   # junção servidor + local + local2
+        # referências só com tarefas do servidor Linux (juntar_linux.py do exp_056), se já existir
+        "csv": (os.path.join(EXP056, "results_ref_multiclasse_final.csv")
+                if os.path.exists(os.path.join(EXP056, "results_ref_multiclasse_final.csv"))
+                else os.path.join(EXP, "results_multiclasse_lr_final.csv")),
         "n_lotes": 1000,
         "n_datasets": 40,
         "n_reps": 30,

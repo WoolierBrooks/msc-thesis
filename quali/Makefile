@@ -1,13 +1,12 @@
 # Exame de Qualificação — um único comando regenera tabelas, figuras e o PDF (texto + apêndices):
 #     make
 # Alvos parciais:
-#     make dados       agrega os resultados brutos do exp_055 (cache em dados/)
+#     make dados       agrega os resultados brutos dos experimentos (cache em dados/)
 #     make tabelas     macros, tabelas e figuras a partir de dados/
 #     make pdf         main.pdf (qualificação; os apêndices saem com \apendicesfalse em main.tex)
 #     make zip         ../quali_overleaf.zip, com main.tex na raiz
 # Análises custosas, refeitas só sob demanda (os resultados ficam em dados/):
 #     make features    metacaracterísticas x prevalência (cerca de 3 min)
-#     make repro       reexecuta 2 tarefas multiclasse para checar a reprodutibilidade (cerca de 10 min)
 #
 # O PDF local usa pdflatex + bibtex. Se o seu TeX não tiver harvard/dcu, newtx e
 # babel-portuges, defina TEXMFHOME apontando para uma árvore que os tenha, ou
@@ -17,7 +16,7 @@ PY      ?= python
 LATEX   ?= pdflatex -interaction=nonstopmode -halt-on-error
 SCRIPTS := scripts
 
-.PHONY: all dados tabelas pdf zip features repro limpar
+.PHONY: all dados tabelas pdf zip features limpar
 
 all: tabelas pdf
 
@@ -26,14 +25,10 @@ dados:
 
 tabelas: dados
 	cd $(SCRIPTS) && $(PY) protocolo.py && $(PY) analise.py && $(PY) figuras_extra.py \
-	    && $(PY) figuras_features.py && $(PY) reprodutibilidade.py --so-macros && $(PY) vazamento.py \
-	    && $(PY) cronograma.py && $(PY) figura_fluxo.py
+	    && $(PY) figuras_features.py && $(PY) cronograma.py && $(PY) figura_fluxo.py
 
 features:
 	cd $(SCRIPTS) && $(PY) features_prevalencia.py --workers 8
-
-repro:
-	cd $(SCRIPTS) && $(PY) reprodutibilidade.py
 
 pdf:
 	$(LATEX) main.tex

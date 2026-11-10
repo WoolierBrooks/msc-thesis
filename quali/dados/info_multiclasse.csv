@@ -12,6 +12,7 @@ isolet,26
 letter,26
 letter.csv,26
 poker_hand,8
+Avila.csv,12
 Mfeat.csv,10
 abalone,11
 academic-success,3
@@ -23,6 +24,8 @@ dataset_44481_amazon-commerce-reviews_seed_3_nrows_2000_nclasses_10_ncols_100_st
 dataset_44482_amazon-commerce-reviews_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True.csv,50
 digits,10
 digits.csv,10
+dry-bean,7
+hand_digits,10
 hcv,4
 image_seg,7
 mhr,3
@@ -32,10 +35,7 @@ obesity,7
 page_block,3
 phishing,3
 satellite,6
+shuttle,4
 waveform-v1,3
 wine-quality,5
 yeast,4
-Avila.csv,12
-dry-bean,7
-hand_digits,10
-shuttle,4

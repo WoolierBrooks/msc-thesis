@@ -1,17 +1,23 @@
-"""Figuras e tabelas complementares do exp_055 (texto principal e material suplementar).
+"""Figuras e tabelas complementares (texto principal e apêndices).
 
-  figuras/rank_por_classes.pdf        rank médio por número mínimo de classes (multiclasse)
-  figuras/rank_por_classes_todos.pdf  idem, com os 17 métodos (suplementar)
-  figuras/boxplot_ranks.pdf           boxplots dos ranks por base, binário e multiclasse
-  figuras/dificuldade.pdf             razão de AE MRQ/EMQ em função do AE do EMQ na base
-  tabelas/porbase_<cenario>.tex       AE médio por base e método (suplementar)
-  tabelas/wilcoxon_<cenario>.tex      Wilcoxon-Holm de cada configuração (suplementar)
+Comparação principal: a configuração escolhida (config "Principal" em numeros.tex) contra
+as referências. Ablação: as nove configurações do modelo entre si.
+
+  figuras/rank_por_classes_todos.pdf  rank médio por número mínimo de classes: (a) ablação; (b) principal
+  figuras/boxplot_ranks.pdf           ranks por dataset, comparação principal
+  figuras/boxplot_ablacao.pdf         ranks por dataset entre as nove configurações
+  figuras/dificuldade.pdf             razão de AE MRQ/EMQ em função do AE do PCC no dataset
+  tabelas/porbase_<cenario>.tex       AE médio por dataset e método (apêndice)
+  tabelas/wilcoxon_<cenario>.tex      cada configuração contra a melhor referência (apêndice)
+  tabelas/wilcoxon_principal_<c>.tex  configuração principal contra cada referência (apêndice)
+  tabelas/discussao.tex               primeiro parágrafo da discussão (gerado)
   tabelas/numeros_extra.tex           macros citadas no texto
 
 Uso: python figuras_extra.py   (depois de agregar.py e analise.py)
 """
 import json
 import os
+import re
 
 import matplotlib
 
@@ -20,40 +26,40 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
+from scipy.stats import spearmanr, wilcoxon
 
 import analise as A
 import config as C
 
-AZUL = "#1f3b73"
+AZUL = A.AZUL
 AZUIS = {"RF": "#6b8cc7", "ET": "#1f3b73", "GBR": "#2e7d6e"}
 virgula = matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ","))
+DUPLICADAS = ["digits.csv", "letter.csv", "fashion-mnist_train.csv", "fashion-mnist_test.csv"]
 
 
 def eh_mrq(m):
     return m.startswith(C.NOME_MODELO + "-")
 
 
+def resumo(nome):
+    return json.load(open(os.path.join(C.DADOS, f"resumo_{nome}.json")))
+
+
 def dados(nome):
     tab, _ = A.carregar(nome)
-    M = A.por_dataset(tab)
-    return M, M.rank(axis=1)
+    Mfull = A.por_dataset(tab)
+    r = resumo(nome)
+    refs = [m for m in Mfull.columns if not eh_mrq(m)]
+    Mp = Mfull[refs + [r["principal"]]]                       # comparação principal
+    Ma = Mfull[[m for m in Mfull.columns if eh_mrq(m)]]        # ablação
+    return Mfull, Mp, Ma, r
 
 # ------------------------------------------------------------------
 # rank médio por número mínimo de classes
 # ------------------------------------------------------------------
 
 
-def familias(R):
-    """Rank médio das três configurações do MRQ de cada regressor."""
-    out = {}
-    for suf in C.REGRESSORES.values():
-        cols = [m for m in R.columns if eh_mrq(m) and m.endswith(f"({suf})")]
-        out[f"{C.NOME_MODELO} ({suf})"] = R[cols].mean(axis=1)
-    return pd.DataFrame(out)
-
-
-def curvas_por_classes(R, info, cols):
+def curvas(R, info, cols):
     ks = sorted(info.unique())
     T = pd.DataFrame({k: R.loc[info[info >= k].index, cols].mean() for k in ks}).T
     n = pd.Series({k: int((info >= k).sum()) for k in ks})
@@ -64,7 +70,7 @@ def eixo_classes(ax, ks, n, rotulo_y=True, inverter=True):
     x = np.arange(len(ks))
     ax.set_xticks(x)
     ax.set_xticklabels([f"$\\geq${k}" for k in ks], fontsize=8.5)
-    ax.set_xlabel("Número mínimo de classes $k$ das bases consideradas")
+    ax.set_xlabel("Número mínimo de classes $k$ dos datasets considerados")
     if rotulo_y:
         ax.set_ylabel("Rank médio (1 = melhor)")
     if inverter:
@@ -75,142 +81,194 @@ def eixo_classes(ax, ks, n, rotulo_y=True, inverter=True):
     top.set_xlim(ax.get_xlim())
     top.set_xticks(x)
     top.set_xticklabels([str(v) for v in n.values], fontsize=8)
-    top.set_xlabel("Número de bases", fontsize=8.5)
+    top.set_xlabel("Número de datasets", fontsize=8.5)
     return x
 
 
-def figura_por_classes(R, info, macros):
-    F = familias(R)
-    base_rank = R[[m for m in R.columns if not eh_mrq(m)]].mean().sort_values()
-    top_base = list(base_rank.index[:4])
-    RR = pd.concat([F, R[top_base]], axis=1)
-    T, n = curvas_por_classes(RR, info, list(RR.columns))
-    ks = list(T.index)
-    fig, ax = plt.subplots(figsize=(6.3, 2.65))
+def junta(nomes, art="o"):
+    itens = [f"{art} {m}".strip() for m in nomes]
+    return itens[0] if len(itens) == 1 else ", ".join(itens[:-1]) + " e " + itens[-1]
+
+
+def duplicadas(indice):
+    """Datasets quase duplicados do multiclasse (versões de digits, letter, fashion-mnist e Amazon)."""
+    return [d for d in indice if d in DUPLICADAS or re.match(r"dataset_4447[89]|dataset_4448[0-2]", d)]
+
+
+def coef(x):
+    """Coeficiente em modo matemático, para o sinal de menos sair como menos e não como hífen."""
+    return f"\\ensuremath{{{A.num(x, 2)}}}"
+
+
+def frase_spearman(rho, p):
+    return f"{coef(rho)} ($p={A.pval(p)}$)"
+
+
+def figura_por_classes(Mp, Ma, principal, ref, info, macros):
+    """Número de classes (apêndice): curvas acumuladas de rank e testes de associação.
+
+    No texto principal fica só a correlação de Spearman entre o número de classes e a razão de AE do
+    principal para a melhor referência; as curvas por k mínimo ficam no apêndice, com a nota sobre a
+    troca de composição do conjunto entre pontos vizinhos."""
+    info = info.reindex(Mp.index)
+    Rp, Ra = Mp.rank(axis=1), Ma.rank(axis=1)
+    refs = [m for m in Mp.columns if m != principal]
+    Ta, n = curvas(Ra, info, list(Ma.columns))
+    Tb, _ = curvas(Rp, info, list(Mp.columns))
+    ks = list(Tb.index)
+    kmin, kmax = ks[0], ks[-1]
     x = np.arange(len(ks))
-    marcas = ["o", "s", "^", "D", "v", "P", "X"]
-    for i, c in enumerate(T.columns):
-        if c.startswith(C.NOME_MODELO):
-            suf = c.split("(")[1].rstrip(")")
-            ax.plot(x, T[c], marker=marcas[i % 7], ms=3.5, lw=1.6, color=AZUIS[suf], label=c)
-        else:
-            ax.plot(x, T[c], marker=marcas[i % 7], ms=3, lw=1, ls="--", color="0.45", label=c,
-                    alpha=0.9, markerfacecolor="white")
-    eixo_classes(ax, ks, n)
-    ax.legend(ncol=4, fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22))
-    fig.tight_layout()
-    fig.savefig(os.path.join(C.FIGURAS, "rank_por_classes.pdf"))
-    plt.close(fig)
-
-    kmax, k3 = ks[-1], ks[0]
-    amazon = [d for d in info[info >= kmax].index if "amazon" in d]
-    macros.update({"McKmax": str(kmax), "McNKmax": str(int(n[kmax])), "McNAmazonKmax": str(len(amazon)),
-                   "McKcorte": str(ks[min(range(len(ks)), key=lambda i: abs(n.iloc[i] - 15))])})
-    for c in F.columns:
-        suf = c.split("(")[1].rstrip(")").capitalize()
-        macros[f"McFam{suf}Kmin"] = A.num(T.loc[k3, c], 2)
-        macros[f"McFam{suf}Kmax"] = A.num(T.loc[kmax, c], 2)
-    melhora = T.loc[kmax, F.columns].sub(T.loc[k3, F.columns])        # negativo = melhora
-    base_piora = T.loc[kmax, top_base[0]] > T.loc[k3, top_base[0]]
-    melhoram = [c for c in F.columns if melhora[c] < 0]
-    pioram = [c for c in F.columns if melhora[c] > 0]
-    frase = ""
-    if melhoram:
-        frase += ("as configurações com " + " e ".join(c.split("(")[1].rstrip(")") for c in melhoram)
-                  + " melhoram de posição à medida que $k$ aumenta")
-    if pioram:
-        frase += ("; as com " if frase else "as configurações com ") + " e ".join(
-            c.split("(")[1].rstrip(")") for c in pioram) + " pioram"
-    frase += (f", e o {top_base[0]} perde posições" if base_piora else f", e o {top_base[0]} ganha posições")
-    macros["McFraseClasses"] = frase
-    for i, b in enumerate(top_base[:2]):
-        tag = ["MelhorBase", "SegundaBase"][i]
-        macros[f"Mc{tag}Nome"] = b
-        macros[f"Mc{tag}Kmin"] = A.num(T.loc[k3, b], 2)
-        macros[f"Mc{tag}Kmax"] = A.num(T.loc[kmax, b], 2)
-
-    # versão com os 17 métodos (suplementar)
-    T2, n2 = curvas_por_classes(R, info, list(R.columns))
-    fig, axs = plt.subplots(1, 2, figsize=(9.5, 4.6), sharey=True)
+    # --- teste de associação (texto principal)
+    razao = Mp[principal] / Mp[ref]
+    dup = duplicadas(Mp.index)
+    a, b = spearmanr(info, razao), spearmanr(info.drop(dup), razao.drop(dup))
+    sa, sb = a.pvalue < C.ALFA, b.pvalue < C.ALFA
+    base = (f"A correlação de Spearman entre o número de classes do \\dataset{{}} e a razão entre o AE do "
+            f"{principal} e o do {ref} é {frase_spearman(a.statistic, a.pvalue)}, e "
+            f"{frase_spearman(b.statistic, b.pvalue)} sem os \\datasets{{}} quase duplicados")
+    if not sa and not sb:
+        macros["McFraseClassesNulo"] = base + ", de modo que o número de classes não explica o desempenho relativo do modelo"
+    elif sa and sb and np.sign(a.statistic) == np.sign(b.statistic):
+        macros["McFraseClassesNulo"] = base + (f"; a vantagem do {principal} sobre o {ref} "
+                                               f"{'diminui' if a.statistic > 0 else 'aumenta'} com o número de classes")
+    else:
+        macros["McFraseClassesNulo"] = base + "; a associação depende da presença dos \\datasets{} quase duplicados"
+    # --- curvas por regressor na ablação (apêndice)
+    for suf in C.REGRESSORES.values():
+        cols = [c for c in Ma.columns if c.endswith(f"({suf})")]
+        macros[f"McAblFam{suf.capitalize()}Kmin"] = A.num(Ta.loc[kmin, cols].mean(), 2)
+        macros[f"McAblFam{suf.capitalize()}Kmax"] = A.num(Ta.loc[kmax, cols].mean(), 2)
+    macros["McKmax"] = str(kmax)
+    # --- nota de composição: as duas maiores melhoras das configurações com ET entre pontos vizinhos
+    et_cols = [c for c in Ma.columns if c.endswith("(ET)")]
+    fam = Ta[et_cols].mean(axis=1)
+    quedas = np.diff(fam.values)
+    idx = sorted(int(i) for i in np.argsort(quedas)[:2] if quedas[i] < 0)
+    et = f"{C.NOME_MODELO}-EMQ (ET)"
+    rk_et = pd.concat([Mp[refs], Ma[[et]]], axis=1).rank(axis=1)[et]
+    ordinal = ["primeira", "segunda", "terceira", "quarta", "quinta", "sexta", "sétima", "oitava", "nona"]
+    pos = lambda v: ordinal[int(v) - 1] if float(v).is_integer() else f"{A.num(v, 1)}ª"
+    trechos = []
+    for i in idx:
+        k_i, k_j = ks[i], ks[i + 1]
+        saem = list(info[(info >= k_i) & (info < k_j)].index)
+        nomes = []
+        for d in saem:
+            nb = re.sub(r"-(test|train)$", "", C.nome_base(d).split(" ")[0])
+            if nb not in nomes:
+                nomes.append(nb)
+        trechos.append(
+            f"de $k\\ge{k_i}$ para $k\\ge{k_j}$ saem os {len(saem)} \\datasets{{}} com {k_i} classes "
+            f"({junta(nomes, '')}), nos quais o rank médio dessas configurações na ablação é "
+            f"{A.num(Ra.loc[saem, et_cols].mean(axis=1).mean(), 2)} e o {et} fica entre a {pos(rk_et[saem].min())} "
+            f"e a {pos(rk_et[saem].max())} posição contra as referências")
+    rho_et = spearmanr(info, Ma[et] / Mp[ref])
+    nota = ("As curvas são acumuladas: cada ponto à direita exclui \\datasets{}, e a diferença entre pontos "
+            "vizinhos reflete também a troca de composição do conjunto. As maiores melhoras das configurações com "
+            "ET em (a) vêm dessa troca: " + "; ".join(trechos) + ". A correlação de Spearman entre o número de "
+            f"classes e a razão entre o AE do {et} e o do {ref} é {frase_spearman(rho_et.statistic, rho_et.pvalue)}.")
+    # referências que passam o principal em (b), nos valores de k em que isso acontece
+    vencem = {m: [k for k in ks if Tb.loc[k, m] < Tb.loc[k, principal]] for m in refs}
+    vencem = {m: v for m, v in vencem.items() if v}
+    if vencem:
+        fmt = lambda v: " e ".join(f"$k\\ge{k}$" for k in v)
+        k0 = min(min(v) for v in vencem.values())
+        n_k0 = int((info >= k0).sum())
+        n_am = sum("amazon" in d for d in info[info >= k0].index)
+        itens = [f"o {m}, em {fmt(v)}" for m, v in sorted(vencem.items(), key=lambda z: min(z[1]))]
+        nota += (f" Em (b), têm rank médio menor que o do {principal} " +
+                 (itens[0] if len(itens) == 1 else ", ".join(itens[:-1]) + ", e " + itens[-1]) +
+                 f"; com $k\\ge{k0}$ restam {n_k0} \\datasets{{}}" +
+                 (f", {n_am} deles derivados das avaliações da Amazon." if n_am else "."))
+    macros["McNotaComposicao"] = nota
+    # --- figura (apêndice): (a) ablação; (b) comparação principal com todas as referências
+    fig, axs = plt.subplots(1, 2, figsize=(9.5, 4.6))
     est = {"MOM": ":", "SEN": "--", "EMQ": "-"}
-    for c in [m for m in T2.columns if eh_mrq(m)]:
+    for c in Ma.columns:
         v = c.split("-")[1].split(" ")[0]
         suf = c.split("(")[1].rstrip(")")
-        axs[0].plot(x, T2[c], ls=est[v], marker="o", ms=2.5, lw=1.2, color=AZUIS[suf], label=c)
-    for i, c in enumerate([m for m in T2.columns if not eh_mrq(m)]):
-        axs[1].plot(x, T2[c], marker=marcas[i % 7], ms=3, lw=1, color=plt.cm.tab10(i), label=c)
-    for j, ax in enumerate(axs):
-        eixo_classes(ax, ks, n2, rotulo_y=(j == 0), inverter=(j == 0))   # eixo y compartilhado
+        axs[0].plot(x, Ta[c], ls=est[v], marker="o", ms=2.5, lw=1.2, color=AZUIS[suf], label=c)
+    for j, c in enumerate(Mp.columns):
+        prop = c == principal
+        axs[1].plot(x, Tb[c], marker="os^Dv<>p"[j % 8], ms=3, lw=1.8 if prop else 1.0,
+                    color=AZUL if prop else A.CORES.get(c, "0.4"), label=c)
+    for ax in axs:
+        eixo_classes(ax, ks, n, rotulo_y=True)
         ax.legend(fontsize=6.5, frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2))
-    axs[0].set_title(f"(a) Configurações do {C.NOME_MODELO}", fontsize=9, pad=24)
-    axs[1].set_title("(b) Quantificadores de referência", fontsize=9, pad=24)
+    axs[0].set_title(f"(a) Ablação: as nove configurações do {C.NOME_MODELO}", fontsize=9, pad=24)
+    axs[1].set_title(f"(b) {principal} e referências", fontsize=9, pad=24)
     fig.tight_layout()
     fig.savefig(os.path.join(C.FIGURAS, "rank_por_classes_todos.pdf"))
     plt.close(fig)
 
 # ------------------------------------------------------------------
-# boxplots dos ranks por base
+# boxplots dos ranks por dataset
 # ------------------------------------------------------------------
 
 
-def figura_boxplots(Rs):
-    fig, axs = plt.subplots(1, 2, figsize=(6.3, 4.0))
-    for ax, (nome, R) in zip(axs, Rs.items()):
-        ordem = R.median().sort_values(kind="stable")
-        ordem = R[ordem.index].agg(["median", "mean"]).T.sort_values(["median", "mean"]).index
-        dados_bp = [R[m].values for m in ordem][::-1]
-        bp = ax.boxplot(dados_bp, vert=False, widths=0.6, patch_artist=True,
+def boxplots(Ms, arq, principal=None):
+    fig, axs = plt.subplots(1, 2, figsize=(6.3, 3.05 if principal else 2.85))
+    for ax, (nome, M) in zip(axs, Ms.items()):
+        R = M.rank(axis=1)
+        # ordem pelo rank médio (a estatística da Tabela 1 e do diagrama CD); a mediana desempata
+        ordem = R.agg(["mean", "median"]).T.sort_values(["mean", "median"]).index
+        bp = ax.boxplot([R[m].values for m in ordem][::-1], vert=False, widths=0.6, patch_artist=True,
                         medianprops=dict(color="k", lw=1), flierprops=dict(ms=2, mec="0.4"),
-                        whiskerprops=dict(lw=0.7), capprops=dict(lw=0.7), boxprops=dict(lw=0.7))
+                        whiskerprops=dict(lw=0.7), capprops=dict(lw=0.7), boxprops=dict(lw=0.7),
+                        showmeans=True, meanprops=dict(marker="D", ms=3.2, mfc="#c0392b", mec="#c0392b"))
         for patch, m in zip(bp["boxes"], list(ordem)[::-1]):
-            patch.set_facecolor("#c9d5ea" if eh_mrq(m) else "white")
-            patch.set_edgecolor(AZUL if eh_mrq(m) else "0.3")
+            destaque = (m == principal) if principal else False
+            patch.set_facecolor("#c9d5ea" if destaque else "white")
+            patch.set_edgecolor(AZUL if destaque else "0.3")
         ax.set_yticks(range(1, len(ordem) + 1))
-        ax.set_yticklabels(list(ordem)[::-1], fontsize=7)
-        ax.set_xlabel("Rank na base (1 = melhor)")
+        ax.set_yticklabels(list(ordem)[::-1], fontsize=7.5)
+        ax.set_xlabel("Rank no dataset (1 = melhor)")
         ax.set_title(f"({'a' if nome == 'binario' else 'b'}) {C.CENARIOS[nome]['titulo'].capitalize()}",
                      fontsize=9)
         ax.grid(axis="x", alpha=0.3, lw=0.4)
     fig.tight_layout()
-    fig.savefig(os.path.join(C.FIGURAS, "boxplot_ranks.pdf"))
+    fig.savefig(os.path.join(C.FIGURAS, arq))
     plt.close(fig)
 
 # ------------------------------------------------------------------
-# dificuldade da base x razão de AE
+# dificuldade do dataset (ablação: RF, ET e GBR com a estimativa do EM)
 # ------------------------------------------------------------------
 
 
-def figura_dificuldade(Ms, macros):
+def frase_mediana(M, principal, ref, P, macros):
+    """Explica quando mediana e média dos ranks ordenam o principal e a melhor referência de modo diferente."""
+    R = M.rank(axis=1)
+    rp, rr = R[principal], R[ref]
+    macros[f"{P}FraseMediana"] = ""
+    if not (rp.mean() < rr.mean() and rp.median() > rr.median()):
+        return
+    ordinal = ["primeira", "segunda", "terceira", "quarta", "quinta", "sexta", "sétima", "oitava", "nona"]
+    pos = lambda v: ordinal[int(v) - 1] if float(v).is_integer() else f"{A.num(v, 1)}ª"
+    k = M.shape[1]
+    corte = k - 3                                  # as quatro últimas posições
+    macros[f"{P}FraseMediana"] = (
+        f"O {ref} foi o primeiro colocado em {int((rr == 1).sum())} \\datasets{{}}, e o {principal}, em "
+        f"{int((rp == 1).sum())}; em compensação, a pior posição do {principal} foi a {pos(rp.max())}, e o {ref} "
+        f"ficou entre as quatro últimas em {int((rr >= corte).sum())}. Por isso, o {ref} tem a menor mediana de "
+        f"rank, e o {principal}, o menor rank médio.")
+
+
+def figura_dificuldade(Mfulls, macros):
     fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.8), sharey=True)
-    for ax, (nome, M) in zip(axs, Ms.items()):
-        ref = M["EMQ"]
-        dific = M["PCC"]                     # dificuldade medida por outro método (sem viés de denominador)
+    for ax, (nome, M) in zip(axs, Mfulls.items()):
+        dific = M["PCC"]
         for suf, mk in (("RF", "^"), ("ET", "o"), ("GBR", "s")):
             col = f"{C.NOME_MODELO}-EMQ ({suf})"
-            razao = M[col] / ref
-            ax.scatter(dific, razao, s=12, marker=mk, color=AZUIS[suf], label=col, alpha=0.85,
-                       edgecolors="none")
-            rho = spearmanr(dific, razao).statistic
-            P = "Bin" if nome == "binario" else "Mc"
-            macros[f"{P}RhoDif{suf.capitalize()}"] = A.num(rho, 2)
-        if nome == "multiclasse":
-            r_et = (M[f"{C.NOME_MODELO}-EMQ (ET)"] / ref).sort_values(ascending=False)
-            top = [d for d in r_et.index[:4]]
-            nomes = []
-            for d in top:
-                nb = C.nome_base(d).split(" ")[0]
-                if nb not in nomes:
-                    nomes.append(nb)
-            macros["McPiorEtBases"] = " e ".join(nomes[:2])
-            macros["McPiorEtRazao"] = A.num(r_et.iloc[0], 1)
-            macros["McPiorEtAEEMQ"] = A.num(ref[r_et.index[0]], 4)
-            macros["McNEtPior"] = str(int((r_et > 1).sum()))
+            razao = M[col] / M["EMQ"]
+            ax.scatter(dific, razao, s=12, marker=mk, color=AZUIS[suf], label=col, alpha=0.85, edgecolors="none")
+            rho = spearmanr(dific, razao)
+            chave = f"{'Bin' if nome == 'binario' else 'Mc'}RhoDif{suf.capitalize()}"
+            macros[chave], macros[chave + "P"] = coef(rho.statistic), A.pval(rho.pvalue)
         ax.axhline(1, color="0.3", lw=0.8, ls="--")
         ax.set_xscale("log")
         ax.set_yscale("log")
-        ax.set_xlabel("AE médio do PCC na base")
-        ax.set_title(f"({'a' if nome == 'binario' else 'b'}) {C.CENARIOS[nome]['titulo'].capitalize()}",
-                     fontsize=9)
+        ax.set_xlabel("AE médio do PCC no dataset")
+        ax.set_title(f"({'a' if nome == 'binario' else 'b'}) {C.CENARIOS[nome]['titulo'].capitalize()}", fontsize=9)
         ax.grid(alpha=0.3, lw=0.4, which="both")
         ax.xaxis.set_major_formatter(virgula)
         ax.yaxis.set_major_formatter(virgula)
@@ -220,20 +278,53 @@ def figura_dificuldade(Ms, macros):
     fig.tight_layout()
     fig.savefig(os.path.join(C.FIGURAS, "dificuldade.pdf"))
     plt.close(fig)
+    M = Mfulls["multiclasse"]
+    r_et = (M[f"{C.NOME_MODELO}-EMQ (ET)"] / M["EMQ"]).sort_values(ascending=False)
+    nomes = []
+    for d in r_et.index[:4]:
+        nb = C.nome_base(d).split(" ")[0]
+        if nb not in nomes:
+            nomes.append(nb)
+    macros.update({"McPiorEtBases": " e ".join(nomes[:2]), "McPiorEtRazao": A.num(r_et.iloc[0], 1),
+                   "McPiorEtAEEMQ": A.num(M.loc[r_et.index[0], "EMQ"], 4)})
 
 # ------------------------------------------------------------------
-# tabelas do material suplementar
+# sensibilidade: multiclasse sem os datasets quase duplicados
+# ------------------------------------------------------------------
+
+
+def sensibilidade_duplicatas(Mp, principal, macros):
+    fora = duplicadas(Mp.index)
+    M2 = Mp.drop(index=fora)
+    rm, _, st = A.friedman(M2)
+    refs = [m for m in M2.columns if m != principal]
+    mb = rm[refs].idxmin()
+    W = A.wilcoxon_holm(M2, principal, refs).set_index("referencia")
+    macros.update({"McDedupN": str(len(M2)), "McDedupFora": str(len(fora)),
+                   "McDedupPrincipalRank": A.num(rm[principal], 2),
+                   "McDedupMelhorBase": mb, "McDedupMelhorBaseRank": A.num(rm[mb], 2),
+                   "McDedupPHolm": A.pval(W.loc[mb, "p_holm"]),
+                   "McDedupSig": "sim" if (W.loc[mb, "p_holm"] < C.ALFA and W.loc[mb, "mediana"] < 0) else "nao",
+                   "McDedupCD": A.num(st["CD"], 2)})
+    ph, med = W.loc[mb, "p_holm"], W.loc[mb, "mediana"]
+    macros["McDedupFraseWilcoxon"] = (
+        (f"o {principal} teve AE significativamente {'menor' if med < 0 else 'maior'} que o do {mb} pelo teste "
+         f"de Wilcoxon" if ph < C.ALFA else
+         f"o teste de Wilcoxon não indica diferença significativa entre o {principal} e o {mb}")
+        + f" ($p$ ajustado = {A.pval(ph)})")
+
+# ------------------------------------------------------------------
+# tabelas dos apêndices
 # ------------------------------------------------------------------
 
 
 def ordem_metodos(cols):
-    base = [b for b in ["CC", "PCC", "ACC", "PACC", "EMQ", "EMQ-BCTS", "DyS", "KDEy-ML", "FM", "PWK"]
-            if b in cols]
+    base = [b for b in ["CC", "PCC", "ACC", "PACC", "EMQ", "EMQ-BCTS", "DyS", "KDEy-ML", "FM", "PWK"] if b in cols]
     props = [f"{C.NOME_MODELO}-{v} ({r})" for v in C.VARIANTES.values() for r in C.REGRESSORES.values()]
     return base + [p for p in props if p in cols]
 
 
-def tabela_por_base(nome, M, R, info=None):
+def tabela_por_base(nome, M):
     cols = ordem_metodos(list(M.columns))
     linhas = M.copy()
     linhas.index = [C.nome_base(d) for d in linhas.index]
@@ -241,107 +332,92 @@ def tabela_por_base(nome, M, R, info=None):
     with open(os.path.join(C.TABELAS, f"porbase_{nome}.tex"), "w") as f:
         f.write("% gerado por scripts/figuras_extra.py — não editar à mão\n")
         f.write("\\begin{tabular}{l" + "r" * len(cols) + "}\n\\toprule\n")
-        f.write("Base & " + " & ".join(f"\\rotatebox{{90}}{{{c}}}" for c in cols) + " \\\\\n\\midrule\n")
+        f.write("\\textit{Dataset} & " + " & ".join(f"\\rotatebox{{90}}{{{c}}}" for c in cols) + " \\\\\n\\midrule\n")
         for ds, row in linhas.iterrows():
             melhor = row[cols].min()
             cel = [(f"\\cellcolor{{gray!30}}" if v == melhor else "") + A.num(100 * v, 2) for v in row[cols]]
             f.write(f"{ds} & " + " & ".join(cel) + " \\\\\n")
         f.write("\\midrule\n")
         f.write("AE médio & " + " & ".join(A.num(100 * M[c].mean(), 2) for c in cols) + " \\\\\n")
-        f.write("Rank médio & " + " & ".join(A.num(R[c].mean(), 2) for c in cols) + " \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
 
 
-def tabela_wilcoxon(nome):
-    r = json.load(open(os.path.join(C.DADOS, f"resumo_{nome}.json")))
-    W = sorted(r["wilcoxon_vs_melhor_baseline"], key=lambda w: r["rank_medio"][w["metodo"]])
+def tabela_wilcoxon(nome, Ma, Mfull, ref):
+    linhas = []
+    for m in Ma.columns:
+        dif = Mfull[m] - Mfull[ref]
+        w = wilcoxon(Mfull[m], Mfull[ref])
+        linhas.append(dict(m=m, v=int((dif < 0).sum()), d=int((dif > 0).sum()), p=float(w.pvalue)))
+    W = pd.DataFrame(linhas)
+    W["ph"] = A.holm(W["p"])
+    rA = Ma.rank(axis=1).mean()
+    W = W.assign(r=W.m.map(rA)).sort_values("r")
     with open(os.path.join(C.TABELAS, f"wilcoxon_{nome}.tex"), "w") as f:
         f.write("% gerado por scripts/figuras_extra.py — não editar à mão\n")
         f.write("\\begin{tabular}{lccccc}\n\\toprule\n")
-        f.write("Configuração & Rank médio & Vitórias & Derrotas & $p$ & $p$ (Holm) \\\\\n\\midrule\n")
-        for w in W:
-            marca = "*" if w["p_holm"] < C.ALFA else ""
-            f.write(f"{w['metodo']} & {A.num(r['rank_medio'][w['metodo']], 2)} & {w['vitorias']} & "
-                    f"{w['derrotas']} & {A.pval(w['p'])} & {A.pval(w['p_holm'])}{marca} \\\\\n")
+        f.write("Configuração & Rank na ablação & Vitórias & Derrotas & $p$ & $p$ (Holm) \\\\\n\\midrule\n")
+        for _, w in W.iterrows():
+            f.write(f"{w.m} & {A.num(w.r, 2)} & {w.v} & {w.d} & {A.pval(w.p)} & {A.pval(w.ph)}"
+                    f"{'*' if w.ph < C.ALFA else ''} \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
-    return r["melhor_baseline"]
 
+
+def tabela_wilcoxon_principal(nome, r):
+    W = pd.DataFrame(r["wilcoxon_principal"]).sort_values("p")
+    with open(os.path.join(C.TABELAS, f"wilcoxon_principal_{nome}.tex"), "w") as f:
+        f.write("% gerado por scripts/figuras_extra.py — não editar à mão\n")
+        f.write("\\begin{tabular}{lcccc}\n\\toprule\n")
+        f.write("Referência & Vitórias & Derrotas & $p$ & $p$ (Holm) \\\\\n\\midrule\n")
+        for _, w in W.iterrows():
+            f.write(f"{w.referencia} & {w.vitorias} & {w.derrotas} & {A.pval(w.p)} & {A.pval(w.p_holm)}"
+                    f"{'*' if w.p_holm < C.ALFA else ''} \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
 
 # ------------------------------------------------------------------
-# sensibilidade: multiclasse sem as bases quase duplicadas
+# discussão (primeiro parágrafo, gerado pelos testes)
 # ------------------------------------------------------------------
-
-DUPLICADAS = ["digits.csv", "letter.csv", "fashion-mnist_train.csv", "fashion-mnist_test.csv"]
-
-
-def sensibilidade_duplicatas(M, macros):
-    import re
-    from scipy.stats import wilcoxon
-    fora = [d for d in M.index if d in DUPLICADAS or re.match(r"dataset_4447[89]|dataset_4448[0-2]", d)]
-    M2 = M.drop(index=fora)
-    rm, _, st = A.friedman(M2)
-    props = [m for m in M2.columns if eh_mrq(m)]
-    refs = [m for m in M2.columns if not eh_mrq(m)]
-    mb = rm[refs].idxmin()
-    linhas = []
-    for m in props:
-        w = wilcoxon(M2[m], M2[mb])
-        linhas.append((m, w.pvalue, float(np.median(M2[m] - M2[mb]))))
-    ph = A.holm([x[1] for x in linhas])
-    sig_melhor = sum(1 for (m, p, d), q in zip(linhas, ph) if q < C.ALFA and d < 0)
-    alvo = f"{C.NOME_MODELO}-EMQ (GBR)"
-    q_alvo = [q for (m, _, _), q in zip(linhas, ph) if m == alvo][0]
-    macros.update({"McDedupN": str(len(M2)), "McDedupFora": str(len(fora)),
-                   "McDedupMelhorProp": rm[props].idxmin(), "McDedupMelhorPropRank": A.num(rm[props].min(), 2),
-                   "McDedupMelhorBase": mb, "McDedupMelhorBaseRank": A.num(rm[mb], 2),
-                   "McDedupNSigMelhor": str(sig_melhor), "McDedupGbrPHolm": A.pval(q_alvo),
-                   "McDedupCD": A.num(st["CD"], 2)})
 
 
 def escrever_discussao(macros):
-    """Primeiro parágrafo da discussão, gerado a partir dos testes dos dois cenários."""
     def cen(nome):
-        r = json.load(open(os.path.join(C.DADOS, f"resumo_{nome}.json")))
-        sig = [w["metodo"] for w in r["wilcoxon_vs_melhor_baseline"]
-               if w["p_holm"] < C.ALFA and w["vitorias"] > w["derrotas"]]
+        r = resumo(nome)
+        W = pd.DataFrame(r["wilcoxon_principal"]).set_index("referencia")
+        w = W.loc[r["melhor_baseline"]]
+        sig = bool(w.p_holm < C.ALFA and w.mediana < 0)
         rm = r["rank_medio"]
-        nemenyi_sep = abs(rm[r["melhor_proposto"]] - rm[r["melhor_baseline"]]) >= r["CD"]
-        return sig, r["melhor_baseline"], nemenyi_sep
-    sb, rb, nb = cen("binario")
-    sm, rmc, nm = cen("multiclasse")
-    N = C.NOME_MODELO
-    f = []
-    f.append(f"No binário, com a calibração corrigida, " + (
-        f"nenhuma configuração do {N} teve AE significativamente menor que o do {rb}, e o modelo empata "
-        f"com a melhor referência." if not sb else
-        f"{len(sb)} configurações do {N} tiveram AE significativamente menor que o do {rb}."))
-    dedup_sig = int(macros.get("McDedupNSigMelhor", "0"))
+        nem = abs(rm[r["principal"]] - rm[r["melhor_baseline"]]) >= r["CD"]
+        return sig, r["melhor_baseline"], nem, r["principal"]
+    sb, rb, nb, p = cen("binario")
+    sm, rmc, nm, _ = cen("multiclasse")
+    dd = macros.get("McDedupSig") == "sim"
+    f = [f"No binário, o {p} " + (f"teve AE significativamente menor que o do {rb}." if sb else
+                                 f"não teve AE significativamente diferente do {rb}, a melhor referência.")]
     if sm:
-        f.append(f"No multiclasse, {len(sm)} configurações ({' e '.join(sm)}) tiveram AE significativamente "
-                 f"menor que o do {rmc} pelo teste de Wilcoxon" +
-                 ("" if nm else ", mas o teste de Nemenyi não separa a melhor delas da melhor referência") +
-                 ("" if dedup_sig else
-                  f"; sem as {macros['McDedupFora']} bases quase duplicadas, a diferença deixa de ser "
-                  f"significativa ($p$ ajustado de {macros['McDedupGbrPHolm']})") + ".")
+        f.append(f"No multiclasse, teve AE significativamente menor que o do {rmc} pelo teste de Wilcoxon" +
+                 ("." if nm else ", embora o teste de Nemenyi, mais conservador, não separe os dois."))
+        f.append(f"Sem os {macros['McDedupFora']} \\datasets{{}} quase duplicados, também teve AE significativamente "
+                 f"menor que o da melhor referência nesse subconjunto, o {macros['McDedupMelhorBase']}." if dd else
+                 f"Sem os {macros['McDedupFora']} \\datasets{{}} quase duplicados, a diferença para a melhor "
+                 f"referência nesse subconjunto, o {macros['McDedupMelhorBase']}, não é significativa "
+                 f"($p$ ajustado = {macros['McDedupPHolm']}).")
     else:
-        f.append(f"No multiclasse, nenhuma configuração foi significativamente melhor que o {rmc}.")
-    if not sb and sm and not dedup_sig:
-        f.append("A hipótese não se confirma no binário e tem apoio apenas parcial no multiclasse, "
-                 "que depende de bases derivadas de uma mesma fonte.")
-    elif not sb and sm:
+        f.append(f"No multiclasse, não teve AE significativamente diferente do {rmc}.")
+    if not sb and sm and dd:
         f.append("A hipótese se sustenta, portanto, no cenário multiclasse e não no binário.")
+    elif not sb and sm:
+        f.append("A hipótese não se confirma no binário e tem apoio apenas parcial no multiclasse, que depende "
+                 "de \\datasets{} derivados de uma mesma fonte.")
     elif not sb and not sm:
         f.append("A hipótese não se confirma em nenhum dos dois cenários.")
     elif sb and sm:
         f.append("A hipótese se sustenta nos dois cenários.")
     else:
         f.append("A hipótese se sustenta no binário e não no multiclasse.")
-    f.append("Como a melhor configuração de cada cenário foi escolhida nos mesmos lotes de teste, essas "
-             "conclusões devem ser confirmadas com uma configuração fixada antes da análise. As "
-             "configurações com a estimativa do EM e o regressor GBR foram as melhores, o que é coerente "
-             "com o bom desempenho do EM sob mudança na probabilidade a priori "
-             "\\cite{tasche2017,alexandari2020}: o regressor parte de uma estimativa competitiva e aprende "
-             "a corrigi-la, como a QuaNet faz com estimativas de métodos de contagem \\cite{esuli2018}.")
+    f.append(f"Como a configuração {p} foi escolhida com os mesmos \\batches{{}} de teste, essas conclusões devem "
+             "ser confirmadas com novas sementes. A estimativa do EM é a metacaracterística mais usada pelo "
+             "regressor, o que é coerente com o bom desempenho do EM sob mudança na probabilidade a priori "
+             "\\cite{tasche2017,alexandari2020}: o regressor parte de uma estimativa competitiva e aprende a "
+             "corrigi-la, como a QuaNet faz com estimativas de métodos de contagem \\cite{esuli2018}.")
     with open(os.path.join(C.TABELAS, "discussao.tex"), "w") as fh:
         fh.write("% gerado por scripts/figuras_extra.py — não editar à mão\n")
         fh.write(" ".join(f) + "\n")
@@ -349,17 +425,23 @@ def escrever_discussao(macros):
 
 def main():
     macros = {}
-    Ms, Rs = {}, {}
+    Mf, Mp, Ma, R = {}, {}, {}, {}
     for nome in ("binario", "multiclasse"):
-        Ms[nome], Rs[nome] = dados(nome)
+        Mf[nome], Mp[nome], Ma[nome], R[nome] = dados(nome)
+    principal = R["binario"]["principal"]
     info = pd.read_csv(os.path.join(C.DADOS, "info_multiclasse.csv")).set_index("dataset")["n_classes"]
-    figura_por_classes(Rs["multiclasse"], info, macros)
-    figura_boxplots(Rs)
-    figura_dificuldade(Ms, macros)
-    sensibilidade_duplicatas(Ms["multiclasse"], macros)
+    figura_por_classes(Mp["multiclasse"], Ma["multiclasse"], principal, R["multiclasse"]["melhor_baseline"], info,
+                       macros)
+    boxplots(Mp, "boxplot_ranks.pdf", principal)
+    boxplots(Ma, "boxplot_ablacao.pdf")
+    figura_dificuldade(Mf, macros)
+    sensibilidade_duplicatas(Mp["multiclasse"], principal, macros)
     for nome in ("binario", "multiclasse"):
-        tabela_por_base(nome, Ms[nome], Rs[nome])
-        macros[("Bin" if nome == "binario" else "Mc") + "WilcoxonRef"] = tabela_wilcoxon(nome)
+        tabela_por_base(nome, Mf[nome])
+        tabela_wilcoxon(nome, Ma[nome], Mf[nome], R[nome]["melhor_baseline"])
+        tabela_wilcoxon_principal(nome, R[nome])
+        frase_mediana(Mp[nome], principal, R[nome]["melhor_baseline"], "Bin" if nome == "binario" else "Mc", macros)
+        macros[("Bin" if nome == "binario" else "Mc") + "WilcoxonRef"] = R[nome]["melhor_baseline"]
     escrever_discussao(macros)
     with open(os.path.join(C.TABELAS, "numeros_extra.tex"), "w") as f:
         f.write("% gerado por scripts/figuras_extra.py — não editar à mão\n")

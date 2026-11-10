@@ -75,7 +75,9 @@ RAIZ = os.path.dirname(os.path.dirname(HERE))
 SEED = 42
 N_REPETITIONS = 30
 CALIB_SEED_OFFSET = 1_000_000   # exp_056: calibração independente do teste
-SO_MRQ = True                   # exp_056: pula as referências
+MODO = os.environ.get("EXP056_MODO", "mrq")   # "mrq" (só o MRQ) ou "referencias" (só as referências)
+SO_MRQ = MODO == "mrq"          # exp_056: pula as referências
+SO_REF = MODO == "referencias"  # refaz só as referências (mesmos lotes de teste)
 UPP_REPEATS = 1
 N_PREV_CALIB = 1000
 N_PREV_TEST = 1000
@@ -366,11 +368,11 @@ def run_task(ds_name, source, meta, rep):
     S_te = clf.predict_proba(Xte)
     t_feat = time.perf_counter()
     mats = {"cal": {}, "te": {}}
-    for g in GRUPOS:
+    for g in (() if SO_REF else GRUPOS):
         mats["cal"][g] = M.matriz_grupo(oof, cal_idx, C, g, ref=oof, ref_y=ytr)
         mats["te"][g] = M.matriz_grupo(S_te, test_idx, C, g, ref=oof, ref_y=ytr)
     t_feat = time.perf_counter() - t_feat
-    for v in VARIANTES:
+    for v in (() if SO_REF else VARIANTES):
         Fc = np.clip(np.nan_to_num(M.montar(mats["cal"], v), nan=0.0, posinf=1e6, neginf=-1e6), -1e6, 1e6)
         Ft = np.clip(np.nan_to_num(M.montar(mats["te"], v), nan=0.0, posinf=1e6, neginf=-1e6), -1e6, 1e6)
         sc = StandardScaler().fit(Fc)
@@ -412,7 +414,10 @@ def main():
     # (dataset, repetition) já feitos no servidor.
     ap.add_argument("--ordem", choices=["desc", "asc"], default="desc")
     ap.add_argument("--pular", default=None)
+    ap.add_argument("--modo", choices=["mrq", "referencias"], default=MODO)
     args = ap.parse_args()
+    os.environ["EXP056_MODO"] = args.modo            # os processos filhos (spawn) leem daqui
+    globals().update(MODO=args.modo, SO_MRQ=args.modo == "mrq", SO_REF=args.modo == "referencias")
     out_csv = args.output or os.path.join(HERE, "results_mrq_multiclasse.csv")
     t_start = time.perf_counter()
 

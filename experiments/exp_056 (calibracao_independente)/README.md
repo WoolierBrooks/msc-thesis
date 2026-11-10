@@ -29,3 +29,20 @@ A rodada anterior (`rodar.sh`) foi interrompida e substituída:
 da calibração + 1 000 000 e só o MRQ. Conferido: em mhr, rep 1, reproduz o piloto exatamente.
 As ablações 052.2 e 053 multiclasse foram pausadas (SIGSTOP) a pedido do aluno; para retomar:
 `kill -CONT -2370202 -2370203`.
+
+## Tudo no servidor Linux (10/11/2026, 15:06)
+
+Pedido do aluno: o texto da qualificação deve dizer que tudo rodou no servidor Linux. Conferência
+da procedência: das 1200 tarefas multiclasse de referência do exp_055, 368 rodaram no servidor e
+832 em máquinas Windows; do MRQ multiclasse do exp_056, 181 vieram da máquina local. O binário
+(exp_055 e exp_056) rodou todo no servidor.
+
+- `multiclasse_mrq.py --modo referencias` roda só as 8 referências (CC, PCC, AC, FM, KDEyML, PWK,
+  EMQ, EMQ_BCTS), com o mesmo código, sementes e lotes de teste do exp_055; `--pular` recebe a
+  lista de pares (dataset, repetição) já feitos no servidor (`ref_servidor_feitos.csv`).
+- `rodar_linux.sh` lança as duas reexecuções no servidor: as 181 tarefas do MRQ (resume de
+  `results_mrq_multiclasse.csv`) e as 832 de referência (`results_ref_multiclasse_linux.csv`).
+- `juntar_linux.py` monta `results_mrq_multiclasse_final.csv` e `results_ref_multiclasse_final.csv`
+  só com tarefas do servidor e grava `procedencia.json`; `quali/scripts/config.py` passa a ler
+  `results_ref_multiclasse_final.csv` quando ele existe, e `quali/scripts/protocolo.py` só afirma
+  "tudo no Linux" se `procedencia.json` tiver `"todos_linux": true`.

@@ -1,14 +1,14 @@
 # REVISÃO: Exame de Qualificação (Fase 4)
 
-Documento revisado: `quali/main.pdf` (24 páginas: 15 de texto e referências + 9 de apêndices; com
-`\apendicesfalse` em main.tex, fica com as 15 da normativa). Revisão feita por um subagente no papel de membro da banca, seguida de
+Documento revisado: `quali/main.pdf` (25 páginas: 15 de capa, texto e referências + 10 de apêndices;
+com `\apendicesfalse` em main.tex, fica com as 15 da normativa). Revisão feita por um subagente no papel de membro da banca, seguida de
 verificações automáticas.
 
 ## 1. Checklist da normativa
 
 | Item da normativa | Situação | Como foi verificado |
 |---|---|---|
-| Máximo de 15 páginas (capa + texto + referências) | ok sem apêndices (15); com apêndices, 24 | `pdfinfo main.pdf`; apêndices a pedido do aluno |
+| Máximo de 15 páginas (capa + texto + referências) | ok sem apêndices (15); com apêndices, 25 | `pdfinfo main.pdf`; apêndices a pedido do aluno |
 | A4 retrato, uma face, margens de 2 cm | ok | `pdfinfo` (595 × 842 pt); `geometry` com margin=2cm |
 | Times 12 | ok | `newtxtext`/`newtxmath`, classe 12pt; `pdffonts` mostra TeX Gyre Termes |
 | Espaçamento 1,5; referências em espaçamento simples | ok* | `\onehalfspacing` (setspace); `singlespace` nas referências. *Ver pendência 4 |
@@ -32,10 +32,10 @@ verificações automáticas.
 | Critério da banca | Onde o texto responde |
 |---|---|
 | (a) pertinência do problema | Seção 1, parágrafos 1 a 3 (viés do CC sob mudança na probabilidade a priori; nenhum método vence sempre) |
-| (b) relevância científica do tema | Seção 1, parágrafos 3 a 5; Seção 2.3 (meta-aprendizado, aprendizado a partir de lotes) |
+| (b) relevância científica do tema | Seção 1, parágrafos 3 a 5; Seção 2.3 (meta-aprendizado, aprendizado a partir de batches) |
 | (c) objetivos | Seção 1.1 (objetivo geral e quatro específicos) |
 | (d) método de pesquisa | Seção 3 (modelo, metacaracterísticas, bases, protocolo pareado, testes estatísticos) |
-| (e) interpretação e discussão dos resultados parciais | Seção 4 (4.1 a 4.5), com a Seção 4.4 declarando a coincidência calibração/teste e o piloto que mede seu efeito |
+| (e) interpretação e discussão dos resultados parciais | Seção 4: comparação da configuração principal com as referências (4.1 e 4.2), ablação das nove configurações (4.3), metacaracterísticas (4.4) e discussão (4.5) |
 | (f) resultados pretendidos | Seção 5 |
 | (g) adequação da bibliografia | Referências: 35 obras citadas, todas conferidas por DOI ou página oficial |
 | (h) cronograma | Seção 6, Tabela 2 (até 25/07/2027) |
@@ -91,15 +91,7 @@ A revisão (subagente no papel de banca, 10/11/2026) apontou, e o Claude confirm
 9. **Por que só o AE?** É a medida mais usada e interpretável; RAE e NKLD podem entrar na dissertação.
 10. **Qual é o custo computacional?** Não foi medido; está previsto (Seção 5 e cronograma).
 
-## 5. Pendências com o aluno
-
-1. Nome completo do aluno na capa (`dados_capa.tex`, ainda é um marcador).
-2. Ler as entradas "% VERIFICAR" do `referencias.bib`.
-3. Confirmar a configuração do MRQ a fixar na nova rodada (sugestão: MRQ-EMQ (GBR)).
-4. Acompanhar o exp_056 (rodada completa): binário em cerca de 1 a 2 h; multiclasse, de 7 a 8 h
-   com o servidor livre (mais, enquanto as ablações 052.2 e 053 rodarem).
-
-## 6. Atualização com o exp_056 (10/11/2026)
+## 5. Atualização com o exp_056 (10/11/2026)
 
 O texto passou a usar o MRQ do exp_056 (calibração independente do teste) e as referências do
 exp_055. Mudanças nas respostas acima: no binário, o MRQ empata com o EMQ (15 vitórias e 15
@@ -108,3 +100,38 @@ significativamente menor que o EMQ pelo Wilcoxon (p ajustado de 0,0005), mas nã
 não sem as 9 bases quase duplicadas (p = 0,105). Pergunta provável nova: "o resultado multiclasse
 não depende das bases Amazon?" Resposta: depende em parte; está declarado na Seção 4.3 e na
 Discussão, e a confirmação com configuração fixada está no cronograma.
+
+## 6. Versão com configuração principal e ablação (10/11/2026, noite)
+
+Pedidos do aluno atendidos: "batch" e "dataset" no lugar de "lote" e "base" (macros em itálico);
+nenhuma menção ao exp_055 nem à coincidência de prevalências (a antiga Seção 4.1, o parágrafo de
+abertura dos resultados e os apêndices antes/depois e de reprodutibilidade saíram); frase de
+procedência gerada por `protocolo.py` (só diz "tudo no Linux" depois da reexecução confirmada);
+uma única configuração do MRQ na comparação com as referências e as nove em uma ablação à parte;
+cores distintas na figura de AE por prevalência.
+
+Os itens 1 e 2 da Seção 3 continuam valendo como histórico, mas o texto agora só descreve o
+protocolo correto: os batches de calibração são sorteados com gerador independente do teste
+(binário: prevalência uniforme em [0, 1], fora da grade do APP; multiclasse: UPP com outra semente).
+
+Perguntas prováveis novas, com respostas curtas:
+
+1. **Como a configuração principal foi escolhida?** Menor rank médio entre as nove, na média dos
+   dois cenários, nos mesmos batches de teste. É um viés a favor do MRQ, declarado na Discussão; a
+   primeira atividade do cronograma é confirmar com a configuração fixada e novas sementes.
+2. **Por que não pôr as nove configurações no mesmo ranking?** Variantes de um mesmo modelo
+   empurram as referências para baixo e inflam o resultado; por isso a ablação fica à parte.
+3. **O desempenho depende do número de classes?** Não há associação: Spearman entre o número de
+   classes e a razão de AE MRQ-EMQ (GBR)/EMQ = −0,16 (p = 0,31). As curvas por k mínimo (Apêndice C)
+   mudam sobretudo porque o conjunto de datasets muda de um ponto para o outro; com k ≥ 46, o PCC
+   tem rank médio menor (Wilcoxon p = 0,938, 7 datasets, 6 da Amazon). O AE bruto cai com o número
+   de classes para todos os métodos, porque é uma média sobre as classes.
+4. **Os experimentos rodaram todos na mesma máquina?** Sim, depois da reexecução no servidor Linux
+   das tarefas multiclasse que tinham rodado em outras máquinas (ver PROGRESSO.md).
+
+## 7. Pendências com o aluno
+
+1. Nome completo do aluno na capa (`dados_capa.tex`, ainda é um marcador).
+2. Ler as entradas "% VERIFICAR" do `referencias.bib`.
+3. Confirmar a regra de escolha da configuração principal (ou fixar outra antes da nova rodada).
+4. Decidir se corrige o SEN antes da dissertação.
