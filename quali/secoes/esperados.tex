@@ -1,13 +1,13 @@
 \section{Resultados e Contribuições Esperadas}
 \label{sec:esperados}
 
-Ao final do trabalho, espera-se dispor da avaliação completa do \NomeModelo{} nos cenários binário e multiclasse, com as \NRep{} repetições previstas e as mesmas análises estatísticas apresentadas na Seção~\ref{sec:resultados}. Com esses resultados, será possível confirmar ou refutar a hipótese de que o \NomeModelo{} estima prevalências com erro menor que o dos quantificadores de referência, distinguindo o cenário binário do multiclasse. Espera-se também caracterizar as condições em que o \NomeModelo{} reduz ou aumenta o erro, em função da prevalência real, do número de classes e das características das bases, bem como quantificar o seu custo computacional em relação aos quantificadores de referência.
+Com o experimento principal concluído, o trabalho restante aprofunda as análises da Seção~\ref{sec:resultados}. Espera-se explicar em que condições o \NomeModelo{} reduz ou aumenta o erro, relacionando o ganho à prevalência real, ao número de classes, à dificuldade da base e ao desajuste entre os lotes de calibração e de teste. Também se espera avaliar o conjunto SEN com a perturbação de prevalências corrigida, verificar se o limite de resolução observado com RF e ET se confirma e medir o custo computacional do \NomeModelo{} em relação aos quantificadores de referência.
 
 As contribuições esperadas são:
 \begin{enumerate}
-\item um quantificador formulado como regressão em nível de lote sobre metacaracterísticas da distribuição de escores, treinado apenas com lotes de calibração extraídos do conjunto de treinamento e com regressores de uso corrente;
-\item uma avaliação experimental pareada em \BinBases{} bases binárias e \McBases{} multiclasse, com \NRep{} repetições, contra quantificadores clássicos e recentes, como o EMQ-BCTS, o KDEy-ML e o FM;
-\item evidências sobre quais descritores de lote e quais regressores determinam o desempenho do modelo, incluindo o papel da estimativa do EM como metacaracterística;
+\item um quantificador formulado como regressão em nível de lote sobre metacaracterísticas da distribuição de escores, treinado apenas com lotes extraídos do conjunto de treinamento e com regressores de uso corrente;
+\item uma avaliação pareada em \BinBases{} bases binárias e \McBases{} multiclasse, com \NRep{} repetições, contra quantificadores clássicos e recentes, como o EMQ-BCTS, o KDEy-ML e o FM;
+\item evidências sobre quais metacaracterísticas e quais regressores determinam o desempenho, incluindo o papel da estimativa do EM e o efeito do número de classes;
 \item código e resultados reprodutíveis, com tabelas e figuras geradas diretamente dos arquivos de resultados;
 \item ao menos um artigo científico submetido a evento ou periódico da área.
 \end{enumerate}

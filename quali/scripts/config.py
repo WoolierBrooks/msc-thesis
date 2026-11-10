@@ -25,6 +25,20 @@ BASELINES = {
 }
 
 
+def nome_base(ds):
+    """Nome curto de uma base para tabelas e figuras."""
+    import re
+    m = re.match(r"dataset_(\d+)_amazon-commerce-reviews_seed_(\d+)", ds)
+    if m:
+        return f"amazon-{m.group(1)}"
+    especiais = {"dataset_1457_amazon-commerce-reviews.csv": "amazon-1457",
+                 "!dataset_372_internet_usage.csv": "internet-usage-372",
+                 "digits.csv": "digits (CSV)", "letter.csv": "letter (CSV)"}
+    if ds in especiais:
+        return especiais[ds]
+    return ds.replace(".csv", "").replace("_", "-").lower()
+
+
 def rotulo(modelo, variante):
     """Rótulo de exibição de um método do exp_055."""
     if modelo in REGRESSORES:
@@ -55,7 +69,7 @@ CENARIOS = {
         "titulo": "binário",
     },
     "multiclasse": {
-        "csv": os.path.join(EXP, "results_multiclasse_lr.csv"),
+        "csv": os.path.join(EXP, "results_multiclasse_lr_final.csv"),   # junção servidor + local + local2
         "n_lotes": 1000,
         "n_datasets": 40,
         "n_reps": 30,

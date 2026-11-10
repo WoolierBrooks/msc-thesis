@@ -45,8 +45,10 @@ def bases_multiclasse():
     for nome, n, f, c in linhas:
         vistos[nome] = (int(n), int(f), int(c))
     v = list(vistos.values())
+    locais = [n for n in vistos if n.endswith(".csv")]
+    openml = [n for n in locais if re.match(r"!?dataset_\d+_", n)]
     return (len(v), min(x[0] for x in v), max(x[0] for x in v), min(x[1] for x in v),
-            max(x[1] for x in v), min(x[2] for x in v), max(x[2] for x in v))
+            max(x[1] for x in v), min(x[2] for x in v), max(x[2] for x in v), len(locais), len(openml))
 
 
 def milhar(x):
@@ -92,9 +94,10 @@ def main():
     nb, nmin, nmax, fmin, fmax = bases_binarias(b)
     mac.update({"BinBases": str(nb), "BinNMin": milhar(nmin), "BinNMax": milhar(nmax),
                 "BinFMin": str(fmin), "BinFMax": str(fmax)})
-    nm, nmin, nmax, fmin, fmax, cmin, cmax = bases_multiclasse()
+    nm, nmin, nmax, fmin, fmax, cmin, cmax, nloc, nopenml = bases_multiclasse()
     mac.update({"McBases": str(nm), "McNMin": milhar(nmin), "McNMax": milhar(nmax),
-                "McFMin": str(fmin), "McFMax": milhar(fmax), "McCMin": str(cmin), "McCMax": str(cmax)})
+                "McFMin": str(fmin), "McFMax": milhar(fmax), "McCMin": str(cmin), "McCMax": str(cmax),
+                "McBasesLocais": str(nloc), "McBasesOpenML": str(nopenml)})
     os.makedirs(C.TABELAS, exist_ok=True)
     with open(os.path.join(C.TABELAS, "protocolo.tex"), "w") as f:
         f.write("% gerado por scripts/protocolo.py — não editar à mão\n")

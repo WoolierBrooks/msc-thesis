@@ -1,59 +1,65 @@
 # PROGRESSO: Exame de Qualificação
 
-Instruções mestras: [INSTRUCOES.md](INSTRUCOES.md). Detalhes da Fase 0: [fase0_reconhecimento.md](fase0_reconhecimento.md).
+Instruções mestras: [INSTRUCOES.md](INSTRUCOES.md). Guia de estilo: [guia-de-escrita.md](guia-de-escrita.md).
+Detalhes da Fase 0: [fase0_reconhecimento.md](fase0_reconhecimento.md).
 
 ## Estado das fases
 
 | fase | estado | data |
 |---|---|---|
 | 0 Reconhecimento | concluída | 09/11/2026 |
-| 1 Seleção de modelos | substituída por decisão do aluno: só o exp_055 entra (ver Decisões) | 09/11/2026 |
-| 2 Experimento final | exp_055 rodando (binário quase pronto; multiclasse em andamento) | 09/11/2026 |
-| 3 Escrita | rascunho completo compilado (14 páginas); PARADA aguardando revisão | 09/11/2026 |
-| 4 Revisão como banca | não iniciada | |
+| 1 Seleção de modelos | substituída por decisão do aluno: só o exp_055 entra | 09/11/2026 |
+| 2 Experimento final | exp_055 concluído: binário 900/900, multiclasse 1200/1200 | 09/11/2026 |
+| 3 Escrita | versão final com resultados completos (14 páginas) + material suplementar (9 páginas) | 10/11/2026 |
+| 4 Revisão como banca | em andamento (subagente) | 10/11/2026 |
 
-## Decisões do aluno (09/11/2026)
+## Decisões do aluno
 
-- Um único modelo: o antigo NoSyn, renomeado. SMQ e MoSS estão fora da qualificação.
-- Só o exp_055 importa; as ablações 050–054 e suas inconsistências não entram no texto.
-- Título no formato "SIGLA: significado". Nome proposto: MRQ (Metafeature Regression Quantifier);
-  título provisório no texto: "MRQ: quantificação por regressão sobre metacaracterísticas da
-  distribuição de escores" (o aluno gostou de "Meta-quantificação: ... por regressão sobre
-  metafeatures da distribuição de scores" e do formato com a sigla). Falta confirmar a expansão.
-- Não há .bib nem modelo LaTeX: o .bib foi montado do zero, só com entradas verificadas
-  (todas marcadas "% VERIFICAR"); a formatação segue a normativa em formatacao.tex.
-- Teste estatístico a critério do Claude, com diagrama CD: Friedman + Iman-Davenport, Nemenyi
-  com diagrama CD (α = 0,05) e, como complemento (Benavoli et al., 2016), Wilcoxon + Holm de
-  cada configuração do MRQ contra o baseline de melhor rank médio.
-- O aluno compila no Overleaf; localmente o PDF é conferido com uma árvore TeX temporária.
+09/11/2026:
+- Um único modelo, o antigo NoSyn, renomeado; SMQ e MoSS fora da qualificação.
+- Só o exp_055 importa; as ablações 050–054 não entram no texto.
+- Sem .bib e sem modelo LaTeX: .bib montado do zero (todas as entradas "% VERIFICAR").
+- Teste estatístico a critério do Claude, com diagrama CD.
+
+10/11/2026:
+- Título: "MRQ: quantificação por regressão sobre metacaracterísticas da distribuição de escores".
+- MRQ = Metafeature Regression Quantifier. Orientador: Prof. Dr. Willian Zalewski. Sem coorientador.
+- Prazo da defesa: 25/07/2027 (último dia possível) → cronograma até jul/27.
+- As 16 bases multiclasse locais foram enviadas por um colega da área; ficam as 40 bases.
+- Manter os logos na capa.
+- Narrativa: quantificação → meta-aprendizado → proposta.
+- Pedidos: gráfico de rank por número mínimo de classes, boxplots, diagramas CD, análise de
+  como as metacaracterísticas variam com a prevalência, tabela por base (linhas = bases,
+  colunas = métodos), gráficos com o nome MRQ. O que não coube nas 15 páginas foi para
+  `suplementar.tex` (material suplementar, fora do limite).
+
+## Achados que o aluno precisa conhecer
+
+1. **SEN degenerado.** Em `metafeats.py` (exp_054/055), a perturbação do prior multiplica todas
+   as classes pelo mesmo fator e renormaliza, o que devolve o prior original. As 4c variações e os
+   2 resumos ficam nulos (≤ 2e-15 nas 30 bases binárias). O SEN efetivo = estimativa do EM +
+   variação entre metades do lote. O texto descreve isso; corrigir exige rodar o SEN de novo.
+2. **Reprodutibilidade entre máquinas.** O multiclasse rodou em 3 máquinas. Reexecutando no
+   servidor 2 tarefas do Windows (mhr e cmc, rep 1): 13 de 17 métodos idênticos; PWK e os 3 SEN
+   variam até 0,0009 no AE médio da tarefa (`scripts/reprodutibilidade.py`).
+3. **Número de classes.** Com k crescente, RF e ET melhoram de posição e GBR piora; os baselines
+   pioram. Os dois últimos pontos (k ≥ 46 e k ≥ 50) dependem quase só das bases amazon.
+4. **Limite de resolução de RF/ET.** No multiclasse, RF e ET erram mais que o EMQ nas bases em que
+   o EMQ já erra pouco (isolet, digits); GBR não tem esse problema.
+5. **Desajuste calibração/teste.** No binário, a vantagem do MRQ some nas bases difíceis, em que
+   as metacaracterísticas dos lotes de calibração (escores out-of-fold) e de teste divergem.
 
 ## Como regenerar
 
-`cd quali && make` (agrega o exp_055, gera macros/tabelas/figuras e compila). `make zip` gera
-`quali_overleaf.zip` na raiz do repositório. O nome do modelo fica em `scripts/config.py`
-(NOME_MODELO); o título e os dados da capa, em `dados_capa.tex`; o cronograma, em `cronograma.csv`.
-Todo número de resultado vem de `tabelas/numeros.tex` (gerado); todo número do protocolo vem de
-`tabelas/protocolo.tex` (lido do código do exp_055). As frases que dependem da direção do
-resultado (significância, qual conjunto é melhor) também são geradas.
-
-## Estado do exp_055 (09/11/2026, 03:38)
-
-- Binário: 821/900 tarefas; análise parcial com 28 bases.
-- Multiclasse: 0/1200 (começa pelas bases mais caras; estimativa de 1 a 2 dias, ou mais
-  enquanto as ablações 052.2 e 053 multiclasse disputarem a CPU).
-- Pausar as ablações foi bloqueado pela permissão do modo automático; o aluno pode rodar
-  `kill -STOP -2370202 -2370203` (retomar com `kill -CONT -2370202 -2370203`).
+`cd quali && make` (tabelas, figuras, main.pdf e suplementar.pdf). `make zip` gera
+`quali_overleaf.zip` na raiz do repositório (main.tex e suplementar.tex na raiz). Análises
+custosas sob demanda: `make features`, `make repro`. O nome do modelo fica em
+`scripts/config.py`; capa em `dados_capa.tex`; cronograma em `cronograma.csv`.
 
 ## Pendências com o aluno
 
-1. Confirmar nome/expansão do modelo (MRQ = Metafeature Regression Quantifier) e o título.
-2. Aprovar os objetivos revisados (Seção 1.1), sem a parte de SMQ.
-3. Dados da capa: nome completo, orientador (README: Willian Zalewski), coorientador, ano.
-4. Cronograma: meses até a defesa (hoje nov/26 a jun/27, a confirmar).
-5. Origem das 16 bases multiclasse locais (o texto diz "repositórios públicos como o OpenML").
-6. Bases multiclasse quase duplicadas (digits ×2, letter ×2, fashion-mnist ×3, amazon ×6):
-   manter as 40 ou fazer análise de sensibilidade sem as duplicatas?
-7. Logos na capa (extraídos da qualificação de I. Lorena): manter?
-8. Ler as entradas "% VERIFICAR" do referencias.bib.
-9. Espaçamento 1,5: o texto usa \onehalfspacing (padrão LaTeX/abnTeX2), 14 páginas. Com o
-   1,5 do Word o documento iria a 15 páginas, e o multiclasse ainda vai acrescentar conteúdo.
+1. **Nome completo do aluno** para a capa (ainda é um marcador em `dados_capa.tex`).
+2. Ler as entradas "% VERIFICAR" do `referencias.bib`.
+3. Decidir se corrige o SEN (nova rodada do exp_055 só com o SEN) antes da dissertação.
+4. Espaçamento 1,5: o texto usa \onehalfspacing (padrão LaTeX/abnTeX2) e fecha em 14 páginas;
+   com o 1,5 do Word passaria de 15.

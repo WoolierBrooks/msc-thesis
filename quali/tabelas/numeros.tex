@@ -2,61 +2,106 @@
 \newcommand{\NomeModelo}{MRQ}
 \newcommand{\NomeModeloExtenso}{Metafeature Regression Quantifier}
 \newcommand{\Alfa}{0,05}
-\newcommand{\DataAnalise}{09/11/2026}
-\newcommand{\BinTarefasLog}{821}
+\newcommand{\DataAnalise}{10/11/2026}
+\newcommand{\BinTarefasLog}{900}
 \newcommand{\BinTarefasTotal}{900}
-\newcommand{\BinStatus}{parcial}
-\newcommand{\BinN}{28}
+\newcommand{\BinStatus}{final}
+\newcommand{\BinN}{30}
 \newcommand{\BinK}{17}
-\newcommand{\BinRepsMin}{6}
+\newcommand{\BinRepsMin}{30}
 \newcommand{\BinRepsMax}{30}
-\newcommand{\BinTarefas}{811}
-\newcommand{\BinChi}{284,36}
-\newcommand{\BinChiP}{\ensuremath{4{,}4 \times 10^{-51}}}
-\newcommand{\BinFF}{46,92}
-\newcommand{\BinFFP}{\ensuremath{7{,}0 \times 10^{-84}}}
-\newcommand{\BinCD}{4,67}
+\newcommand{\BinTarefas}{900}
+\newcommand{\BinChi}{310,74}
+\newcommand{\BinChiP}{\ensuremath{1{,}5 \times 10^{-56}}}
+\newcommand{\BinFF}{53,24}
+\newcommand{\BinFFP}{\ensuremath{3{,}7 \times 10^{-94}}}
+\newcommand{\BinCD}{4,51}
 \newcommand{\BinQalfa}{3,458}
-\newcommand{\BinMelhorBase}{EMQ}
-\newcommand{\BinMelhorBaseRank}{7,43}
-\newcommand{\BinMelhorBaseAE}{0,0419}
+\newcommand{\BinMelhorBase}{EMQ-BCTS}
+\newcommand{\BinMelhorBaseRank}{7,50}
+\newcommand{\BinMelhorBaseAE}{0,0457}
 \newcommand{\BinMelhorProp}{MRQ-SEN (RF)}
-\newcommand{\BinMelhorPropRank}{3,79}
-\newcommand{\BinMelhorPropAE}{0,0380}
-\newcommand{\BinDifRank}{3,64}
+\newcommand{\BinMelhorPropRank}{3,63}
+\newcommand{\BinMelhorPropAE}{0,0407}
+\newcommand{\BinDifRank}{3,87}
 \newcommand{\BinNSigNemenyi}{6}
-\newcommand{\BinMelhorPropVit}{17}
+\newcommand{\BinMelhorPropVit}{19}
 \newcommand{\BinMelhorPropDer}{11}
-\newcommand{\BinMelhorPropPHolm}{0,174}
-\newcommand{\BinNPropSigHolm}{0}
-\newcommand{\BinRankMom}{9,82}
-\newcommand{\BinRankSen}{4,68}
-\newcommand{\BinRankEmq}{5,04}
-\newcommand{\BinRankRf}{6,20}
-\newcommand{\BinRankEt}{7,46}
-\newcommand{\BinRankGbr}{5,87}
+\newcommand{\BinMelhorPropPHolm}{0,0496}
+\newcommand{\BinNPropSigHolm}{2}
+\newcommand{\BinRankMom}{9,86}
+\newcommand{\BinRankSen}{4,53}
+\newcommand{\BinRankEmq}{5,00}
+\newcommand{\BinRankRf}{6,16}
+\newcommand{\BinRankEt}{7,39}
+\newcommand{\BinRankGbr}{5,84}
 \newcommand{\BinFraseVariantes}{a ordem, do melhor para o pior rank médio, foi SEN, EMQ e MOM}
 \newcommand{\BinFraseRegressores}{a ordem foi GBR, RF e ET}
 \newcommand{\BinFraseEM}{os dois conjuntos que contêm a estimativa do EM superaram, em rank médio, o conjunto baseado apenas nos momentos dos escores}
 \newcommand{\BinFraseFriedman}{rejeitou a hipótese de desempenho equivalente entre os 17 métodos}
-\newcommand{\BinNPropMelhorSig}{0}
+\newcommand{\BinNPropMelhorSig}{2}
 \newcommand{\BinNPropPiorSig}{0}
 \newcommand{\BinNProp}{9}
 \newcommand{\BinEMMelhor}{sim}
 \newcommand{\BinDescritoresPesamMais}{sim}
-\newcommand{\BinAmpVar}{5,14}
-\newcommand{\BinAmpReg}{1,60}
-\newcommand{\BinFraseConclusao}{embora o MRQ ocupe as primeiras posições em rank médio, a vantagem sobre o melhor quantificador de referência não é estatisticamente significativa}
-\newcommand{\BinFraseNemenyi}{a diferença de rank médio entre eles (3,64) é menor que a diferença crítica (4,67), de modo que o teste de Nemenyi não os distingue}
-\newcommand{\BinFraseWilcoxon}{MRQ-SEN (RF) obteve AE menor que EMQ em 17 das 28 bases e maior em 11; o teste de Wilcoxon, com correção de Holm, não indica diferença significativa (p ajustado = 0,174)}
-\newcommand{\BinAEExtProp}{0,0280}
-\newcommand{\BinAEExtBase}{0,0366}
+\newcommand{\BinAmpVar}{5,32}
+\newcommand{\BinAmpReg}{1,54}
+\newcommand{\BinFraseConclusao}{o MRQ apresenta, em 2 de suas 9 configurações, AE significativamente menor que o do melhor quantificador de referência}
+\newcommand{\BinFraseNemenyi}{a diferença de rank médio entre eles (3,87) é menor que a diferença crítica (4,51), de modo que o teste de Nemenyi não os distingue}
+\newcommand{\BinFraseLimite}{ Esse p ajustado está muito próximo de $\alpha$, e a conclusão para essa configuração depende da correção para comparações múltiplas adotada.}
+\newcommand{\BinFraseWilcoxon}{MRQ-SEN (RF) obteve AE menor que EMQ-BCTS em 19 das 30 bases e maior em 11; o teste de Wilcoxon, com correção de Holm, indica diferença significativa (p ajustado = 0,0496)}
+\newcommand{\BinAEExtProp}{0,0299}
+\newcommand{\BinAEExtBase}{0,0355}
 \newcommand{\BinRelExt}{menor}
-\newcommand{\BinDifExt}{23,7\% menor}
-\newcommand{\BinAEMeioProp}{0,0435}
-\newcommand{\BinAEMeioBase}{0,0439}
+\newcommand{\BinDifExt}{15,7\% menor}
+\newcommand{\BinAEMeioProp}{0,0466}
+\newcommand{\BinAEMeioBase}{0,0505}
 \newcommand{\BinRelMeio}{menor}
-\newcommand{\BinDifMeio}{1,0\% menor}
-\newcommand{\McTarefasLog}{0}
+\newcommand{\BinDifMeio}{7,7\% menor}
+\newcommand{\McTarefasLog}{368}
 \newcommand{\McTarefasTotal}{1200}
-\newcommand{\McStatus}{sem resultados}
+\newcommand{\McStatus}{final}
+\newcommand{\McN}{40}
+\newcommand{\McK}{17}
+\newcommand{\McRepsMin}{30}
+\newcommand{\McRepsMax}{30}
+\newcommand{\McTarefas}{1200}
+\newcommand{\McChi}{184,22}
+\newcommand{\McChiP}{\ensuremath{1{,}2 \times 10^{-30}}}
+\newcommand{\McFF}{15,76}
+\newcommand{\McFFP}{\ensuremath{1{,}1 \times 10^{-36}}}
+\newcommand{\McCD}{3,91}
+\newcommand{\McQalfa}{3,458}
+\newcommand{\McMelhorBase}{EMQ}
+\newcommand{\McMelhorBaseRank}{7,58}
+\newcommand{\McMelhorBaseAE}{0,0336}
+\newcommand{\McMelhorProp}{MRQ-EMQ (GBR)}
+\newcommand{\McMelhorPropRank}{5,33}
+\newcommand{\McMelhorPropAE}{0,0277}
+\newcommand{\McDifRank}{2,25}
+\newcommand{\McNSigNemenyi}{5}
+\newcommand{\McMelhorPropVit}{30}
+\newcommand{\McMelhorPropDer}{10}
+\newcommand{\McMelhorPropPHolm}{\ensuremath{1{,}2 \times 10^{-5}}}
+\newcommand{\McNPropSigHolm}{2}
+\newcommand{\McRankMom}{8,33}
+\newcommand{\McRankSen}{7,42}
+\newcommand{\McRankEmq}{6,73}
+\newcommand{\McRankRf}{9,62}
+\newcommand{\McRankEt}{6,92}
+\newcommand{\McRankGbr}{5,93}
+\newcommand{\McFraseVariantes}{a ordem, do melhor para o pior rank médio, foi EMQ, SEN e MOM}
+\newcommand{\McFraseRegressores}{a ordem foi GBR, ET e RF}
+\newcommand{\McFraseEM}{os dois conjuntos que contêm a estimativa do EM superaram, em rank médio, o conjunto baseado apenas nos momentos dos escores}
+\newcommand{\McFraseFriedman}{rejeitou a hipótese de desempenho equivalente entre os 17 métodos}
+\newcommand{\McNPropMelhorSig}{2}
+\newcommand{\McNPropPiorSig}{0}
+\newcommand{\McNProp}{9}
+\newcommand{\McEMMelhor}{sim}
+\newcommand{\McDescritoresPesamMais}{nao}
+\newcommand{\McAmpVar}{1,61}
+\newcommand{\McAmpReg}{3,69}
+\newcommand{\McFraseConclusao}{o MRQ apresenta, em 2 de suas 9 configurações, AE significativamente menor que o do melhor quantificador de referência}
+\newcommand{\McFraseNemenyi}{a diferença de rank médio entre eles (2,25) é menor que a diferença crítica (3,91), de modo que o teste de Nemenyi não os distingue}
+\newcommand{\McFraseLimite}{}
+\newcommand{\McFraseWilcoxon}{MRQ-EMQ (GBR) obteve AE menor que EMQ em 30 das 40 bases e maior em 10; o teste de Wilcoxon, com correção de Holm, indica diferença significativa (p ajustado = \ensuremath{1{,}2 \times 10^{-5}})}

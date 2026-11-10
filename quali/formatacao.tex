@@ -59,6 +59,13 @@
 \setlength{\intextsep}{12pt}
 \setlength{\textfloatsep}{12pt}
 \setlength{\floatsep}{12pt}
+% figuras altas podem dividir a página com texto (evita páginas só de figura)
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
 \renewcommand{\arraystretch}{1.1}
 
 % ---------------- citações: harvard + dcu (padrão do modelo do PGEEC) ----------------
@@ -67,6 +74,11 @@
 \citationstyle{dcu}
 \renewcommand{\harvardand}{e}
 \renewcommand{\harvardurl}[1]{Dispon\'{\i}vel em: \url{#1}.}
+% referências: espaçamento simples e 6 pt entre uma referência e a seguinte
+% (o mesmo espaço depois de parágrafo da normativa)
+\makeatletter
+\renewcommand{\@openbib@code}{\setlength{\itemsep}{0pt}\setlength{\parsep}{6pt}}
+\makeatother
 \newcommand{\referencias}{%
   \begin{singlespace}
   \bibliographystyle{dcu}

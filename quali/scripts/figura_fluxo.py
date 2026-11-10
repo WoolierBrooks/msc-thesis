@@ -31,16 +31,16 @@ def seta(ax, x0, y0, x1, y1):
 
 
 def main():
-    fig = plt.figure(figsize=(6.3, 2.55))
+    fig = plt.figure(figsize=(6.3, 2.3))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 6.3)
-    ax.set_ylim(0, 2.55)
+    ax.set_ylim(0, 2.3)
     ax.axis("off")
     w, h, gap = 1.06, 0.62, 0.2
     xs = [0.05 + i * (w + gap) for i in range(5)]
-    y1, y2 = 1.6, 0.32
-    ax.text(0.05, 2.38, "(a) Treinamento", fontsize=8.5, style="italic")
-    ax.text(0.05, 1.1, "(b) Aplicação a um lote de teste", fontsize=8.5, style="italic")
+    y1, y2 = 1.42, 0.22
+    ax.text(0.05, 2.15, "(a) Treinamento", fontsize=8.5, style="italic")
+    ax.text(0.05, 0.95, "(b) Aplicação a um lote de teste", fontsize=8.5, style="italic")
     topo = ["Conjunto de\ntreinamento $D$",
             "Escores\n$\\mathit{out\\text{-}of\\text{-}fold}$\n(validação cruzada)",
             "Lotes de calibração\n$S_b$ com prevalência\nconhecida $\\mathbf{p}_b$",

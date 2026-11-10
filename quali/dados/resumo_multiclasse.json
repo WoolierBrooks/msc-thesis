@@ -1,0 +1,219 @@
+{
+ "cenario": "multiclasse",
+ "final": true,
+ "n_datasets": 40,
+ "reps_min": 30,
+ "reps_max": 30,
+ "n_tarefas": 1200,
+ "metodos": [
+  "ACC",
+  "CC",
+  "EMQ",
+  "EMQ-BCTS",
+  "FM",
+  "KDEy-ML",
+  "MRQ-EMQ (ET)",
+  "MRQ-EMQ (GBR)",
+  "MRQ-EMQ (RF)",
+  "MRQ-MOM (ET)",
+  "MRQ-MOM (GBR)",
+  "MRQ-MOM (RF)",
+  "MRQ-SEN (ET)",
+  "MRQ-SEN (GBR)",
+  "MRQ-SEN (RF)",
+  "PCC",
+  "PWK"
+ ],
+ "ae_medio": {
+  "ACC": 0.05771004828409425,
+  "CC": 0.06591655784137478,
+  "EMQ": 0.03364674353390813,
+  "EMQ-BCTS": 0.03460251983587938,
+  "FM": 0.09052405899710379,
+  "KDEy-ML": 0.04387551198546461,
+  "MRQ-EMQ (ET)": 0.030646293372287636,
+  "MRQ-EMQ (GBR)": 0.027725203125129043,
+  "MRQ-EMQ (RF)": 0.03267683671094415,
+  "MRQ-MOM (ET)": 0.03132921823850745,
+  "MRQ-MOM (GBR)": 0.02840777099122165,
+  "MRQ-MOM (RF)": 0.033589011811288746,
+  "MRQ-SEN (ET)": 0.031056226229833377,
+  "MRQ-SEN (GBR)": 0.027603947261904776,
+  "MRQ-SEN (RF)": 0.033296878872594235,
+  "PCC": 0.06180608989973285,
+  "PWK": 0.04372935671678615
+ },
+ "rank_medio": {
+  "ACC": 12.4125,
+  "CC": 11.7125,
+  "EMQ": 7.575,
+  "EMQ-BCTS": 7.9,
+  "FM": 15.225,
+  "KDEy-ML": 8.75,
+  "MRQ-EMQ (ET)": 6.175,
+  "MRQ-EMQ (GBR)": 5.325,
+  "MRQ-EMQ (RF)": 8.675,
+  "MRQ-MOM (ET)": 7.775,
+  "MRQ-MOM (GBR)": 6.925,
+  "MRQ-MOM (RF)": 10.3,
+  "MRQ-SEN (ET)": 6.825,
+  "MRQ-SEN (GBR)": 5.55,
+  "MRQ-SEN (RF)": 9.9,
+  "PCC": 11.975,
+  "PWK": 10.0
+ },
+ "melhor_baseline": "EMQ",
+ "melhor_proposto": "MRQ-EMQ (GBR)",
+ "grupos_nemenyi": [
+  [
+   "MRQ-EMQ (GBR)",
+   "MRQ-SEN (GBR)",
+   "MRQ-EMQ (ET)",
+   "MRQ-SEN (ET)",
+   "MRQ-MOM (GBR)",
+   "EMQ",
+   "MRQ-MOM (ET)",
+   "EMQ-BCTS",
+   "MRQ-EMQ (RF)",
+   "KDEy-ML"
+  ],
+  [
+   "MRQ-EMQ (ET)",
+   "MRQ-SEN (ET)",
+   "MRQ-MOM (GBR)",
+   "EMQ",
+   "MRQ-MOM (ET)",
+   "EMQ-BCTS",
+   "MRQ-EMQ (RF)",
+   "KDEy-ML",
+   "MRQ-SEN (RF)",
+   "PWK"
+  ],
+  [
+   "MRQ-SEN (ET)",
+   "MRQ-MOM (GBR)",
+   "EMQ",
+   "MRQ-MOM (ET)",
+   "EMQ-BCTS",
+   "MRQ-EMQ (RF)",
+   "KDEy-ML",
+   "MRQ-SEN (RF)",
+   "PWK",
+   "MRQ-MOM (RF)"
+  ],
+  [
+   "EMQ-BCTS",
+   "MRQ-EMQ (RF)",
+   "KDEy-ML",
+   "MRQ-SEN (RF)",
+   "PWK",
+   "MRQ-MOM (RF)",
+   "CC"
+  ],
+  [
+   "MRQ-EMQ (RF)",
+   "KDEy-ML",
+   "MRQ-SEN (RF)",
+   "PWK",
+   "MRQ-MOM (RF)",
+   "CC",
+   "PCC",
+   "ACC"
+  ],
+  [
+   "CC",
+   "PCC",
+   "ACC",
+   "FM"
+  ]
+ ],
+ "baselines_piores_que_melhor_proposto_nemenyi": [
+  "ACC",
+  "CC",
+  "FM",
+  "PCC",
+  "PWK"
+ ],
+ "wilcoxon_vs_melhor_baseline": [
+  {
+   "metodo": "MRQ-EMQ (ET)",
+   "vitorias": 20,
+   "empates": 0,
+   "derrotas": 20,
+   "p": 0.7446043581785489,
+   "p_holm": 1.0
+  },
+  {
+   "metodo": "MRQ-EMQ (GBR)",
+   "vitorias": 30,
+   "empates": 0,
+   "derrotas": 10,
+   "p": 1.278353011002764e-06,
+   "p_holm": 1.1505177099024877e-05
+  },
+  {
+   "metodo": "MRQ-EMQ (RF)",
+   "vitorias": 20,
+   "empates": 0,
+   "derrotas": 20,
+   "p": 0.7046876743079338,
+   "p_holm": 1.0
+  },
+  {
+   "metodo": "MRQ-MOM (ET)",
+   "vitorias": 18,
+   "empates": 0,
+   "derrotas": 22,
+   "p": 0.5626676823321759,
+   "p_holm": 1.0
+  },
+  {
+   "metodo": "MRQ-MOM (GBR)",
+   "vitorias": 24,
+   "empates": 0,
+   "derrotas": 16,
+   "p": 0.01650634321049438,
+   "p_holm": 0.11554440247346065
+  },
+  {
+   "metodo": "MRQ-MOM (RF)",
+   "vitorias": 16,
+   "empates": 0,
+   "derrotas": 24,
+   "p": 0.21131373006210197,
+   "p_holm": 1.0
+  },
+  {
+   "metodo": "MRQ-SEN (ET)",
+   "vitorias": 22,
+   "empates": 0,
+   "derrotas": 18,
+   "p": 0.9628961195248849,
+   "p_holm": 1.0
+  },
+  {
+   "metodo": "MRQ-SEN (GBR)",
+   "vitorias": 30,
+   "empates": 0,
+   "derrotas": 10,
+   "p": 3.8077105273259804e-06,
+   "p_holm": 3.0461684218607843e-05
+  },
+  {
+   "metodo": "MRQ-SEN (RF)",
+   "vitorias": 20,
+   "empates": 0,
+   "derrotas": 20,
+   "p": 0.599208943085614,
+   "p_holm": 1.0
+  }
+ ],
+ "N": 40,
+ "k": 17,
+ "chi2": 184.21715686274538,
+ "p_chi2": 1.2004392291515656e-30,
+ "FF": 15.762921368857967,
+ "p_FF": 1.091975030592415e-36,
+ "q_alfa": 3.4584247073473247,
+ "CD": 3.9051113117167087
+}

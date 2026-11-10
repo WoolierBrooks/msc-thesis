@@ -46,8 +46,10 @@ def num(x, nd=4):
 
 def pval(p):
     """p-valor em modo texto: 0,0123 ou 1,2 × 10^{-5}."""
-    if p >= 1e-3:
-        return num(p, 3 if p >= 0.01 else 4)
+    if p >= 0.1:
+        return num(p, 3)
+    if p >= 1e-3:                       # 4 casas: 0,0496 não pode virar "0,050"
+        return num(p, 4)
     m, e = f"{p:.1e}".split("e")
     return f"\\ensuremath{{{m.replace('.', '{,}')} \\times 10^{{{int(e)}}}}}"
 
@@ -128,7 +130,7 @@ def diagrama_cd(ranks, cd, path, propostos=()):
     escala = larg - 2 * esp
     pos = lambda x: esp + escala * (x - 1) / (k - 1)
     n_esq = (k + 1) // 2
-    passo = 0.17
+    passo = 0.145
     gs = grupos_nemenyi(r, cd)
     y_cd = 0.3                                             # barra da CD
     y_eixo = y_cd + 0.38
@@ -193,7 +195,7 @@ def figura_prevalencia(nome, metodos_sel, path):
     d = d[d["metodo"].isin(metodos_sel)]
     g = d.groupby(["metodo", "dataset", "prev"])[["sum", "count"]].sum()
     g = (g["sum"] / g["count"]).groupby(["metodo", "prev"]).mean().unstack(0)
-    fig, ax = plt.subplots(figsize=(6.3, 2.8))
+    fig, ax = plt.subplots(figsize=(6.3, 2.35))
     estilos = ["-", "--", "-.", ":", (0, (5, 1)), (0, (3, 1, 1, 1))]
     marcas = ["o", "s", "^", "D", "v", "x"]
     for n, m in enumerate(metodos_sel):
@@ -356,6 +358,10 @@ def analisar(nome, macros, prefixo):
                                      f"diferença crítica ({num(st['CD'], 2)}), o que caracteriza diferença "
                                      f"significativa pelo teste de Nemenyi")
     sig = wl["p_holm"] < C.ALFA
+    perto = abs(wl["p_holm"] - C.ALFA) < 0.01
+    macros[f"{P}FraseLimite"] = (
+        " Esse p ajustado está muito próximo de $\\alpha$, e a conclusão para essa configuração depende "
+        "da correção para comparações múltiplas adotada." if perto else "")
     macros[f"{P}FraseWilcoxon"] = (
         f"{melhor_prop} obteve AE menor que {melhor_base} em {int(wl['vitorias'])} das {len(M)} bases e maior em "
         f"{int(wl['derrotas'])}; o teste de Wilcoxon, com correção de Holm, "
