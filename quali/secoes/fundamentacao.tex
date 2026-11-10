@@ -1,4 +1,4 @@
-\section{Fundamentação Teórica}
+\section{Fundamentação teórica}
 \label{sec:fundamentacao}
 
 \subsection{Quantificação sob mudança na probabilidade a priori}
@@ -43,7 +43,7 @@ s^{(t)}_j(\mathbf{x}) = \frac{\big(\hat{p}^{(t)}_j/\pi_j\big)\, s_j(\mathbf{x})}
 \end{equation}
 O ACC e o EM são estimadores consistentes no sentido de Fisher sob mudança na probabilidade a priori \cite{tasche2017}. Como o EM supõe escores calibrados, \citeasnoun{alexandari2020} o combinaram a uma calibração com correção de viés (BCTS, \textit{bias-corrected temperature scaling}); aqui, essa combinação é chamada de EMQ-BCTS.
 
-Os métodos de correspondência de distribuições descrevem os escores do lote como uma mistura das distribuições de cada classe, estimadas no treinamento, e escolhem as proporções da mistura que minimizam uma dissimilaridade. O HDy usa histogramas e a distância de Hellinger \cite{gonzalezcastro2013}; o DyS (\textit{Distribution y-Similarity}) generaliza essa família e compara dissimilaridades e números de intervalos \cite{maletzke2019}; o KDEy-ML troca os histogramas por densidades multivariadas estimadas por núcleos e obtém as proporções por máxima verossimilhança \cite{moreo2025}. Também são usados como referência o método de Friedman (FM), que esteve entre os melhores nos cenários binário e multiclasse da comparação de \citeasnoun{schumacher2025}, e o PWK, baseado em um classificador de $k$ vizinhos mais próximos ponderados \cite{barranquero2013}.
+Os métodos de correspondência de distribuições descrevem os escores do lote como uma mistura das distribuições de cada classe, estimadas no treinamento, e escolhem as proporções da mistura que minimizam uma dissimilaridade. O HDy usa histogramas e a distância de Hellinger \cite{gonzalezcastro2013}; o DyS (\textit{Distribution y-Similarity}) generaliza essa família, e o trabalho que o propôs comparou dissimilaridades e números de intervalos \cite{maletzke2019}; o KDEy-ML troca os histogramas por densidades multivariadas estimadas por núcleos e obtém as proporções por máxima verossimilhança \cite{moreo2025}. Também são usados como referência o método de Friedman (FM), que esteve entre os melhores nos cenários binário e multiclasse da comparação de \citeasnoun{schumacher2025}, e o PWK, baseado em um classificador de $k$ vizinhos mais próximos ponderados \cite{barranquero2013}.
 
 \subsection{Meta-aprendizado e aprendizado a partir de lotes}
 

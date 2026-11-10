@@ -1,9 +1,9 @@
-\section{Materiais e Métodos}
+\section{Materiais e métodos}
 \label{sec:metodos}
 
 \subsection{O modelo proposto}
 
-O \NomeModelo{} estima a prevalência de um lote em duas etapas (Figura~\ref{fig:fluxo}). No treinamento, um classificador gera escores para os exemplos de $D$, lotes de calibração com prevalência conhecida são amostrados de $D$, cada lote é descrito por um vetor de metacaracterísticas e um regressor multissaída aprende a associar esses vetores às prevalências. Na aplicação, o lote de teste passa pela mesma descrição, e a saída do regressor é projetada no simplex.
+O \NomeModelo{} estima a prevalência de um lote em duas etapas (Figura~\ref{fig:fluxo}). No treinamento, um classificador gera escores para os exemplos de $D$, lotes de calibração com prevalência conhecida são amostrados de $D$, cada lote é descrito por um vetor de metacaracterísticas e um regressor multissaída aprende a associar esses vetores às prevalências. Na aplicação, o lote de teste passa pela mesma descrição, e a saída do regressor é cortada em $[0,1]$ e normalizada.
 
 \begin{figure}[htbp]
 \centering
@@ -34,7 +34,7 @@ O cenário binário usa \BinBases{} bases do repositório UCI disponibilizadas p
 
 Cada base é avaliada em \NRep{} repetições. Na repetição $r$, a base é dividida de forma estratificada em treinamento (\PropTreino\%) e teste (\PropTeste\%), com semente $\Semente+r$, e os atributos são padronizados com as estatísticas do treinamento. A regressão logística (LR, \textit{logistic regression}), com até \MaxIterLR{} iterações, é o classificador base de todos os métodos, à exceção do PWK, que usa seu próprio classificador; assim, as diferenças observadas vêm do método de quantificação. Os escores \textit{out-of-fold} usam $k=\min(\KFolds, m_{\min})$ partições no binário, em que $m_{\min}$ é o número de exemplos da classe minoritária, e $k=\KFolds$ no multiclasse.
 
-Os lotes de teste são extraídos da partição de teste e são os mesmos para todos os métodos, o que torna a comparação pareada. No binário, segue-se o protocolo de prevalência artificial (APP, \textit{artificial prevalence protocol}) \cite{esuli2023}: \NPrevAPP{} prevalências da classe positiva, de 0 a 1 em passos de \PassoAPP, com \RepPorPontoBin{} lotes cada, num total de \NLotesBin{} lotes de \TamLote{} exemplos. No multiclasse, os \NLotesTesteMc{} lotes têm vetores de prevalência sorteados uniformemente no simplex (UPP, \textit{uniform prevalence protocol}), como implementado na biblioteca mlquantify \cite{mlquantify}. Os lotes de calibração do \NomeModelo{} seguem os mesmos protocolos sobre o conjunto de treinamento: \NLotesBin{} no binário e \NLotesCalMc{} no multiclasse.
+Os lotes de teste são extraídos da partição de teste e são os mesmos para todos os métodos, o que torna a comparação pareada. No binário, segue-se o protocolo de prevalência artificial (APP, \textit{artificial prevalence protocol}) \cite{esuli2023}: \NPrevAPP{} prevalências da classe positiva, de 0 a 1 em passos de \PassoAPP, com \RepPorPontoBin{} lotes cada, num total de \NLotesBin{} lotes de \TamLote{} exemplos. No multiclasse, os \NLotesTesteMc{} lotes têm vetores de prevalência sorteados uniformemente no simplex (UPP, \textit{uniform prevalence protocol}), como implementado na biblioteca mlquantify \cite{mlquantify}. No exp\_055, os lotes de calibração do \NomeModelo{} seguiram os mesmos protocolos sobre o conjunto de treinamento, com \NLotesBin{} lotes no binário e \NLotesCalMc{} no multiclasse; a Seção~\ref{sec:vazamento} mostra que isso fez as prevalências da calibração coincidirem com as do teste e descreve a correção.
 
 Os quantificadores de referência são, no binário, CC, PCC, ACC, PACC, EMQ, EMQ-BCTS, DyS e KDEy-ML, do QuaPy; no multiclasse, CC, PCC, ACC, FM, KDEy-ML (largura de banda \LarguraKDE) e PWK (\VizinhosPWK{} vizinhos), da mlquantify, além de EMQ e EMQ-BCTS, do QuaPy. Os métodos que dependem de estimativas do comportamento do classificador, como ACC, PACC e EMQ-BCTS, as obtêm por validação cruzada no treinamento.
 

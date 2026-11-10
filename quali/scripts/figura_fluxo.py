@@ -50,7 +50,7 @@ def main():
              "Escores do\nclassificador\ntreinado em $D$",
              "Metacaracterísticas\n$\\phi(S)$",
              "Predição\n$f(\\phi(S))$",
-             "Projeção no\nsimplex: $\\hat{\\mathbf{p}}(S)$"]
+             "Corte e\nnormalização:\n$\\hat{\\mathbf{p}}(S)$"]
     for i, t in enumerate(topo):
         caixa(ax, xs[i], y1, w, h, t, destaque=i >= 3)
         if i:

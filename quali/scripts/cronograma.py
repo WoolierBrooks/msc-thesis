@@ -20,7 +20,8 @@ def main():
         f.write("Atividade & " + " & ".join(m.capitalize() for m in meses) + " \\\\\n\\midrule\n")
         for i, row in d.iterrows():
             marcas = ["X" if int(row[m]) else "" for m in meses]
-            f.write(f"{i + 1}. {row['atividade']} & " + " & ".join(marcas) + " \\\\\n")
+            ativ = str(row['atividade']).replace("_", "\\_")
+            f.write(f"{i + 1}. {ativ} & " + " & ".join(marcas) + " \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
 
 

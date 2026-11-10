@@ -63,7 +63,7 @@ def curvas_por_classes(R, info, cols):
 def eixo_classes(ax, ks, n, rotulo_y=True, inverter=True):
     x = np.arange(len(ks))
     ax.set_xticks(x)
-    ax.set_xticklabels([f"$\\geq${k}" for k in ks], fontsize=7.5)
+    ax.set_xticklabels([f"$\\geq${k}" for k in ks], fontsize=8.5)
     ax.set_xlabel("Número mínimo de classes $k$ das bases consideradas")
     if rotulo_y:
         ax.set_ylabel("Rank médio (1 = melhor)")
@@ -74,8 +74,8 @@ def eixo_classes(ax, ks, n, rotulo_y=True, inverter=True):
     top = ax.twiny()
     top.set_xlim(ax.get_xlim())
     top.set_xticks(x)
-    top.set_xticklabels([str(v) for v in n.values], fontsize=7)
-    top.set_xlabel("Número de bases", fontsize=8)
+    top.set_xticklabels([str(v) for v in n.values], fontsize=8)
+    top.set_xlabel("Número de bases", fontsize=8.5)
     return x
 
 
@@ -97,7 +97,7 @@ def figura_por_classes(R, info, macros):
             ax.plot(x, T[c], marker=marcas[i % 7], ms=3, lw=1, ls="--", color="0.45", label=c,
                     alpha=0.9, markerfacecolor="white")
     eixo_classes(ax, ks, n)
-    ax.legend(ncol=4, fontsize=7.5, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2))
+    ax.legend(ncol=4, fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22))
     fig.tight_layout()
     fig.savefig(os.path.join(C.FIGURAS, "rank_por_classes.pdf"))
     plt.close(fig)
@@ -184,12 +184,13 @@ def figura_dificuldade(Ms, macros):
     fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.8), sharey=True)
     for ax, (nome, M) in zip(axs, Ms.items()):
         ref = M["EMQ"]
+        dific = M["PCC"]                     # dificuldade medida por outro método (sem viés de denominador)
         for suf, mk in (("RF", "^"), ("ET", "o"), ("GBR", "s")):
             col = f"{C.NOME_MODELO}-EMQ ({suf})"
             razao = M[col] / ref
-            ax.scatter(ref, razao, s=12, marker=mk, color=AZUIS[suf], label=col, alpha=0.85,
+            ax.scatter(dific, razao, s=12, marker=mk, color=AZUIS[suf], label=col, alpha=0.85,
                        edgecolors="none")
-            rho = spearmanr(ref, razao).statistic
+            rho = spearmanr(dific, razao).statistic
             P = "Bin" if nome == "binario" else "Mc"
             macros[f"{P}RhoDif{suf.capitalize()}"] = A.num(rho, 2)
         if nome == "multiclasse":
@@ -207,7 +208,7 @@ def figura_dificuldade(Ms, macros):
         ax.axhline(1, color="0.3", lw=0.8, ls="--")
         ax.set_xscale("log")
         ax.set_yscale("log")
-        ax.set_xlabel("AE médio do EMQ na base")
+        ax.set_xlabel("AE médio do PCC na base")
         ax.set_title(f"({'a' if nome == 'binario' else 'b'}) {C.CENARIOS[nome]['titulo'].capitalize()}",
                      fontsize=9)
         ax.grid(alpha=0.3, lw=0.4, which="both")
@@ -266,6 +267,37 @@ def tabela_wilcoxon(nome):
     return r["melhor_baseline"]
 
 
+# ------------------------------------------------------------------
+# sensibilidade: multiclasse sem as bases quase duplicadas
+# ------------------------------------------------------------------
+
+DUPLICADAS = ["digits.csv", "letter.csv", "fashion-mnist_train.csv", "fashion-mnist_test.csv"]
+
+
+def sensibilidade_duplicatas(M, macros):
+    import re
+    from scipy.stats import wilcoxon
+    fora = [d for d in M.index if d in DUPLICADAS or re.match(r"dataset_4447[89]|dataset_4448[0-2]", d)]
+    M2 = M.drop(index=fora)
+    rm, _, st = A.friedman(M2)
+    props = [m for m in M2.columns if eh_mrq(m)]
+    refs = [m for m in M2.columns if not eh_mrq(m)]
+    mb = rm[refs].idxmin()
+    linhas = []
+    for m in props:
+        w = wilcoxon(M2[m], M2[mb])
+        linhas.append((m, w.pvalue, float(np.median(M2[m] - M2[mb]))))
+    ph = A.holm([x[1] for x in linhas])
+    sig_melhor = sum(1 for (m, p, d), q in zip(linhas, ph) if q < C.ALFA and d < 0)
+    alvo = f"{C.NOME_MODELO}-EMQ (GBR)"
+    q_alvo = [q for (m, _, _), q in zip(linhas, ph) if m == alvo][0]
+    macros.update({"McDedupN": str(len(M2)), "McDedupFora": str(len(fora)),
+                   "McDedupMelhorProp": rm[props].idxmin(), "McDedupMelhorPropRank": A.num(rm[props].min(), 2),
+                   "McDedupMelhorBase": mb, "McDedupMelhorBaseRank": A.num(rm[mb], 2),
+                   "McDedupNSigMelhor": str(sig_melhor), "McDedupGbrPHolm": A.pval(q_alvo),
+                   "McDedupCD": A.num(st["CD"], 2)})
+
+
 def main():
     macros = {}
     Ms, Rs = {}, {}
@@ -275,6 +307,7 @@ def main():
     figura_por_classes(Rs["multiclasse"], info, macros)
     figura_boxplots(Rs)
     figura_dificuldade(Ms, macros)
+    sensibilidade_duplicatas(Ms["multiclasse"], macros)
     for nome in ("binario", "multiclasse"):
         tabela_por_base(nome, Ms[nome], Rs[nome])
         macros[("Bin" if nome == "binario" else "Mc") + "WilcoxonRef"] = tabela_wilcoxon(nome)

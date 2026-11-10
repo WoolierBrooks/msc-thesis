@@ -43,6 +43,8 @@
 
 % ---------------- matemática, tabelas, figuras ----------------
 \usepackage{amsmath}                           % equações numeradas à direita, (1)
+\usepackage{icomma}                            % vírgula decimal sem espaço em modo matemático
+\usepackage{placeins}                          % \FloatBarrier antes das referências
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
@@ -72,6 +74,7 @@
 % \cite{chave} -> (Autor, ano)   \citeasnoun{chave} -> Autor (ano)
 \usepackage{harvard}
 \citationstyle{dcu}
+\citationmode{abbr}                             % "et al." já na primeira citação
 \renewcommand{\harvardand}{e}
 \renewcommand{\harvardurl}[1]{Dispon\'{\i}vel em: \url{#1}.}
 % referências: espaçamento simples e 6 pt entre uma referência e a seguinte
@@ -80,6 +83,7 @@
 \renewcommand{\@openbib@code}{\setlength{\itemsep}{0pt}\setlength{\parsep}{6pt}}
 \makeatother
 \newcommand{\referencias}{%
+  \FloatBarrier
   \begin{singlespace}
   \bibliographystyle{dcu}
   \bibliography{referencias}
