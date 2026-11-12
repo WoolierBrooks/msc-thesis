@@ -208,7 +208,7 @@ def figura_por_classes(Mp, Ma, principal, ref, info, macros):
 
 
 def boxplots(Ms, arq, destaque=()):
-    fig, axs = plt.subplots(1, 2, figsize=(6.3, 3.15 if destaque else 2.85))
+    fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.9 if destaque else 2.6))
     for ax, (nome, M) in zip(axs, Ms.items()):
         R = M.rank(axis=1)
         # ordem pelo rank médio (a estatística da Tabela 1 e do diagrama CD); a mediana desempata
@@ -248,10 +248,9 @@ def frase_mediana(M, principal, ref, P, macros):
     k = M.shape[1]
     corte = k - 3                                  # as quatro últimas posições
     macros[f"{P}FraseMediana"] = (
-        f"O {ref} foi o primeiro colocado em {int((rr == 1).sum())} \\datasets{{}}, e o {principal}, em "
-        f"{int((rp == 1).sum())}; em compensação, a pior posição do {principal} foi a {pos(rp.max())}, e o {ref} "
-        f"ficou entre as quatro últimas em {int((rr >= corte).sum())}. Por isso, o {ref} tem a menor mediana de "
-        f"rank, e o {principal}, o menor rank médio.")
+        f"O {ref} tem a menor mediana de rank, por ter sido o primeiro colocado em mais \\datasets{{}} "
+        f"({int((rr == 1).sum())}, contra {int((rp == 1).sum())}), e o {principal}, o menor rank médio, por nunca "
+        f"ter ficado abaixo da {pos(rp.max())} posição.")
 
 
 def figura_dificuldade(Mfulls, macros):
@@ -421,9 +420,9 @@ def escrever_discussao(macros):
     # --- discussão (4.5)
     f = ["A estimativa do EM foi a metacaracterística mais usada pelo regressor nos conjuntos que a contêm "
          "(Seção~\\ref{sec:features}), o que é coerente com o bom desempenho do EM sob mudança na probabilidade a "
-         "priori \\cite{tasche2017,alexandari2020}. Nessas configurações, o \\NomeModelo{} usa a saída de um "
-         "quantificador como entrada de um segundo modelo, como no \\textit{stacking} \\cite{wolpert1992} e no RQ "
-         "\\cite{moreo2023}, mas acrescenta descritores da distribuição dos escores do \\batch."]
+         "priori \\cite{tasche2017,alexandari2020}. Nessas configurações, o \\NomeModelo{} funciona como um "
+         "\\textit{stacking} no nível do \\batch \\cite{wolpert1992,moreo2023}, com descritores da distribuição dos "
+         "escores."]
     if lb and lm:
         f.append(f"A distância entre a {p} e a {pior} supera a diferença crítica nos dois cenários (Figura~"
                  "\\ref{fig:cd}): a escolha do conjunto de metacaracterísticas e do regressor pesa no resultado, e "

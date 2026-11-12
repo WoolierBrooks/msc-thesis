@@ -1686,3 +1686,289 @@ O RAE dá mais peso aos erros nas classes raras e não é definido quando alguma
 - **Impacto em outras partes:** nenhum.
 - **Efeito no tamanho:** reduz (~1 linha).
 - **Confiança:** alta.
+
+---
+
+# Rodada de 12/11/2026 (2): capa, contagem de páginas e Figura 4
+
+Texto ANTES conferido no commit 161a408.
+
+## (u) Capa
+
+
+### Mudança 71: Capa: nome do aluno e título escolhido
+
+- **Onde:** Capa (dados_capa.tex).
+- **Origem:** pedido seu (12/11): "Meu nome pode deixar Julio Cesar Riveros Cardus e vamos usar Aprendendo a quantificar a partir de metacaracterísticas da distribuição de escores como título".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o nome era um marcador e o título era o provisório.
+- **Texto ANTES:**
+
+  ```latex
+  \newcommand{\Aluno}{[NOME COMPLETO DO ALUNO]}
+  \newcommand{\TituloTrabalho}{\NomeModelo: quantificação por regressão sobre metacaracterísticas da distribuição de escores}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \newcommand{\Aluno}{Julio Cesar Riveros Cardus}
+  \newcommand{\TituloTrabalho}{Aprendendo a quantificar a partir de metacaracterísticas da distribuição de escores}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei o marcador pelo seu nome;
+  2. troquei o título; a capa o imprime em maiúsculas.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+## (v) Figura 4 e ajustes ao limite de páginas
+
+
+### Mudança 72: Figura 4 visivelmente menor
+
+- **Onde:** Seção 4.1, Figura 4; página 10.
+- **Origem:** observação sua (12/11): "a figura 4 não parece ter diminuído de tamanho"; ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a redução anterior (8,4 → 7,0 cm de altura) quase não aparecia.
+- **Texto ANTES:**
+
+  ```latex
+  \includegraphics[width=\textwidth]{figuras/ae_prevalencia_binario.pdf}  (figura gerada com 6,3 × 2,6 polegadas)
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \includegraphics[width=0.92\textwidth]{figuras/ae_prevalencia_binario.pdf}  (figura gerada com 6,3 × 2,25 polegadas)
+  ```
+- **O que foi alterado, passo a passo:**
+  1. reduzi a altura da figura gerada de 2,6 para 2,25 polegadas e a largura no texto para 92%: a altura no PDF caiu para cerca de 5,6 cm (era 8,4 cm no original);
+  2. conferi que as quatro curvas continuam distinguíveis.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~3 linhas).
+- **Confiança:** alta.
+
+### Mudança 73: Figuras 1, 2, 3 e 5 um pouco menores
+
+- **Onde:** Figuras 1 (p. 5), 2 e 3 (p. 9) e 5 (p. 11).
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** figuras mais altas que o necessário.
+- **Texto ANTES:**
+
+  ```latex
+  \includegraphics[width=\textwidth]{figuras/fluxo_modelo.pdf}
+  \includegraphics[width=0.9\textwidth]{figuras/cd_binario.pdf}
+  boxplots gerados com 6,3 × 3,15 (Fig. 3) e 6,3 × 2,85 polegadas (Fig. 5)
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \includegraphics[width=0.9\textwidth]{figuras/fluxo_modelo.pdf}
+  \includegraphics[width=0.85\textwidth]{figuras/cd_binario.pdf}
+  boxplots gerados com 6,3 × 2,9 (Fig. 3) e 6,3 × 2,6 polegadas (Fig. 5)
+  ```
+- **O que foi alterado, passo a passo:**
+  1. Figura 1 a 90% da largura;
+  2. diagramas CD a 85% (os dois painéis);
+  3. boxplots 0,25 polegada mais baixos (scripts/figuras_extra.py).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~3 linhas).
+- **Confiança:** alta.
+
+### Mudança 74: Introdução: recalibração no EM retirada do 2º parágrafo
+
+- **Onde:** Seção 1, 2º parágrafo; página 1.
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o detalhe está na Seção 2.2 (EMQ-BCTS).
+- **Texto ANTES:**
+
+  ```latex
+  Outros estimam a prevalência por máxima verossimilhança com o algoritmo EM (\textit{Expectation-Maximization}) \cite{saerens2002}, às vezes depois de recalibrar as probabilidades \cite{alexandari2020}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Outros estimam a prevalência por máxima verossimilhança com o algoritmo EM (\textit{Expectation-Maximization}) \cite{saerens2002}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi a oração sobre a recalibração; alexandari2020 continua citado na constatação (iii) e na Seção 2.2.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 75: 2.1: extensão multiclasse do APP em uma frase
+
+- **Onde:** Seção 2.1, 4º parágrafo; página 3.
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** duas frases para uma ideia.
+- **Texto ANTES:**
+
+  ```latex
+  Proposto para o caso binário, o APP foi estendido ao multiclasse com o sorteio dos vetores de prevalência \cite{gonzalez2024}, já que uma grade regular no simplex tem um número de pontos que cresce rapidamente com o número de classes. O protocolo de prevalência uniforme (UPP, \textit{uniform prevalence protocol}) sorteia esses vetores uniformemente no simplex \cite{mlquantify}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  No multiclasse, em que uma grade regular no simplex teria pontos demais, o APP foi estendido com o sorteio dos vetores de prevalência \cite{gonzalez2024}; o protocolo de prevalência uniforme (UPP, \textit{uniform prevalence protocol}) os sorteia uniformemente no simplex \cite{mlquantify}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. juntei as duas frases, com o mesmo conteúdo.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 76: 3.2: número de partições da validação cruzada simplificado
+
+- **Onde:** Seção 3.2, 2º parágrafo; página 6.
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** detalhe de implementação.
+- **Texto ANTES:**
+
+  ```latex
+  Os escores \textit{out-of-fold} usam $k=\min(\KFolds, m_{\min})$ partições no binário, em que $m_{\min}$ é o número de exemplos da classe minoritária, e $k=\KFolds$ no multiclasse.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Os escores \textit{out-of-fold} usam validação cruzada com até \KFolds{} partições.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei a regra exata pelo limite (até 5 partições); a regra continua no código.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 77: 4.1: explicação da Figura 3 mais curta
+
+- **Onde:** Seção 4.1, parágrafo da Figura 3 (gerado); página 9.
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** frase longa.
+- **Texto ANTES:**
+
+  ```latex
+  O EMQ foi o primeiro colocado em 9 \datasets{}, e o MRQ-EM1 (GBR), em 4; em compensação, a pior posição do MRQ-EM1 (GBR) foi a quinta, e o EMQ ficou entre as quatro últimas em 4. Por isso, o EMQ tem a menor mediana de rank, e o MRQ-EM1 (GBR), o menor rank médio.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O EMQ tem a menor mediana de rank, por ter sido o primeiro colocado em mais \datasets{} (9, contra 4), e o MRQ-EM1 (GBR), o menor rank médio, por nunca ter ficado abaixo da quinta posição.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. reescrevi o gerador (scripts/figuras_extra.py, frase_mediana) com a mesma informação em menos palavras.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 78: 4.3: frase gerada sobre os conjuntos mais curta
+
+- **Onde:** Seção 4.3, 2º parágrafo (gerado); página 11.
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a frase descrevia os conjuntos em vez de citá-los pelo nome.
+- **Texto ANTES:**
+
+  ```latex
+  nos dois cenários, os dois conjuntos que contêm a estimativa do EM tiveram rank médio menor que o do conjunto baseado apenas nos momentos dos escores
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  nos dois cenários, EM1 e SEN, que contêm a estimativa do EM, tiveram rank médio menor que o 4MF
+  ```
+- **O que foi alterado, passo a passo:**
+  1. passei a citar os conjuntos pelo nome (scripts/analise.py).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 79: 4.4: valores de η² só no Apêndice D
+
+- **Onde:** Seção 4.4; página 11.
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** os valores de η² repetiam o Apêndice D.
+- **Texto ANTES:**
+
+  ```latex
+  Nos \batches de treinamento da primeira repetição de cada \dataset binário, a fração da variância de cada metacaracterística associada à prevalência real ($\eta^2$) tem mediana \EtaMedEm{} para a estimativa do EM e \EtaMedMedia{} para a média dos escores, mas apenas \EtaMedSenMetades{} para a diferença entre as metades do \batch; no RF, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto 4MF (\ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EM1 (\ImpEmqTopVal) e SEN (\ImpSenTopVal).
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  No RF ajustado nos \batches de treinamento da primeira repetição de cada \dataset binário, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto 4MF (\ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EM1 (\ImpEmqTopVal) e SEN (\ImpSenTopVal).
+  ```
+- **O que foi alterado, passo a passo:**
+  1. mantive as importâncias, que sustentam a discussão, e deixei os valores de η² no Apêndice D, onde já estavam.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~2 linhas).
+- **Confiança:** alta.
+
+### Mudança 80: Discussão: frase sobre stacking mais curta
+
+- **Onde:** Seção 4.5, 1º parágrafo (gerado); página 11.
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a frase repetia a Seção 3.1.
+- **Texto ANTES:**
+
+  ```latex
+  A estimativa do EM foi a metacaracterística mais usada pelo regressor nos conjuntos que a contêm (Seção~\ref{sec:features}), o que é coerente com o bom desempenho do EM sob mudança na probabilidade a priori \cite{tasche2017,alexandari2020}. Nessas configurações, o \NomeModelo{} usa a saída de um quantificador como entrada de um segundo modelo, como no \textit{stacking} \cite{wolpert1992} e no RQ \cite{moreo2023}, mas acrescenta descritores da distribuição dos escores do \batch.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  A estimativa do EM foi a metacaracterística mais usada pelo regressor nos conjuntos que a contêm (Seção~\ref{sec:features}), o que é coerente com o bom desempenho do EM sob mudança na probabilidade a priori \cite{tasche2017,alexandari2020}. Nessas configurações, o \NomeModelo{} funciona como um \textit{stacking} no nível do \batch \cite{wolpert1992,moreo2023}, com descritores da distribuição dos escores.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. encurtei a segunda frase (scripts/figuras_extra.py), com as mesmas citações.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 81: Discussão: limitações já ditas em outras seções retiradas
+
+- **Onde:** Seção 4.5, 2º parágrafo; página 11.
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** as duas frases repetiam a Seção 3 e os próximos passos.
+- **Texto ANTES:**
+
+  ```latex
+   A perturbação de prevalências do conjunto SEN não teve efeito (Seção~\ref{sec:metodos}). Por fim, o custo computacional do \NomeModelo{} ainda não foi medido.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  (frases removidas; a perturbação está na Seção 3.1 e o custo, nos próximos passos da Seção 5)
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi as duas frases.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~2 linhas).
+- **Confiança:** alta.
+
+### Mudança 82: Seção 6: frase sobre as atividades retirada
+
+- **Onde:** Seção 6, parágrafo; página 13.
+- **Origem:** ajuste ao limite de páginas (12/11): o seu Overleaf mostrava 16 páginas. Achei a causa da diferença: o TeX local (TeX Live 2023) não tinha a hifenização do português e o Overleaf usa TeX Live 2026; com a última página praticamente cheia, qualquer diferença empurrava referências para a página 16. Montei um formato local com a hifenização do português e abri uma folga de cerca de 14 linhas na última página.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a frase repetia a tabela.
+- **Texto ANTES:**
+
+  ```latex
+   A primeira atividade é confirmar os resultados parciais, e a terceira reúne os próximos passos e as linhas de estudo descritos na Seção~\ref{sec:esperados}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  (frase removida; a Tabela 2 lista as atividades)
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi a frase.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.

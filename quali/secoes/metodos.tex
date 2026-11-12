@@ -7,7 +7,7 @@ O \NomeModelo{} combina as duas ideias da Seção~\ref{sec:meta}: como o MLQ e o
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figuras/fluxo_modelo.pdf}
+\includegraphics[width=0.9\textwidth]{figuras/fluxo_modelo.pdf}
 \fonte{elaboração própria (\Ano).}
 \caption{Fluxo do \NomeModelo{}: (a) treinamento do regressor com \batches de treinamento; (b) estimativa da prevalência de um \batch de teste.}
 \label{fig:fluxo}
@@ -32,7 +32,7 @@ Na implementação avaliada, a perturbação não teve efeito. Ela multiplicava 
 
 O cenário binário usa \BinBases{} \datasets do repositório UCI disponibilizados pelo QuaPy \cite{moreo2021}, com \BinNMin{} a \BinNMax{} exemplos e \BinFMin{} a \BinFMax{} atributos. O cenário multiclasse usa \McBases{} \datasets: \McBasesQuapy{} do QuaPy e \McBasesLocais{} cedidos por um pesquisador da área de quantificação, dos quais \McBasesOpenML{} são identificados pelo número do repositório OpenML \cite{vanschoren2014}. Eles têm de \McNMin{} a \McNMax{} exemplos, \McFMin{} a \McFMax{} atributos e \McCMin{} a \McCMax{} classes; no maior, o treinamento foi limitado a \MaxTreino{} exemplos.
 
-Cada \dataset é avaliado em \NRep{} repetições. Na repetição $r$, o \dataset é dividido de forma estratificada em treinamento (\PropTreino\%) e teste (\PropTeste\%), com semente $\Semente+r$, e os atributos são padronizados com as estatísticas do treinamento. A regressão logística (LR, \textit{logistic regression}), com até \MaxIterLR{} iterações, é o classificador base de todos os métodos, à exceção do PWK, que usa seu próprio classificador; assim, as diferenças observadas vêm do método de quantificação. Os escores \textit{out-of-fold} usam $k=\min(\KFolds, m_{\min})$ partições no binário, em que $m_{\min}$ é o número de exemplos da classe minoritária, e $k=\KFolds$ no multiclasse.
+Cada \dataset é avaliado em \NRep{} repetições. Na repetição $r$, o \dataset é dividido de forma estratificada em treinamento (\PropTreino\%) e teste (\PropTeste\%), com semente $\Semente+r$, e os atributos são padronizados com as estatísticas do treinamento. A regressão logística (LR, \textit{logistic regression}), com até \MaxIterLR{} iterações, é o classificador base de todos os métodos, à exceção do PWK, que usa seu próprio classificador; assim, as diferenças observadas vêm do método de quantificação. Os escores \textit{out-of-fold} usam validação cruzada com até \KFolds{} partições.
 
 Os \batches de teste são extraídos da partição de teste e são os mesmos para todos os métodos, o que torna a comparação pareada. No binário, segue-se o APP (Seção~\ref{sec:quantificacao}): \NPrevAPP{} prevalências da classe positiva, de 0 a 1 em passos de \PassoAPP, com \RepPorPontoBin{} \batches cada, num total de \NLotesBin{} \batches de \TamLote{} exemplos. No multiclasse, os \NLotesTesteMc{} \batches seguem o UPP, na implementação da biblioteca mlquantify \cite{mlquantify}. Os \batches de treinamento do \NomeModelo{} são sorteados da partição de treinamento, com um gerador de números aleatórios independente do usado no teste: no binário, são \NLotesBin{} \batches com a prevalência da classe positiva sorteada uniformemente em $[0,1]$, e não na grade do APP; no multiclasse, \NLotesCalMc{} \batches do UPP com outra semente.
 

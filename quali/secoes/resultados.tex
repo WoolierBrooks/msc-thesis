@@ -24,9 +24,9 @@ Nos \BinN{} \datasets binários, o teste de Friedman \BinFraseFriedman{} ($\chi^
 \begin{figure}[!htb]
 \centering
 {\small (a) Binário}\par
-\includegraphics[width=0.9\textwidth]{figuras/cd_binario.pdf}\par
+\includegraphics[width=0.85\textwidth]{figuras/cd_binario.pdf}\par
 {\small (b) Multiclasse}\par
-\includegraphics[width=0.9\textwidth]{figuras/cd_multiclasse.pdf}
+\includegraphics[width=0.85\textwidth]{figuras/cd_multiclasse.pdf}
 \fonte{elaboração própria (\Ano).}
 \caption{Diagramas de diferença crítica entre as configurações \Principal{} e \Pior{} e os quantificadores de referência\SufBin. Os números indicam o rank médio, e as barras horizontais unem métodos que o teste de Nemenyi não distingue ($\alpha=\Alfa$).}
 \label{fig:cd}
@@ -46,7 +46,7 @@ Por prevalência real (Figura~\ref{fig:prev}), o AE médio do \Principal{} nas p
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\textwidth]{figuras/ae_prevalencia_binario.pdf}
+\includegraphics[width=0.92\textwidth]{figuras/ae_prevalencia_binario.pdf}
 \fonte{elaboração própria (\Ano).}
 \caption{AE médio por prevalência real da classe positiva no cenário binário\SufBin: \Principal{} e os três quantificadores de referência de melhor rank médio.}
 \label{fig:prev}
@@ -75,11 +75,11 @@ Na média das três configurações de cada conjunto, o rank foi \BinAblRankMom{
 \subsection{O que as metacaracterísticas capturam}
 \label{sec:features}
 
-Nos \batches de treinamento da primeira repetição de cada \dataset binário, a fração da variância de cada metacaracterística associada à prevalência real ($\eta^2$) tem mediana \EtaMedEm{} para a estimativa do EM e \EtaMedMedia{} para a média dos escores, mas apenas \EtaMedSenMetades{} para a diferença entre as metades do \batch; no RF, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto 4MF (\ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EM1 (\ImpEmqTopVal) e SEN (\ImpSenTopVal). Nas configurações com a estimativa do EM, o regressor parte, portanto, dessa estimativa e a combina às demais metacaracterísticas (Apêndice~\ref{ap:features}).
+No RF ajustado nos \batches de treinamento da primeira repetição de cada \dataset binário, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto 4MF (\ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EM1 (\ImpEmqTopVal) e SEN (\ImpSenTopVal). Nas configurações com a estimativa do EM, o regressor parte, portanto, dessa estimativa e a combina às demais metacaracterísticas (Apêndice~\ref{ap:features}).
 
 \subsection{Discussão}
 \label{sec:discussao}
 
 \input{tabelas/discussao}
 
-Há limitações. O protocolo cobre apenas a mudança na probabilidade a priori (Seção~\ref{sec:quantificacao}). Todos os métodos usam a regressão logística como classificador base, e os conjuntos de referência diferem entre os cenários: DyS e PACC só entram no binário, e FM e PWK só no multiclasse, em que o FM teve o pior rank médio, ao contrário do que relatam \citeasnoun{schumacher2025}. A perturbação de prevalências do conjunto SEN não teve efeito (Seção~\ref{sec:metodos}). Por fim, o custo computacional do \NomeModelo{} ainda não foi medido.
+Há limitações. O protocolo cobre apenas a mudança na probabilidade a priori (Seção~\ref{sec:quantificacao}). Todos os métodos usam a regressão logística como classificador base, e os conjuntos de referência diferem entre os cenários: DyS e PACC só entram no binário, e FM e PWK só no multiclasse, em que o FM teve o pior rank médio, ao contrário do que relatam \citeasnoun{schumacher2025}.

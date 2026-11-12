@@ -215,7 +215,7 @@ def figura_prevalencia(nome, metodos_sel, path):
     d = d[d["metodo"].isin(metodos_sel)]
     g = d.groupby(["metodo", "dataset", "prev"])[["sum", "count"]].sum()
     g = (g["sum"] / g["count"]).groupby(["metodo", "prev"]).mean().unstack(0)
-    fig, ax = plt.subplots(figsize=(6.3, 2.6))
+    fig, ax = plt.subplots(figsize=(6.3, 2.25))
     marcas = ["o", "s", "^", "D", "v", "x"]
     for n, m in enumerate(metodos_sel):
         prop = m.startswith(C.NOME_MODELO)
@@ -431,12 +431,10 @@ def analisar(nome, Mfull, reps, n_tarefas, principal, pior, macros, P, Mmed=None
         f"{P}AblAmpVar": num(amp_v, 2), f"{P}AblAmpReg": num(amp_r, 2),
         f"{P}AblDescritoresPesamMais": "sim" if amp_v > amp_r else "nao",
         f"{P}AblFraseEM": (
-            "os dois conjuntos que contêm a estimativa do EM tiveram rank médio menor que o do conjunto baseado "
-            "apenas nos momentos dos escores" if max(rv[C.VAR_SEN], rv[C.VAR_EM]) < rv[C.VAR_MOM] else
-            ("ao menos um dos conjuntos que contêm a estimativa do EM teve rank médio menor que o do conjunto "
-             "baseado apenas nos momentos dos escores" if min(rv[C.VAR_SEN], rv[C.VAR_EM]) < rv[C.VAR_MOM] else
-             "o conjunto baseado apenas nos momentos dos escores teve rank médio menor que os conjuntos com a "
-             "estimativa do EM")),
+            f"{C.VAR_EM} e {C.VAR_SEN}, que contêm a estimativa do EM, tiveram rank médio menor que o {C.VAR_MOM}" if max(rv[C.VAR_SEN], rv[C.VAR_EM]) < rv[C.VAR_MOM] else
+            (f"ao menos um dos conjuntos com a estimativa do EM ({C.VAR_EM} ou {C.VAR_SEN}) teve rank médio menor que o "
+             f"{C.VAR_MOM}" if min(rv[C.VAR_SEN], rv[C.VAR_EM]) < rv[C.VAR_MOM] else
+             f"o {C.VAR_MOM} teve rank médio menor que os conjuntos com a estimativa do EM")),
     })
     # frases da ablação: fator que mais mudou o rank, posição da principal, indistintas pelo Nemenyi
     extenso = ["nenhuma", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito"]

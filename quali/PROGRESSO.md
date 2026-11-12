@@ -114,7 +114,6 @@ cronograma em `cronograma.csv`.
 
 ## Pendências com o aluno
 
-1. **Nome completo do aluno** para a capa (ainda é um marcador em `dados_capa.tex`).
 2. Ler as entradas "% VERIFICAR" do `referencias.bib`.
 3. Confirmar a regra de escolha da configuração principal (menor rank médio na média dos dois
    cenários). Alternativa: fixar uma configuração por cenário (binário MRQ-EMQ (GBR), multiclasse
@@ -126,3 +125,10 @@ cronograma em `cronograma.csv`.
 ## 12/11/2026 — 2ª rodada (pedidos do aluno)
 
 Fundamentação expandida e introdução reorganizada; 70 mudanças registradas em `mudancas_orientador.md`. Texto: 15 páginas sem a capa (última página quase cheia). Pendente: escolha do título (alternativas propostas), nome na capa e situação do artigo IBERAMIA no .bib.
+
+## 12/11/2026 — capa, páginas e Figura 4
+
+- Decisões do aluno: nome "Julio Cesar Riveros Cardus"; título "Aprendendo a quantificar a partir de metacaracterísticas da distribuição de escores".
+- Contagem de páginas: o TeX local (TeX Live 2023 do sistema) não tinha a hifenização do português, e o Overleaf usa TeX Live 2026; com a última página cheia, o Overleaf passava para 16. Para medir como no Overleaf, o script de compilação local usa um formato pdflatex com a hifenização do português (padrões do hyph-utf8 baixados do repositório tex-hyphen para a árvore TEXMFHOME do job e formato em TEXMFVAR do job). Folga aberta: cerca de 14 linhas na última página de referências (página 15 sem a capa).
+- Figura 4 reduzida de forma visível (cerca de 5,6 cm de altura no PDF).
+- Pendências: situação do artigo IBERAMIA no .bib ([PREENCHER]); ler as entradas % VERIFICAR.
