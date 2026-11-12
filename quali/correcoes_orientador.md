@@ -115,3 +115,50 @@ Também: trocar MOM por 4MF em tudo; distribuir as figuras (item 28).
 12/11/2026: citação do SMQ como "Riveros et al." (pedido do aluno); item 22 encerrado (média).
 12/11/2026: constatação (iv) removida; aluno aprovou o restante ("O resto está ok").
 12/11/2026 (2ª rodada, pedido do aluno): fundamentação expandida (tipos de mudança de distribuição, APP e UPP, medidas com fórmulas, taxonomia, nova 2.3 Meta-aprendizado e stacking, 2.4 Trabalhos relacionados) e introdução reorganizada na sequência contextualização → assertivas → lacuna → hipótese → objetivo; cortes para caber em 15 páginas documentados em mudancas_orientador.md. Título: alternativas propostas ao aluno (decisão dele).
+
+---
+
+# Reunião de 12/11/2026 (16h23)
+
+Fonte: `reuniao_2026-11-12/passe1_audio_original.txt` (trechos pouco claros conferidos em
+`passe2_audio_normalizado.txt`). Cada mudança está detalhada em `mudancas_orientador.md`
+(Mudanças 83 a 93, com ANTES e DEPOIS conferidos nos arquivos). A quali da Isabella só foi
+mencionada no item 38 (consultada a p. 4; nada aproveitado, porque a mudança é uma remoção).
+
+| # | Horário | Comentário | Quali da Isabella | Onde | Ação | Status |
+|---|---|---|---|---|---|---|
+| 37 | 00:00:48–00:07:42 | Título: fica o do MRQ, enviado à Fabiana ("Inclusive tem que mudar o título, né? Tem que ficar o MRQ aí" — "Sim") | não | capa | título do commit 60ece27 | ✅ (confirmar o texto exato do formulário) |
+| 38 | 00:08:14–00:10:27 | Constatação (ii): a oração de González et al. leva "para outro lugar"; o trabalho só trata da mudança na probabilidade a priori | p. 4 (origem da oração) | Intro §3 | oração removida (continua na 2.1) | ✅ |
+| 39 | 00:10:27–00:16:31; 00:41:16–00:41:41 | Constatação (iii) longa e específica; não citar figura na introdução; manter a 1ª frase com Alexandari e Moreo; detalhe, se quiser, mais adiante | não | Intro §3; 2.2 | (iii) reduzida; motivo do KDEy-ML na 2.2 | ✅ |
+| 40 | 00:16:31–00:25:33 | §4 só com trabalhos no nível do batch (Gomes para a 2.3); MLQ recomenda; HistNetQ com espaço latente e histogramas; QuaNet: conferir se usa só predições (se sim, stacking); RQ: stacking, com as estimativas feitas em batches | não | Intro §4 | reescrito; QuaNet conferida no artigo: usa também embeddings, por isso fica com as redes neurais | ✅ |
+| 41 | 00:25:56–00:26:30 | HistNetQ e QuaNet citadas levam à pergunta "por que não foram avaliadas?"; você: não faz sentido avaliar método não agregativo; "é importante deixar claro isso" | não | 3.2 | frase sobre a HistNetQ (não agregativa) | ✅ HistNetQ / ❓ QuaNet |
+| 42 | 00:26:44–00:27:02; 00:35:08–00:35:16; 00:39:42–00:41:00 | Tirar a explicação depois da lacuna ("os dois primeiros escolhem...") | não | Intro §4 | removida | ✅ |
+| 43 | 00:27:24–00:27:55; 00:34:26–00:41:13 | Retomar a constatação (iii) entre a lacuna e a hipótese: os quantificadores olham para os escores, mas os resumem | não | Intro §4, fim | frase nova | ✅ (conferir a redação) |
+| 44 | 00:28:47–00:31:11; 00:37:02–00:37:24; 00:40:12–00:40:20 | Hipótese: tirar o erro absoluto ("está subjacente"); "a prevalência de cada batch" | não | Intro §5 | reescrita | ✅ |
+| 45 | 00:31:45; 00:36:26–00:36:38 | "quantificadores de referência" → "quantificadores" (áudio pouco claro) | não | Intro §5; Seção 5 | aplicado | ❓ (confirmar) |
+| 46 | 00:41:42–00:42:49 | Taxonomia: ele queria expandida, mas não há espaço; os tipos de mudança já estão na 2.1 | não | 2.2 | nada | — |
+| 47 | 00:43:06–00:48:37; 00:51:49–00:52:04 | 2.3 "perdida" e 2.4 com um parágrafo: juntar, focar no meta-aprendizado e apresentar o RQ como meta-aprendizado com estrutura de stacking; "pensar se junta" | não | 2.3–2.4; 3.1 | unidas em "Meta-aprendizado e trabalhos relacionados" | ✅ (reversível: commit 91c435e) |
+| 48 | 00:45:14–00:47:03 | Você: stacking não se aplica à QuaNet nem ao MRQ, que usam outras features; ele: "questão interpretativa, mas é mais que não do que sim"; "eu colocaria tudo em meta-learning" | não | 3.1 ("como no stacking"); 4.5 (frase gerada: "funciona como um stacking no nível do batch") | não alterado | ❓ |
+| 49 | 00:48:45–00:51:44 | Fig. 4: a curva de médias pode esconder outliers; os boxplots "contam mais história"; "talvez tiraria ou colocaria outro"; "se deixar, vai ter que responder perguntas"; "você que decide" | não | 4.1, Fig. 4 | não alterado | ❓ |
+| 50 | 00:52:04–00:52:28 | Envio à banca amanhã (13/11), 15 dias antes da qualificação | não | — | — | — |
+
+## Decisões pendentes (suas)
+
+1. **Título (37).** Confira se o da capa é exatamente o do formulário enviado à Fabiana.
+2. **QuaNet fora da avaliação (41).** Ela é agregativa (artigo e Seção 2.2), então a frase da
+   3.2 não a cobre. Conferido no artigo: recebe pares (probabilidade a posteriori, *embedding* do
+   exemplo) ordenados, numa LSTM, mais as estimativas do CC, ACC, PCC e PACC. Opções: dar o seu
+   motivo numa frase na 3.2; pôr a comparação com a QuaNet nos próximos passos; ou deixar como está
+   e responder na arguição.
+3. **"Só quantificadores" (45).** Se o orientador quis manter "quantificadores de referência",
+   basta voltar a expressão na introdução e na Seção 5.
+4. **Stacking no MRQ (48).** A 3.1 e a Discussão (gerada por `scripts/figuras_extra.py`) dizem que
+   as configurações com a estimativa do EM funcionam "como no stacking". Na reunião você disse que
+   o MRQ não é stacking; o orientador achou interpretativo e prefere tudo como meta-aprendizado.
+   Decida se mantém, troca por "meta-aprendizado com a saída de um quantificador como
+   metacaracterística" ou remove.
+5. **Figura 4 (49).** (a) manter a curva de médias e estar pronto para as perguntas; (b) trocar
+   pelos boxplots já gerados (`figuras/ae_prevalencia_binario_box.pdf`, mesmo script), ajustando a
+   legenda e a frase da 4.1; (c) remover a figura e a frase, o que libera cerca de meia página.
+   Há folga para qualquer das três: as referências terminam na página 15 com cerca de 20 linhas
+   livres.

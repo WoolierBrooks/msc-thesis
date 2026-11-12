@@ -13,6 +13,7 @@ Detalhes da Fase 0: [fase0_reconhecimento.md](fase0_reconhecimento.md).
 | 3 Escrita | versão com uma configuração principal + ablação; 15 páginas (capa, texto e referências) + 10 de apêndices | 10/11/2026 |
 | 4 Revisão como banca | concluída: REVISAO.md e quali_overleaf.zip | 10/11/2026 |
 | 5 Correções do orientador (reunião 11/11) | concluída: 54 mudanças em `mudancas_orientador.md`; decisões do aluno em `correcoes_orientador.md`. Falta só informação do aluno: nome na capa e situação do artigo IBERAMIA no .bib | 12/11/2026 |
+| 6 Correções do orientador (reunião 12/11, 16h23) | concluída: Mudanças 83–93 em `mudancas_orientador.md`; itens 37–50 e decisões pendentes em `correcoes_orientador.md` | 12/11/2026 |
 
 ### Reexecução no Linux (exp_056): concluída
 
@@ -132,3 +133,12 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - Contagem de páginas: o TeX local (TeX Live 2023 do sistema) não tinha a hifenização do português, e o Overleaf usa TeX Live 2026; com a última página cheia, o Overleaf passava para 16. Para medir como no Overleaf, o script de compilação local usa um formato pdflatex com a hifenização do português (padrões do hyph-utf8 baixados do repositório tex-hyphen para a árvore TEXMFHOME do job e formato em TEXMFVAR do job). Folga aberta: cerca de 14 linhas na última página de referências (página 15 sem a capa).
 - Figura 4 reduzida de forma visível (cerca de 5,6 cm de altura no PDF).
 - Pendências: situação do artigo IBERAMIA no .bib ([PREENCHER]); ler as entradas % VERIFICAR.
+
+## 12/11/2026 — reunião com o orientador (16h23)
+
+- Título de volta ao do MRQ (enviado à Fabiana); introdução em funil: constatações (ii) e (iii) encurtadas e sem figura; §4 só com trabalhos no nível do batch (MLQ, HistNetQ, QuaNet, RQ como stacking), Gomes só na 2.3; retomada da constatação (iii) antes da hipótese; hipótese sem o critério do erro absoluto.
+- Seções 2.3 e 2.4 unidas ("Meta-aprendizado e trabalhos relacionados"), com o stacking explicado na frase do RQ; motivo dos histogramas do KDEy-ML na 2.2; frase na 3.2 sobre a HistNetQ (não agregativa) fora da avaliação.
+- QuaNet e HistNetQ conferidas nos artigos (arXiv 1809.00836 e 2403.15123); KDEy no resumo do arXiv 2401.00490.
+- `make tabelas` refeito: tabelas idênticas; só mudaram as três figuras que o aluno aumentou (Fig. 3, Fig. 4 e ablação).
+- Páginas: referências terminam na página 15 (sem a capa) com cerca de 20 linhas livres.
+- Pendências: título exato do formulário; QuaNet fora da avaliação; "quantificadores" × "quantificadores de referência"; "como no stacking" na 3.1 e na Discussão; Figura 4 (manter, boxplots ou remover); [PREENCHER] do IBERAMIA; % VERIFICAR.

@@ -208,7 +208,7 @@ def figura_por_classes(Mp, Ma, principal, ref, info, macros):
 
 
 def boxplots(Ms, arq, destaque=()):
-    fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.9 if destaque else 2.6))
+    fig, axs = plt.subplots(1, 2, figsize=(6.3, 3.15 if destaque else 3.15))
     for ax, (nome, M) in zip(axs, Ms.items()):
         R = M.rank(axis=1)
         # ordem pelo rank médio (a estatística da Tabela 1 e do diagrama CD); a mediana desempata

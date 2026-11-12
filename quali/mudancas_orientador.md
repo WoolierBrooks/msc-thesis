@@ -1,4 +1,4 @@
-# Registro das mudanças (correções da reunião de 11/11/2026)
+# Registro das mudanças (reuniões de 11/11 e 12/11/2026)
 
 Gerado por `gerar_registro.py`: cada texto ANTES foi conferido na cópia salva antes das edições e cada texto DEPOIS no arquivo atual. Trechos gerados por script (macros) aparecem já expandidos.
 Numeração na ordem do texto, da introdução ao final, dentro de cada bloco.
@@ -329,7 +329,7 @@ Numeração na ordem do texto, da introdução ao final, dentro de cada bloco.
 
   ```latex
   \subsection{Trabalhos relacionados}
-\label{sec:relacionados}
+  \label{sec:relacionados}
   ```
 - **O que foi alterado, passo a passo:**
   1. troquei o título;
@@ -1428,13 +1428,13 @@ Texto ANTES conferido na cópia salva no início desta rodada.
 
   ```latex
   O erro de cada estimativa pode ser medido de várias formas, como o erro absoluto (AE, do inglês \textit{absolute error}), o erro absoluto relativo (RAE, \textit{relative absolute error}), o erro quadrático e a divergência de Kullback-Leibler (KLD), em que $\mathbf{p}$ é a prevalência real e $\hat{\mathbf{p}}$ a estimada:
-\begin{equation}
-\mathrm{AE} = \frac{1}{c}\sum_{j=1}^{c}\big|\hat{p}_j - p_j\big|, \qquad
-\mathrm{RAE} = \frac{1}{c}\sum_{j=1}^{c}\frac{\big|\hat{p}_j - p_j\big|}{p_j}, \qquad
-\mathrm{KLD} = \sum_{j=1}^{c} p_j \log\frac{p_j}{\hat{p}_j}.
-\label{eq:ae}
-\end{equation}
-O RAE dá mais peso aos erros nas classes raras e não é definido quando alguma prevalência real é nula; a KLD não é definida quando uma prevalência estimada é nula e a real não. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o RAE se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura. Este trabalho adota o AE, que também é definido nos \batches com prevalência 0 ou 1 do APP.
+  \begin{equation}
+  \mathrm{AE} = \frac{1}{c}\sum_{j=1}^{c}\big|\hat{p}_j - p_j\big|, \qquad
+  \mathrm{RAE} = \frac{1}{c}\sum_{j=1}^{c}\frac{\big|\hat{p}_j - p_j\big|}{p_j}, \qquad
+  \mathrm{KLD} = \sum_{j=1}^{c} p_j \log\frac{p_j}{\hat{p}_j}.
+  \label{eq:ae}
+  \end{equation}
+  O RAE dá mais peso aos erros nas classes raras e não é definido quando alguma prevalência real é nula; a KLD não é definida quando uma prevalência estimada é nula e a real não. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o RAE se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura. Este trabalho adota o AE, que também é definido nos \batches com prevalência 0 ou 1 do APP.
   O RAE dá mais peso aos erros nas classes raras e não é definido quando alguma prevalência real é nula; a KLD não é definida quando uma prevalência estimada é nula e a real não. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o RAE se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura. Este trabalho adota o AE, que também é definido nos \batches com prevalência 0 ou 1 do APP.
   ```
 - **O que foi alterado, passo a passo:**
@@ -1972,3 +1972,288 @@ Texto ANTES conferido no commit 161a408.
 - **Impacto em outras partes:** nenhum.
 - **Efeito no tamanho:** reduz (~1 linha).
 - **Confiança:** alta.
+
+---
+
+# Rodada de 12/11/2026 (3): reunião com o orientador (16h23)
+
+Origem: `quali/reuniao_2026-11-12/passe1_audio_original.txt` (horários do áudio; trechos pouco claros conferidos em `passe2_audio_normalizado.txt`). Texto ANTES conferido na cópia salva no início desta rodada (commit 91c435e com as suas figuras maiores); texto DEPOIS conferido nos arquivos atuais.
+
+## (w) Pedidas pelo orientador
+
+
+### Mudança 83: Título de volta ao do MRQ
+
+- **Onde:** Capa (dados_capa.tex, \TituloTrabalho); página de rosto.
+- **Origem:** reunião de 12/11 [00:00:48–00:01:29]: "Pensou no título novo? Senão eu vou mandar a MRQ mesmo" — (você) "Eu estou pedindo pra IA, porque eu não pensei em título novo" — "Então vai ter o MRQ" — "Tá bom. Ficou MRQ, quantificação por regressão sobre metacaracterísticas da distribuição dos [escores]. Eu gostei desse. [...] Eu vou mandar esse aqui para a Fabiana."; [00:07:38–00:07:42]: "Inclusive tem que mudar o título, né? Tem que ficar o MRQ aí" — "Sim".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** o título da capa (rodada anterior) não era o que o orientador enviou à secretaria.
+- **Texto ANTES:**
+
+  ```latex
+  \newcommand{\TituloTrabalho}{Aprendendo a quantificar a partir de metacaracterísticas da distribuição de escores}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \newcommand{\TituloTrabalho}{\NomeModelo: quantificação por regressão sobre metacaracterísticas da distribuição de escores}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. voltei ao título do commit 60ece27, o mesmo que o orientador leu na reunião;
+  2. mantive "escores" (o Whisper ouviu "códigos"; no texto todo o termo é "escores").
+- **Impacto em outras partes:** nenhum; o título só aparece na capa.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** média-alta: confira se é, letra por letra, o título do formulário enviado à Fabiana.
+
+### Mudança 84: Constatação (ii) sem a frase de González et al. (2024)
+
+- **Onde:** Seção 1, 3º parágrafo, constatação (ii); página 1.
+- **Origem:** reunião de 12/11 [00:09:24–00:10:27]: "É que aqui o seu texto leva para outro lugar: 'mostraram que métodos que funcionam bem sob mudança de probabilidade a priori podem falhar sob outros tipos de mudança de distribuição'. Mas por que você está trazendo essa frase? Porque você não vai tratar outras mudanças de distribuição [...] Importante é, mas não sei se ele contribui para as suas assertivas, as suas constatações. [...] se essa frase tivesse aqui ou não tivesse, não mudaria nada."
+- **Uso da quali da Isabella:** o orientador perguntou se você tinha olhado a quali da Isabella [00:08:14–00:08:21] logo antes de comentar esta frase. Consultei a p. 4 (PDF p. 5): a constatação ii) dela cita González et al. (2023) sobre robustez a diferentes mudanças de distribuição, que era a origem desta oração. Nada foi aproveitado: a mudança é uma remoção.
+- **Problema:** a oração tratava de outros tipos de mudança, que o trabalho não estuda: uma saída lateral no funil da introdução.
+- **Texto ANTES:**
+
+  ```latex
+  (ii) Nenhum quantificador supera os demais em todos os \datasets: a comparação de \citeasnoun{schumacher2025}, com 24 métodos e mais de 40 \datasets, chegou a essa conclusão, e \citeasnoun{gonzalez2024} mostraram que métodos que funcionam bem sob mudança na probabilidade a priori podem falhar sob outros tipos de mudança de distribuição.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  (ii) Nenhum quantificador supera os demais em todos os \datasets: a comparação de \citeasnoun{schumacher2025}, com 24 métodos e mais de 40 \datasets, chegou a essa conclusão.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi a oração sobre González et al. (2024);
+  2. a mesma ideia continua na Seção 2.1 ("métodos que funcionam bem sob ela podem falhar sob as outras"), onde os tipos de mudança são definidos.
+- **Impacto em outras partes:** gonzalez2024 continua citado na Seção 2.1.
+- **Efeito no tamanho:** reduz (~2 linhas).
+- **Confiança:** alta.
+
+### Mudança 85: Constatação (iii) reduzida à primeira frase, sem citar figura
+
+- **Onde:** Seção 1, 3º parágrafo, constatação (iii); página 1.
+- **Origem:** reunião de 12/11 [00:11:29–00:11:43]: "Essa frase está muito grande, para não confundir. E aqui também é melhor você não mencionar figuras aqui na introdução"; [00:12:27–00:12:36]: "essa primeira frase aqui, eu achei legal. [...] não está errado, mas eu acho que daí você já está especificando demais"; [00:15:25–00:15:41]: "'O erro dos quantificadores depende da distribuição dos scores do classificador e das hipóteses de cada método sobre ela', você pode citar o Alexandari e o Moreo. Se você quer entrar um pouco mais nisso, daí você entra lá dentro em trabalhos relacionados"; [00:41:28–00:41:36]: "Eu acho que dá pra tirar tudo de lá, desde como você fala 'como a probabilidade a posteriori calibradas' até a figura 4, deixa só as constatações".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** os exemplos (calibração no EM, histogramas com muitas classes) e a remissão à Figura 4 desviavam do caminho até a hipótese.
+- **Texto ANTES:**
+
+  ```latex
+  (iii) O erro dos quantificadores depende da distribuição dos escores do classificador e das hipóteses de cada método sobre ela, como a de probabilidades a posteriori calibradas, no EM \cite{alexandari2020}, e a de distribuições representadas por histogramas, que limita o uso dos métodos de correspondência com muitas classes \cite{moreo2025}; além disso, varia com a prevalência real do \batch (Figura~\ref{fig:prev}).
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  (iii) O erro dos quantificadores depende da distribuição dos escores do classificador e das hipóteses de cada método sobre ela \cite{alexandari2020,moreo2025}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. mantive a primeira oração, que o orientador aprovou, com as duas citações juntas;
+  2. removi tudo de "como a de probabilidades a posteriori calibradas" até "(Figura~\ref{fig:prev})", como ele indicou;
+  3. o detalhe da calibração já está na Seção 2.2 (EMQ-BCTS); o dos histogramas foi para a Seção 2.2 (mudança sobre o KDEy-ML, abaixo).
+- **Impacto em outras partes:** a Figura 4 deixa de ser citada na introdução e continua na Seção 4.1.
+- **Efeito no tamanho:** reduz (~3 linhas).
+- **Confiança:** alta.
+
+### Mudança 86: Parágrafo do meta-aprendizado: só trabalhos no nível do batch, RQ como stacking e lacuna sem a explicação final
+
+- **Onde:** Seção 1, 4º parágrafo; páginas 1–2.
+- **Origem:** reunião de 12/11 [00:22:59–00:23:18]: "talvez fosse o caso de comentar aqui, no trabalho do Gomes, deixar para comentar só lá para frente, para baixo, e fala só dos que trabalham no nível de batch"; [00:23:21–00:23:43]: "enquadra diretamente aqui o MLQ, só que daí pra recomendação [...] o QuaNet você tem que dar uma confirmada depois, o que ele usa mais? Se ele só pega as predições, a gente pode enquadrar ele lá no stack"; [00:23:59–00:24:55]: "um dos caminhos para explorar, essa frase ficou legal [...] Outro trabalho com uma ideia similar, baseada em meta-aprendizado, é o HistNetQ [...] Você pode até colocar um pouco mais ali, que projeta um espaço latente e extrai histogramas [...] outras abordagens [...] baseiam-se numa estratégia de stacking olhando por batch, aí você pode citar se for o caso do QuaNet ele entra ali, se não ele fica no de meta-learning, daí você comenta do RQ"; [00:21:31–00:21:47]: "É importante você deixar claro aqui nessa frase que ele usa as estimativas dos batchs"; [00:40:52–00:40:58]: "você vai tirar esse, 'os dois primeiros escolhem quantificadores existentes', tira esse até o final".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a introdução geral do meta-aprendizado e o trabalho de Gomes et al. (nível do dataset) misturavam meta-aprendizado e stacking e desviavam do batch; a explicação depois da lacuna repetia o que já tinha sido dito.
+- **Texto ANTES:**
+
+  ```latex
+  O meta-aprendizado oferece um caminho para explorar essas características: nele, cada tarefa é descrita por metacaracterísticas, medidas extraídas dos dados, e um modelo aprende a relação entre essas medidas e o comportamento dos algoritmos \cite{brazdil2022,rivolli2022}. No grupo de pesquisa em que este trabalho se insere, o meta-aprendizado foi usado para recomendar quantificadores: \citeasnoun{gomes2024} recomendaram o quantificador mais adequado a cada \dataset, e o MLQ (\textit{Meta-Learning Quantification}) recomenda um quantificador para cada \batch a partir de metacaracterísticas extraídas dos atributos do próprio \batch \cite{maletzke2020}. Outros métodos aprendem diretamente com \batches de prevalência conhecida: a QuaNet combina as predições do classificador às estimativas de métodos de contagem \cite{esuli2018}, a HistNetQ trata o \batch como um conjunto, com camadas invariantes à permutação \cite{perezmon2024}, e o RQ ajusta um regressor que leva as prevalências estimadas por um quantificador às prevalências reais \cite{moreo2023}. Nenhum desses trabalhos, porém, estima a prevalência diretamente a partir de metacaracterísticas explícitas da distribuição dos escores de cada \batch: os dois primeiros escolhem entre quantificadores existentes, as redes neurais aprendem representações do \batch que não são explícitas, e o RQ parte apenas das prevalências já estimadas.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Um dos caminhos para explorar essas características é o meta-aprendizado, em que um modelo aprende a partir de metacaracterísticas, medidas extraídas dos dados que descrevem cada tarefa \cite{brazdil2022,rivolli2022}; aqui, cada tarefa é um \batch. No grupo de pesquisa em que este trabalho se insere, o MLQ (\textit{Meta-Learning Quantification}) descreve cada \batch por metacaracterísticas extraídas dos seus atributos, mas as usa para recomendar o quantificador mais adequado a ele, e não para estimar a prevalência \cite{maletzke2020}. Com uma ideia semelhante, a HistNetQ, uma rede neural treinada com \batches de prevalência conhecida, projeta os exemplos de cada \batch em um espaço latente, descreve o \batch por histogramas nesse espaço e estima a sua prevalência diretamente \cite{perezmon2024}. A QuaNet, também uma rede neural treinada com \batches, combina as probabilidades a posteriori e as representações vetoriais dos exemplos às estimativas de métodos de contagem \cite{esuli2018}. Já o RQ segue uma estratégia de \textit{stacking}: ajusta um regressor que leva as prevalências estimadas por um quantificador em \batches de prevalência conhecida às prevalências reais desses \batches \cite{moreo2023}. Nenhum desses trabalhos, porém, estima a prevalência diretamente a partir de metacaracterísticas explícitas da distribuição dos escores de cada \batch.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. abri com "Um dos caminhos para explorar essas características é o meta-aprendizado", a frase que o orientador elogiou, com a definição de metacaracterística encurtada e "aqui, cada tarefa é um batch";
+  2. tirei Gomes et al. (2024) da introdução; o trabalho continua na Seção 2.3;
+  3. MLQ: mantido, agora com "mas as usa para recomendar o quantificador mais adequado a ele, e não para estimar a prevalência";
+  4. HistNetQ: descrita como ele sugeriu (espaço latente e histogramas). Conferi no artigo (arXiv 2403.15123): "HistNetQ models histograms on the latent representations of the (potentially high-dimensional) data", numa abordagem "that eliminates the need for classification as an intermediary step";
+  5. QuaNet: conferi no artigo (arXiv 1809.00836, Seção 2): a entrada é a lista de pares ⟨Pr(c|x), embedding do documento⟩, ordenada por Pr(c|x); a saída da LSTM é concatenada às estimativas do CC, ACC, PCC e PACC e às taxas tpr/fpr. Como ela não usa só as predições, ficou junto da HistNetQ, e não no stacking, como o orientador indicou para esse caso (você mesmo disse isso em [00:45:14–00:45:28]);
+  6. RQ: "segue uma estratégia de stacking" e deixa claro que as prevalências são estimadas em batches, como ele pediu; o stacking é explicado na Seção 2.3;
+  7. lacuna: mantive "Nenhum desses trabalhos [...] de cada batch." e removi a explicação final.
+- **Impacto em outras partes:** Seção 2.3 explica o stacking (mudança abaixo); Seção 3.2 diz por que a HistNetQ não está na avaliação.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta na estrutura; média em "aqui, cada tarefa é um batch" (redação minha).
+
+### Mudança 87: Retomada da constatação (iii) entre a lacuna e a hipótese
+
+- **Onde:** Seção 1, final do 4º parágrafo; páginas 1–2.
+- **Origem:** reunião de 12/11 [00:27:24–00:27:55]: "onde está a lacuna que você está cutucando aqui? É olhar para os scores que são produzidos pelo batch. E daí vem de onde? Vem de uma das assertivas [...] 'O erro dos quantificadores depende da distribuição dos scores do classificador e das hipóteses sobre ela'. Então, essa é uma das assertivas que vai fomentar essa tua hipótese"; [00:34:26–00:34:54]: "entre o parágrafo da hipótese e o anterior, que você comenta dos métodos, parece que está faltando [...] retomar aquela assertiva 3 [...] daí você só retoma"; [00:37:55–00:39:00]: "o quantificador [...] principalmente esses ali que se baseiam em distribuição, eles vão olhar para a distribuição dos scores, seja o PCC, o ACC, eles resumem [...] E se o algoritmo aprende sobre os scores, você olhar para esses scores, para além do que o quantificador consegue aplicar, você consegue extrair mais informação"; [00:41:03–00:41:13]: "Aí fica faltando só um pequeno link entre esse parágrafo dos métodos. Link não. Aparecer alguma coisa da tua assertiva 3 ali."
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a hipótese surgia "do nada" depois da lacuna, sem ligação com a constatação que a fundamenta.
+- **Texto ANTES:**
+
+  ```latex
+  (não havia esta frase)
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Os quantificadores que partem de um classificador usam esses escores, mas os resumem segundo as hipóteses de cada método, por exemplo em contagens ou médias, e, como indica a constatação (iii), o erro deles depende dessa distribuição e dessas hipóteses.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei uma frase logo depois da lacuna e antes da hipótese, com o raciocínio do orientador: os quantificadores olham para os escores, mas os resumem (contagens, médias) segundo as suas hipóteses, e é disso que o erro depende (constatação iii);
+  2. não citei PCC nem ACC pelo nome porque a introdução não os define; "contagens ou médias" são os exemplos dele.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~2 linhas).
+- **Confiança:** média: a redação é minha, a partir do raciocínio do orientador; confira se diz o que você quer.
+
+### Mudança 88: Hipótese sem o critério do erro absoluto
+
+- **Onde:** Seção 1, 5º parágrafo; página 2.
+- **Origem:** reunião de 12/11 [00:29:42–00:29:55]: "essa questão de a gente falar do erro aqui, é melhor tirar, porque isso aqui é algo que está subjacente. Você já está fazendo algo para tentar melhorar, não está para tentar piorar"; [00:30:26–00:30:41]: "a tua hipótese vem a partir das tuas assertivas [...] que existe informação importante a ser explorada nos batchs, em especial [...] nos scores produzidos pelo classificador"; [00:31:08–00:31:11]: "e a prevalência desse batch, você quer dizer, né?"; [00:37:02–00:37:24]: "Agora sim, o regressor que aprende, com batches amostrados do conjunto de treinamento, a relação entre metacaracterísticas da distribuição e a prevalência de cada batch"; [00:40:12–00:40:20]: "e esse final da hipótese não precisa ser colocado, por isso que eu falo que tem que reformular, que não é para você linkar com uma questão para reduzir o erro"; [00:36:26–00:36:38]: "você colocou quantificador de referência [...] Só quantificadores."
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a segunda frase amarrava a hipótese a uma métrica (erro absoluto menor), o que o orientador considera implícito em qualquer proposta; "a relação [...] e a prevalência deve estimar" ficava ambíguo.
+- **Texto ANTES:**
+
+  ```latex
+  Diante dessa lacuna, a hipótese deste trabalho é que a distribuição dos escores de um \batch traz informação sobre a sua prevalência além da que os quantificadores de referência aproveitam. Se for assim, um regressor que aprende, com \batches amostrados do conjunto de treinamento, a relação entre metacaracterísticas dessa distribuição e a prevalência deve estimar prevalências com erro absoluto menor que o do quantificador de referência de melhor desempenho em cada cenário, sob mudança na probabilidade a priori.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Diante dessa lacuna, a hipótese deste trabalho é que, sob mudança na probabilidade a priori, a distribuição dos escores de um \batch traz informação sobre a sua prevalência além da que os quantificadores aproveitam. Se for assim, essa informação pode ser extraída por um regressor que aprende, com \batches amostrados do conjunto de treinamento, a relação entre metacaracterísticas dessa distribuição e a prevalência de cada \batch.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi "deve estimar prevalências com erro absoluto menor que o do quantificador de referência de melhor desempenho em cada cenário";
+  2. "e a prevalência" passou a "e a prevalência de cada batch", a ambiguidade que o orientador apontou em [00:28:47–00:29:13];
+  3. a segunda frase passou a dizer que essa informação pode ser extraída por um regressor (a palavra é do orientador, em [00:38:59]);
+  4. "sob mudança na probabilidade a priori" saiu do fim e foi para a primeira frase, para manter o escopo;
+  5. "quantificadores de referência" virou "quantificadores", aqui e na Seção 5.
+- **Impacto em outras partes:** Seção 5, 1º parágrafo, repete a hipótese (mudança abaixo); o parágrafo gerado \ConclusaoParcial continua julgando a hipótese pelo AE em relação à melhor referência e não mudou.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta na retirada do erro; média em "Só quantificadores" (trecho de áudio pouco claro).
+
+### Mudança 89: Seções 2.3 e 2.4 unidas: meta-aprendizado e trabalhos relacionados, com o stacking explicado no RQ
+
+- **Onde:** Seção 2.3 (antigas 2.3 e 2.4); páginas 4–5.
+- **Origem:** reunião de 12/11 [00:43:06–00:43:29]: "Nessa sessão do meta-aprendizado e stacking, que é a 2.3 e a 2.4, eu ainda estou em dúvida se é melhor deixar separado ou juntar. Porque do jeito que está aqui, parece que a 2.3 está meio um pouco perdida"; [00:45:49–00:45:54]: "Para mim é o meta-learning [...] Eu colocaria tudo em meta-learning"; [00:47:08–00:48:32]: "Se você quiser facilitar a vida [...] talvez juntar as duas aqui, a 2.3, a 2.4, focar no meta aprendizado mesmo, e daí só na hora que for falar do RQ, categorizar ele também como meta aprendizado, mas com uma estrutura de stack [...] aí você explica brevemente [...] um quantificador é aplicado a batches extraídos de uma parte separada no treinamento, um regressor multi-saída [...] senão [...] o texto fica um pouco deslocado"; [00:51:59–00:52:04]: "e pensar se junta ou se vale a pena juntar os trabalhos relacionados".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a 2.3 parecia "perdida" e a 2.4 tinha um parágrafo só.
+- **Texto ANTES:**
+
+  ```latex
+  \subsection{Meta-aprendizado e \textit{stacking}}
+  [...]
+  No \textit{stacking}, as predições de um ou mais modelos de nível 0 são a entrada de um modelo de nível 1, treinado para prever a mesma variável \cite{wolpert1992}. Para que o modelo de nível 1 aprenda como os de nível 0 se comportam em dados novos, as predições usadas no seu treinamento vêm de exemplos que não participaram do treinamento dos modelos de nível 0, por exemplo por validação cruzada \cite{wolpert1992}. As duas ideias se cruzam: as predições de um modelo base podem ser tratadas como metacaracterísticas, e o meta-alvo pode ser a própria variável que o modelo base prevê.
+
+  \subsection{Trabalhos relacionados}
+  \label{sec:relacionados}
+  [...]
+  A QuaNet \cite{esuli2018} e a HistNetQ \cite{perezmon2024} aprendem com \batches de prevalência conhecida por meio de redes neurais, [...]
+  Por fim, o RQ \cite{moreo2023} aplica o \textit{stacking} a \batches: um quantificador é aplicado a \batches extraídos de uma parte separada do treinamento, e um regressor multissaída aprende a levar as prevalências estimadas às prevalências reais.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \subsection{Meta-aprendizado e trabalhos relacionados}
+  \label{sec:meta}
+  \label{sec:relacionados}
+  [...]
+  A QuaNet \cite{esuli2018}, agregativa, e a HistNetQ \cite{perezmon2024}, não agregativa, aprendem com \batches de prevalência conhecida por meio de redes neurais, [...]
+  Por fim, o RQ \cite{moreo2023} também pode ser visto como meta-aprendizado no nível do \batch, mas com a estrutura do \textit{stacking}, em que as predições de modelos de nível 0 são a entrada de um modelo de nível 1, treinado para prever a mesma variável com predições feitas em exemplos que não participaram do treinamento dos de nível 0, para que aprenda como eles se comportam em dados novos \cite{wolpert1992}. No RQ, um quantificador é aplicado a \batches extraídos de uma parte separada do treinamento, e um regressor multissaída aprende a levar as prevalências estimadas às prevalências reais.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. juntei as duas subseções em "Meta-aprendizado e trabalhos relacionados", com os dois rótulos (sec:meta e sec:relacionados), para as remissões continuarem válidas;
+  2. o 1º parágrafo (conceito de meta-aprendizado) ficou igual; o antigo parágrafo da 2.4 virou o 2º;
+  3. o parágrafo próprio do stacking saiu: a definição (nível 0 e nível 1, mesma variável, predições feitas fora do treinamento do nível 0, Wolpert) passou para a frase do RQ, que agora o apresenta como meta-aprendizado no nível do batch com estrutura de stacking, como o orientador propôs;
+  4. a frase "As duas ideias se cruzam [...]" saiu, porque a do RQ já diz isso;
+  5. QuaNet "agregativa" e HistNetQ "não agregativa", conforme os artigos (ver a mudança do 4º parágrafo da introdução), para apoiar a frase nova da Seção 3.2.
+- **Impacto em outras partes:** Seção 3.1: a remissão "(Seção~\ref{sec:relacionados})" saiu (mudança abaixo); o texto não tem mais Seção 2.4.
+- **Efeito no tamanho:** reduz (~6 linhas).
+- **Confiança:** alta; o orientador deixou a decisão com você ("pensar se junta"). Se preferir separado, a versão anterior está no commit 91c435e.
+
+### Mudança 90: KDEy-ML: por que os histogramas limitam o multiclasse (detalhe que saiu da introdução)
+
+- **Onde:** Seção 2.2, parágrafo dos métodos de correspondência; página 4.
+- **Origem:** reunião de 12/11 [00:15:36–00:15:41], sobre os detalhes da constatação (iii): "Se você quer entrar um pouco mais nisso, daí você entra lá dentro em trabalhos relacionados".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** com a constatação (iii) encurtada, o motivo da citação moreo2025 deixou de aparecer no texto.
+- **Texto ANTES:**
+
+  ```latex
+  o KDEy-ML troca os histogramas por densidades multivariadas estimadas por núcleos e obtém as proporções por máxima verossimilhança \cite{moreo2025}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  o KDEy-ML troca os histogramas, que no multiclasse descrevem os escores de cada classe separadamente e perdem a informação conjunta entre as classes, por densidades multivariadas estimadas por núcleos e obtém as proporções por máxima verossimilhança \cite{moreo2025}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei à frase do KDEy-ML o motivo da troca, conferido no resumo do artigo (arXiv 2401.00490): "Current DM approaches model the involved populations by means of histograms of posterior probabilities [...] their application to the multiclass setting is suboptimal since the histograms become class-specific, thus missing the opportunity to model inter-class information";
+  2. pus na Seção 2.2, onde o KDEy-ML é descrito, e não na 2.3; o detalhe da calibração do EM já estava na 2.2 (EMQ-BCTS).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta (é opcional: o orientador disse "se você quer entrar um pouco mais nisso").
+
+### Mudança 91: Seção 3.1: remissão ajustada à seção unida
+
+- **Onde:** Seção 3.1, 1º parágrafo; página 5.
+- **Origem:** consequência da união das Seções 2.3 e 2.4.
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** "Seção 2.3" e "Seção 2.4" passaram a ser a mesma seção, e a frase ficaria "da Seção 2.3: como o MLQ e o SMQ (Seção 2.3)".
+- **Texto ANTES:**
+
+  ```latex
+  O \NomeModelo{} combina as duas ideias da Seção~\ref{sec:meta}: como o MLQ e o SMQ (Seção~\ref{sec:relacionados}), descreve
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O \NomeModelo{} combina as duas ideias da Seção~\ref{sec:meta}: como o MLQ e o SMQ, descreve
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi a segunda remissão; o resto da frase, incluindo "como no stacking", não mudou (ver as pendências).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 92: Seção 3.2: por que a HistNetQ não está na avaliação
+
+- **Onde:** Seção 3.2, parágrafo dos quantificadores de referência; página 7.
+- **Origem:** reunião de 12/11 [00:25:56–00:26:30]: "O problema de a gente colocar o HistNetQ aqui e o QuaNet, principalmente o HistNetQ, ele vai levar uma pergunta natural pra gente aqui, porque a gente não colocou ele na avaliação." — (você) "do meu ponto de vista não tem sentido usar um método que não é agregativo dentro da avaliação que a gente está fazendo." — "Isso, tá. Então é importante deixar claro isso."
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a HistNetQ é citada na introdução e na Seção 2.3, mas o texto não dizia por que ela não entra na comparação.
+- **Texto ANTES:**
+
+  ```latex
+  além de EMQ e EMQ-BCTS, do QuaPy. Os métodos que dependem
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  além de EMQ e EMQ-BCTS, do QuaPy. Todos são agregativos, como o \NomeModelo{}, porque a comparação avalia formas de estimar a prevalência a partir das predições de um classificador; por isso, métodos não agregativos, como a HistNetQ, não foram incluídos. Os métodos que dependem
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei a justificativa que você deu na reunião, logo depois da lista dos quantificadores de referência, onde o leitor procura o que foi comparado;
+  2. não a pus na introdução, para não abrir uma saída lateral no funil.
+- **Impacto em outras partes:** a QuaNet é agregativa (Seção 2.2 e artigo), então esta frase não explica por que ela ficou de fora: ver as pendências.
+- **Efeito no tamanho:** aumenta (~2 linhas).
+- **Confiança:** média: a justificativa é sua; a redação é minha.
+
+### Mudança 93: Seção 5: hipótese repetida igual à da introdução
+
+- **Onde:** Seção 5, 1º parágrafo; página 12.
+- **Origem:** consequência da mudança na hipótese ([00:36:26–00:36:38], "Só quantificadores").
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a Seção 5 repete a hipótese e precisa usar as mesmas palavras da introdução.
+- **Texto ANTES:**
+
+  ```latex
+  A hipótese deste trabalho é que a distribuição dos escores de um \batch traz informação sobre a sua prevalência além da que os quantificadores de referência aproveitam.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  A hipótese deste trabalho é que a distribuição dos escores de um \batch traz informação sobre a sua prevalência além da que os quantificadores aproveitam.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. "quantificadores de referência" → "quantificadores"; o parágrafo gerado que vem depois (\ConclusaoParcial) não mudou.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** média (segue a decisão sobre "Só quantificadores").
