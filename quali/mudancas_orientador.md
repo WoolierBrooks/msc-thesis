@@ -1,0 +1,1276 @@
+# Registro das mudanças (correções da reunião de 11/11/2026)
+
+Gerado por `gerar_registro.py`: cada texto ANTES foi conferido na cópia salva antes das edições e cada texto DEPOIS no arquivo atual. Trechos gerados por script (macros) aparecem já expandidos.
+Numeração na ordem do texto, da introdução ao final, dentro de cada bloco.
+
+## (a) Pedidas pelo orientador (incluindo as que usam a quali da Isabella)
+
+
+### Mudança 1: Exemplos concretos de aplicação no lugar da lista de áreas
+
+- **Onde:** Seção 1 (Introdução), 1º parágrafo, última frase; página 1.
+- **Origem:** comentário do orientador [00:11:44–00:12:09]: "E daí você fala que é importante para as áreas de ciências sociais, epidemiologia, análise de sentimentos, pesquisa de mercado. Ali, nesse caso, eu acho que é melhor você citar alguns exemplos de aplicação, tá, Júlio? [...] Se você tem muitos, dois, três exemplos, já é suficiente".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a lista de áreas era vaga e citava o KDEy (moreo2025), que não trata de aplicações.
+- **Texto ANTES:**
+
+  ```latex
+  Ciências sociais, epidemiologia, análise de sentimentos e pesquisa de mercado são áreas que precisam desse tipo de estimativa \cite{moreo2025}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Estimar a proporção de mensagens positivas sobre um produto em uma rede social, a composição da fauna marinha a partir de imagens e o número de mosquitos transmissores de doenças capturados por uma armadilha são exemplos dessa tarefa \cite{maletzke2020}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei a lista de quatro áreas por três exemplos concretos;
+  2. os três exemplos são os que Maletzke et al. (2020) dão na introdução do artigo do IJCAI (conferido no PDF): tweets positivos sobre um produto, ecologia marinha a partir de imagens e mosquitos transmissores capturados em armadilhas;
+  3. troquei a citação moreo2025 por maletzke2020, que já estava no .bib e não era citado.
+- **Impacto em outras partes:** nenhum; maletzke2020 passa a aparecer na lista de referências.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 2: MLQ (Prof. André Maletzke) na introdução
+
+- **Onde:** Seção 1, 4º parágrafo, depois da frase sobre Gomes et al. (2024); página 1.
+- **Origem:** comentário do orientador [00:13:07–00:13:31]: "Que daria para incluir também, seria importante incluir. [...] Tem um trabalho do professor André, que é precursor disso, que é uma versão inicial do meta-learning para quantificação, que é o MLQ"; [00:16:12]: "Então, talvez valha a pena citar aqui também."
+- **Uso da quali da Isabella:** consultei a p. 1 da quali (PDF p. 2): "Maletzke et al. (2021) propuseram o framework Meta-Learning Quantification (MLQ)"; a entrada correspondente na lista dela (p. 15) é o artigo do IJCAI-20 "The importance of the test set size in quantification assessment". Conferi no PDF do artigo que o MLQ é proposto ali (Seção 5); o ano correto é 2020. Aproveitei só a referência, que já estava no meu .bib (maletzke2020); o texto é meu.
+- **Problema:** o trabalho precursor do grupo, de meta-aprendizado por batch, não era citado.
+- **Texto ANTES:**
+
+  ```latex
+  \citeasnoun{gomes2024} usaram metacaracterísticas de \datasets para recomendar o quantificador mais adequado a cada \dataset.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \citeasnoun{gomes2024} usaram metacaracterísticas de \datasets para recomendar o quantificador mais adequado a cada \dataset, e \citeasnoun{maletzke2020} já haviam proposto o MLQ (\textit{Meta-Learning Quantification}), que recomenda um quantificador para cada \batch a partir de metacaracterísticas extraídas dos atributos do próprio \batch.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei o MLQ logo depois de Gomes et al. (2024), como o orientador pediu;
+  2. a descrição (recomendação por batch, metacaracterísticas extraídas dos atributos do batch) foi conferida na Seção 5 do artigo do IJCAI-20, onde o nome MLQ aparece;
+  3. a diferença para o MRQ (atributos × distribuição dos escores) fica explícita na Seção 2.3.
+- **Impacto em outras partes:** Seção 2.3 descreve o MLQ com mais detalhe.
+- **Efeito no tamanho:** aumenta (~2 linhas).
+- **Confiança:** alta.
+
+### Mudança 3: RQ (Moreo, Francisco e Sebastiani) na lista de quantificadores que aprendem com batches
+
+- **Onde:** Seção 1, 4º parágrafo, final; página 1.
+- **Origem:** comentário do orientador [00:16:33–00:16:42]: "Aí tem um outro estudo, que também eu acho que está na qualificação da Isabela, que é do Morel"; [00:18:27–00:18:32]: "Então, talvez, incluir ele também nessa lista que você mencionou, com a NET, o STNET".
+- **Uso da quali da Isabella:** procurei o trabalho na quali (todas as páginas e a lista de referências): não está lá; Moreo só aparece no QuaPy (2021) e em González, Moreo e Sebastiani (2024). Por isso não aproveitei nada da quali aqui; a referência veio da busca na internet (arXiv 2211.08063 lido; versão publicada na ACM TKDD, DOI 10.1145/3606264), e o seu artigo SMQ já a cita (ref. 22). A "confusão" de que o orientador falou parece ser a sigla MLQ: no artigo do Moreo ela significa multi-label quantification.
+- **Problema:** o trabalho de regressão sobre as prevalências estimadas por um quantificador, o mais próximo do MRQ quanto ao uso de um regressor, não era citado. A frase sobre regressão sobre distribuições saiu daqui e foi para a 2.3.
+- **Texto ANTES:**
+
+  ```latex
+  e a HistNetQ trata o \batch como um conjunto, com camadas invariantes à permutação \cite{perezmon2024}. Nos dois casos, o problema é uma regressão sobre distribuições, em que cada distribuição é observada apenas por uma amostra \cite{szabo2016}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  a HistNetQ trata o \batch como um conjunto, com camadas invariantes à permutação \cite{perezmon2024}, e o RQ ajusta um regressor que leva as prevalências estimadas por um quantificador às prevalências reais \cite{moreo2023}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. incluí o RQ na mesma enumeração da QuaNet e da HistNetQ;
+  2. a descrição foi conferida na Seção 5.2.1 do artigo (arXiv 2211.08063): um regressor multissaída aprende a levar as prevalências "não corrigidas" do quantificador às verdadeiras;
+  3. movi a frase sobre regressão sobre distribuições (szabo2016) para a Seção 2.3, onde descrevo QuaNet e HistNetQ.
+- **Impacto em outras partes:** nova entrada moreo2023 no .bib (% VERIFICAR); Seção 2.3 descreve o RQ como stacking.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 4: Parágrafo de assertivas (constatações) antes da hipótese
+
+- **Onde:** Seção 1, novo 5º parágrafo; páginas 1–2.
+- **Origem:** comentário do orientador [00:31:27–00:31:33]: "Mas a gente precisa fundamentar essa tua hipótese, tá? Ela precisa vir de algumas assertivas"; [00:35:27–00:35:38]: "na qualificação da Isabela, ela estruturou ali algumas assertivas que eu acho que você pode incluir no teu trabalho, para além dessas que você já tem"; [00:36:09]: "Até referenciar talvez o trabalho do Iberamia".
+- **Uso da quali da Isabella:** consultei a p. 4 da quali (PDF p. 5), fim da seção "Quantificação": constatações i)–iii) com citações. Aproveitei só a estrutura (lista numerada de constatações antes da hipótese); o conteúdo e as referências são do seu trabalho. A constatação (i) dela usa o mesmo artigo do IJCAI-20, que já estava no seu .bib.
+- **Problema:** a hipótese não tinha fundamentação explícita.
+- **Texto ANTES:**
+
+  ```latex
+  (não havia este parágrafo)
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Esses trabalhos e os resultados empíricos da área permitem reunir algumas constatações: (i) o desempenho de um quantificador muda com o tamanho e a composição dos \batches de teste \cite{maletzke2020}; (ii) nenhum quantificador supera os demais em todos os \datasets e tipos de mudança de distribuição \cite{schumacher2025,gonzalez2024}; e (iii) o erro dos quantificadores depende da distribuição dos escores do classificador, como visto acima, e varia com a prevalência real do \batch (Figura~\ref{fig:prev}). Em conjunto, essas constatações indicam que as características de cada \batch, e não só a sua prevalência, influenciam o resultado da quantificação.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. criei um parágrafo com constatações numeradas, na mesma forma (lista de constatações que leva à hipótese) que a Isabella usou;
+  2. (i) vem do IJCAI-20 (maletzke2020), cujo resumo diz que o tamanho do conjunto de teste muda o desempenho;
+  3. (ii) retoma Schumacher et al. (2025) e González et al. (2024), já citados;
+  4. (iii) junta o que o 3º parágrafo já diz sobre os escores com a Figura 4 (constatação empírica sua, sugerida pelo orientador em [00:33:32–00:33:43]);
+  5. havia uma constatação (iv), com o seu artigo do IBERAMIA; ela foi removida a seu pedido em 12/11, e o artigo continua citado na Seção 2.3 e na Seção 3.1;
+  6. fechei com a conclusão que o orientador formulou em [00:36:33–00:36:37] (as características do batch são relevantes).
+- **Impacto em outras partes:** maletzke2020 passa a ser citado.
+- **Efeito no tamanho:** aumenta (~5 linhas).
+- **Confiança:** alta (texto aprovado por você em 12/11).
+
+### Mudança 5: Hipótese reformulada e fundamentada
+
+- **Onde:** Seção 1, parágrafo da hipótese (agora o 6º); página 2.
+- **Origem:** comentário do orientador [00:30:47–00:31:19]: "Eu até escrevi ali no comentário, parece um pouco rasa [...] tudo que a gente propõe, a gente propõe de certo modo pra melhorar em algum sentido"; [00:36:33–00:36:37]: "a hipótese é que as características que compõem o batch, são relevantes também para a quantificação".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a hipótese só dizia que o erro seria menor, o que vale para qualquer proposta; faltava o porquê.
+- **Texto ANTES:**
+
+  ```latex
+  A hipótese deste trabalho é que, sob mudança na probabilidade a priori, esse regressor estima prevalências com erro absoluto menor que o do quantificador de referência de melhor desempenho em cada cenário.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  A hipótese deste trabalho é que a distribuição dos escores de um \batch traz informação sobre a sua prevalência além da que os quantificadores de referência aproveitam. Se for assim, um regressor que aprende, com \batches amostrados do conjunto de treinamento, a relação entre metacaracterísticas dessa distribuição e a prevalência deve estimar prevalências com erro absoluto menor que o do quantificador de referência de melhor desempenho em cada cenário, sob mudança na probabilidade a priori.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. a primeira frase passou a enunciar a hipótese de fundo (a distribuição dos escores do batch carrega informação), como o orientador formulou;
+  2. a segunda frase mantém a consequência testável que já existia (erro menor que o da melhor referência em cada cenário), agora derivada da primeira;
+  3. "esse regressor" deixou de existir como antecedente (o §5 saiu), por isso o regressor é descrito na própria frase.
+- **Impacto em outras partes:** Seção 5 retoma a primeira frase da hipótese e a confronta com os resultados.
+- **Efeito no tamanho:** aumenta (~2 linhas).
+- **Confiança:** alta (aprovada por você em 12/11: "O resto está ok").
+
+### Mudança 6: Parágrafo "Este projeto propõe o MRQ..." retirado da introdução
+
+- **Onde:** Seção 1, antigo 5º parágrafo; página 2 da versão anterior.
+- **Origem:** comentários do orientador [00:30:20–00:30:29]: "esse parágrafo aqui de esse projeto propõe [...] ou deixa no final da introdução, ou incorpora ele lá na seção 1.1"; [00:24:32–00:24:35] (árvores): "é melhor deixar genérico, né? Um regressor estima o vetor de prevalências"; [00:25:19–00:25:23] (calibração): "é só remover essa palavra de calibração. O regressor é treinado com batches amostrados do próprio conjunto de treinamento"; [00:28:00–00:28:13] (última frase): "remover ou mover pra outro lugar [...] tirar essa parte que o regressor aprende uma correção dessa estimativa".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o parágrafo repetia o objetivo geral, adiantava o método (árvores, estimativa do EM) e usava "calibração" e "correção".
+- **Texto ANTES:**
+
+  ```latex
+  Este projeto propõe o \NomeModelo{} (\textit{\NomeModeloExtenso}), que aplica a lógica do meta-aprendizado no nível do \batch. Cada \batch é descrito por metacaracterísticas da distribuição dos escores de um classificador, e um regressor baseado em árvores de decisão estima o vetor de prevalências a partir delas. O regressor é treinado com \batches de calibração amostrados do próprio conjunto de treinamento. As metacaracterísticas podem incluir a estimativa do EM; nesse caso, o regressor aprende uma correção dessa estimativa.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  (parágrafo removido; o conteúdo passou para o objetivo geral, na mudança seguinte)
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi o parágrafo da introdução (opção "incorporar na 1.1", que você não contestou);
+  2. a ideia central (meta-aprendizado no nível do batch, descrição por metacaracterísticas dos escores, regressor treinado com batches do treinamento) foi para o objetivo geral;
+  3. não levei "baseado em árvores de decisão" (item 7), "de calibração" (item 6) nem a frase sobre a estimativa do EM e a "correção" (item 8).
+- **Impacto em outras partes:** objetivo geral (mudança seguinte); a hipótese deixou de usar "esse regressor".
+- **Efeito no tamanho:** reduz (~4 linhas).
+- **Confiança:** alta.
+
+### Mudança 7: Objetivo geral com o conteúdo do antigo §5
+
+- **Onde:** Seção 1.1, 1º parágrafo; página 2.
+- **Origem:** comentário do orientador [00:29:25–00:29:36]: "Que é o que você coloca ali no início da sessão 1.1. O objetivo geral é propor e avaliar o MRQ [...] então ali é o teu objetivo, que é a mesma frase."
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o objetivo geral e o §5 diziam a mesma coisa com palavras diferentes.
+- **Texto ANTES:**
+
+  ```latex
+  O objetivo geral é propor e avaliar o \NomeModelo{}, um quantificador que estima o vetor de prevalências de um \batch por regressão multissaída sobre metacaracterísticas da distribuição dos escores de um classificador, em cenários binários e multiclasse.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O objetivo geral é propor e avaliar o \NomeModelo{} (\textit{\NomeModeloExtenso}), um quantificador que aplica o meta-aprendizado no nível do \batch: cada \batch é descrito por metacaracterísticas da distribuição dos escores de um classificador, e um regressor multissaída, treinado com \batches amostrados do próprio conjunto de treinamento, estima o vetor de prevalências a partir delas, em cenários binários e multiclasse.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei o nome por extenso (antes estava no §5);
+  2. acrescentei "aplica o meta-aprendizado no nível do batch" e "treinado com batches amostrados do próprio conjunto de treinamento", vindos do §5;
+  3. mantive "regressor multissaída" sem mencionar árvores.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 8: Objetivo específico 1: "batches de treinamento"
+
+- **Onde:** Seção 1.1, item 1; página 2.
+- **Origem:** comentário do orientador [00:22:06–00:22:22] e [00:37:56–00:38:06]: "a minha sugestão é só tirar a questão da palavra calibração pra esse momento".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** "batches de calibração" remete a calibração de probabilidades, que o orientador quer evitar por ora.
+- **Texto ANTES:**
+
+  ```latex
+  \item formalizar o \NomeModelo{}: geração dos \batches de calibração a partir do conjunto de treinamento, extração das metacaracterísticas e treinamento do regressor;
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \item formalizar o \NomeModelo{}: geração dos \batches de treinamento a partir do conjunto de treinamento, extração das metacaracterísticas e treinamento do regressor;
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei "de calibração" por "de treinamento" (termo aprovado por você).
+- **Impacto em outras partes:** a mesma troca foi feita em todo o texto (mudanças nas Seções 3, 4, 5 e no Apêndice D) e nas Figuras 1, 8 e 10.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 9: Objetivo específico 2 sem "baseados em árvores"
+
+- **Onde:** Seção 1.1, item 2; página 2.
+- **Origem:** comentário do orientador [00:38:15–00:38:22]: "A questão, de novo, né, somente em árvores".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** restringir a árvores exigiria justificativa.
+- **Texto ANTES:**
+
+  ```latex
+  descritores derivados do algoritmo EM, e comparar regressores baseados em árvores;
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  descritores derivados do algoritmo EM, e comparar regressores;
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi "baseados em árvores".
+- **Impacto em outras partes:** nenhum (a Seção 3 continua dizendo quais regressores foram testados).
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 10: Objetivo específico 3 sem números
+
+- **Onde:** Seção 1.1, item 3; página 2.
+- **Origem:** comentário do orientador [00:38:29–00:38:54]: "não preciso apresentar números aqui, aqui também é uma questão de adiantar o método [...] Comparar o MRQ com quantificadores de referência em vários datasets binários e multiclasse e definir um protocolo experimental robusto".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** os números (30, 40, 30 repetições) adiantavam o método.
+- **Texto ANTES:**
+
+  ```latex
+  \item comparar o \NomeModelo{} com quantificadores de referência em \BinBases{} \datasets binários e \McBases{} multiclasse, com protocolo pareado, \NRep{} repetições e testes estatísticos não paramétricos;
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \item comparar o \NomeModelo{} com quantificadores de referência em \datasets binários e multiclasse, com um protocolo experimental pareado e testes estatísticos não paramétricos.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. tirei os números de datasets e de repetições;
+  2. "protocolo pareado" virou "protocolo experimental pareado" (o orientador falou em "protocolo experimental robusto"; preferi descrever o que o protocolo é);
+  3. troquei o ponto e vírgula final por ponto, porque este passou a ser o último item.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 11: Objetivo específico 4 removido
+
+- **Onde:** Seção 1.1, item 4; página 2.
+- **Origem:** comentário do orientador [00:38:54–00:39:13]: "eu acho até que daria pra tirar esse último objetivo ali, não entendo como necessariamente objetivo [...] me parece um aspecto de discussão do teu trabalho".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** era um aspecto de discussão, não um objetivo.
+- **Texto ANTES:**
+
+  ```latex
+  \item analisar em que condições o \NomeModelo{} reduz ou aumenta o erro em relação aos quantificadores de referência, considerando a prevalência real, o número de classes e as características dos \datasets.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  (item removido)
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi o item 4.
+- **Impacto em outras partes:** a análise continua como próximo passo na Seção 5 ("explicar em que condições o MRQ reduz ou aumenta o erro").
+- **Efeito no tamanho:** reduz (~2 linhas).
+- **Confiança:** alta.
+
+### Mudança 12: Medidas de erro: AE situado entre as outras medidas
+
+- **Onde:** Seção 2.1, frase antes da Equação 3; página 3.
+- **Origem:** comentário do orientador [00:40:26–00:40:56]: "existem outras medidas na literatura pra fazer a medição de erro [...] Você pode mencionar, citar elas, quais são, e ressaltar o erro absoluto, que é uma das principais, mais utilizadas lá, segundo o Sebastiani".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a frase dava a entender que o AE é a única medida.
+- **Texto ANTES:**
+
+  ```latex
+  O erro de uma estimativa é medido pelo erro absoluto (AE, do inglês \textit{absolute error}), uma das medidas analisadas por \citeasnoun{sebastiani2020}:
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Há diversas medidas para o erro de uma estimativa de prevalência, como o erro absoluto (AE, do inglês \textit{absolute error}), o erro absoluto relativo, o erro quadrático e a divergência de Kullback-Leibler. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o erro absoluto relativo se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura; este trabalho adota o AE:
+  ```
+- **O que foi alterado, passo a passo:**
+  1. listei quatro das nove medidas que Sebastiani (2020) analisa (AE, RAE, SE, KLD);
+  2. registrei a conclusão do artigo, conferida no texto: AE e RAE "stand out as the most satisfactory ones", e a KLD é "the 2nd most frequently used EMQ, after AE";
+  3. deixei explícito que o trabalho adota o AE.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~2 linhas).
+- **Confiança:** alta.
+
+### Mudança 13: Taxonomia dos quantificadores (agregativos × não agregativos)
+
+- **Onde:** Seção 2.2, início do 1º parágrafo; página 3.
+- **Origem:** comentário do orientador [00:41:46–00:42:16]: "Seria importante introduzir, mesmo que brevemente, a taxonomia [...] na questão de agregativo, não agregativo [...] que a maioria dos quantificadores são do tipo agregativo e daí você explica os agregativos ali somente".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a seção começava direto pelos agregativos, sem situá-los.
+- **Texto ANTES:**
+
+  ```latex
+  A maioria dos quantificadores parte de um classificador $h$ que fornece, para cada exemplo,
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Os quantificadores costumam ser divididos em agregativos, que estimam a prevalência a partir das predições de um classificador para cada exemplo, e não agregativos, que estimam a distribuição das classes no \batch sem classificar os exemplos individualmente \cite{esuli2023}. A maioria é agregativa, como todos os métodos usados neste trabalho, e parte de um classificador $h$ que fornece, para cada exemplo,
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei uma frase com a taxonomia, citando esuli2023 (já no .bib);
+  2. emendei a frase existente, que agora diz que a maioria é agregativa, como os métodos usados aqui.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~2 linhas).
+- **Confiança:** média: confira se a definição bate com a do livro de Esuli et al. (2023).
+
+### Mudança 14: Seção 2.3 renomeada para "Trabalhos relacionados"
+
+- **Onde:** Título da Seção 2.3; página 4.
+- **Origem:** comentário do orientador [00:46:28–00:46:39]: "Ela poderia até ser trocada por trabalhos relacionados"; decisão sua (resposta de 11/11): "vamos fazer trabalhos relacionados".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a seção misturava fundamentação e trabalhos relacionados e apresentava o MRQ.
+- **Texto ANTES:**
+
+  ```latex
+  \subsection{Meta-aprendizado e aprendizado a partir de \batches}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \subsection{Trabalhos relacionados}
+\label{sec:relacionados}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei o título;
+  2. acrescentei o rótulo sec:relacionados, usado na Seção 3.1.
+- **Impacto em outras partes:** Seção 3.1 passa a citar a Seção 2.3.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 15: 2.3, 1º parágrafo: meta-aprendizado clássico e Gomes et al. (2024)
+
+- **Onde:** Seção 2.3, 1º parágrafo; página 4.
+- **Origem:** comentário do orientador [00:43:29–00:44:31]: "fundamentar um pouco mais a parte de meta-aprendizado [...] caracterizar um pouco mais [...] questão de meta-target, pra que, como que é usado ali o meta-aprendizado no geral [...] Aí você pode [...] seguir com o trabalho do Gomes, que daí, o Gomes é mais parecido com esse meta-learning clássico".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** faltavam o meta-alvo e o uso clássico; Gomes não era situado como meta-aprendizado clássico.
+- **Texto ANTES:**
+
+  ```latex
+  No meta-aprendizado, um metaexemplo descreve uma tarefa por meio de metacaracterísticas, como medidas estatísticas, de teoria da informação ou de complexidade dos dados, e o alvo é alguma propriedade do aprendizado nessa tarefa, por exemplo o algoritmo de melhor desempenho \cite{brazdil2022,rivolli2022}. Na quantificação, \citeasnoun{gomes2024} seguiram esse esquema com \datasets como metaexemplos e o quantificador recomendado como alvo.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  No meta-aprendizado, cada metaexemplo descreve uma tarefa de aprendizado por meio de metacaracterísticas, como medidas estatísticas, de teoria da informação ou de complexidade dos dados, e associa a elas um meta-alvo, por exemplo o algoritmo de melhor desempenho na tarefa; um metamodelo treinado com esses metaexemplos recomenda algoritmos para tarefas novas \cite{brazdil2022,rivolli2022}. Na quantificação, \citeasnoun{gomes2024} seguiram esse esquema clássico, com \datasets como metaexemplos e o quantificador recomendado como meta-alvo.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. introduzi o termo "meta-alvo" e o metamodelo que recomenda algoritmos para tarefas novas;
+  2. chamei o esquema de Gomes et al. de "clássico", como o orientador caracterizou.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 16: 2.3, 2º parágrafo: aprendizado no nível do batch (MLQ, QuaNet, HistNetQ, SMQ)
+
+- **Onde:** Seção 2.3, 2º parágrafo (novo); página 4.
+- **Origem:** comentário do orientador [00:44:46–00:45:50]: "aí vai ter uma transição daqui, para o meta-aprendizado a nível de batch [...] aí você vai mencionar o trabalho do professor André, né, e também do QANET, da Xnet [...] o QANET a gente pode entender como meta-aprendizado, o Xnet também"; citação do IBERAMIA: decisão sua.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** faltava a transição para o nível do batch, com os trabalhos que fazem isso.
+- **Texto ANTES:**
+
+  ```latex
+  No \NomeModelo{}, o metaexemplo é o \batch, as metacaracterísticas resumem a distribuição de seus escores e o alvo é o próprio vetor de prevalências. A QuaNet \cite{esuli2018} e a HistNetQ \cite{perezmon2024} também aprendem com \batches de prevalência conhecida, mas com redes neurais; o \NomeModelo{} usa descritores explícitos e de baixa dimensão e comitês de árvores: florestas aleatórias (RF, \textit{random forests}) \cite{breiman2001}, árvores extremamente aleatorizadas (ET, \textit{extremely randomized trees}) \cite{geurts2006} e \textit{gradient boosting} (GBR) \cite{friedman2001}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Outros trabalhos levam essa ideia ao nível do \batch. No MLQ \cite{maletzke2020}, \batches de tamanhos e prevalências variados são extraídos de uma parte do treinamento reservada para validação; cada um é descrito pelo seu tamanho, por estatísticas dos atributos, como coeficiente de variação, assimetria e curtose, e pela distância calculada pelo DyS, e um classificador aprende a recomendar o quantificador mais adequado a cada \batch. A QuaNet \cite{esuli2018} e a HistNetQ \cite{perezmon2024} aprendem com \batches de prevalência conhecida por meio de redes neurais, o que pode ser visto como uma regressão sobre distribuições, em que cada distribuição é observada apenas por uma amostra \cite{szabo2016}. O SMQ \cite{riveros2026} descreve distribuições de escores sintéticas pela média, variância, assimetria e curtose e treina um regressor que associa esses descritores à prevalência.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. tirei a apresentação do MRQ deste parágrafo (o orientador não gostou de ver o método aqui, [00:46:14–00:46:24]);
+  2. descrevi o MLQ com o que conferi no artigo (batches da metade de validação, tamanho, estatísticas dos atributos, distância do DyS, classificador recomendador);
+  3. mantive QuaNet e HistNetQ e trouxe para cá a frase de regressão sobre distribuições (szabo2016), que estava na introdução;
+  4. acrescentei o SMQ, seu artigo do IBERAMIA;
+  5. a menção aos regressores RF, ET e GBR, com as citações, foi para a Seção 3.1.
+- **Impacto em outras partes:** Seção 3.1 recebe as citações dos regressores; .bib ganha riveros2026.
+- **Efeito no tamanho:** aumenta (~4 linhas).
+- **Confiança:** alta.
+
+### Mudança 17: 2.3, 3º parágrafo: stacking e RQ
+
+- **Onde:** Seção 2.3, 3º parágrafo (novo); página 4.
+- **Origem:** comentário do orientador [00:47:36–00:48:05]: "daria para trazer ali o trabalho do Moreu [...] é mais caracterizado com uma técnica de stacking, no qual ele utiliza a predição de um modelo base para construir um segundo método. E ele faz esse tipo de construção também a partir de batchs"; [00:49:08–00:49:16]: "talvez você tenha que brevemente dar uma explicada [...] sobre stacking".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** stacking não era definido, e o RQ não era descrito.
+- **Texto ANTES:**
+
+  ```latex
+  (não havia este parágrafo)
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  No \textit{stacking}, as predições de um ou mais modelos base são a entrada de um segundo modelo, treinado para prever a mesma variável \cite{wolpert1992}. O RQ \cite{moreo2023} aplica essa ideia a \batches: um quantificador é aplicado a \batches extraídos de uma parte separada do treinamento, e um regressor multissaída aprende a levar as prevalências estimadas às prevalências reais, o que permite captar dependências entre as classes no cenário multirrótulo.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. defini stacking em uma frase, citando Wolpert (1992) (referência nova, DOI conferido);
+  2. descrevi o RQ como stacking em nível de batch, com os passos conferidos no artigo (divisão LQ/LR, amostras ML-APP, regressor multissaída).
+- **Impacto em outras partes:** novas entradas wolpert1992 e moreo2023 no .bib (% VERIFICAR).
+- **Efeito no tamanho:** aumenta (~4 linhas).
+- **Confiança:** alta.
+
+### Mudança 18: 3.1: o MRQ entre meta-aprendizado em nível de batch e stacking
+
+- **Onde:** Seção 3.1, 1º parágrafo, início; página 4.
+- **Origem:** comentário do orientador [00:48:56–00:49:08]: "E depois ali, em modelo proposto, você fala, olha, o MRQ então é uma técnica que nós estamos propondo, que busca unir meta-aprendizado a nível de batch e de stacking"; [00:20:39–00:21:05]: "É um meta-aprendizado que você está extraindo features da distribuição de scores e também está adicionando a predição do modelo [...] dá para dizer que são as duas coisas". Item 6 (calibração).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o método não se situava em relação aos trabalhos da Seção 2.3; usava "batches de calibração".
+- **Texto ANTES:**
+
+  ```latex
+  O \NomeModelo{} estima a prevalência de um \batch em duas etapas (Figura~\ref{fig:fluxo}). No treinamento, um classificador gera escores para os exemplos de $D$, \batches de calibração com prevalência conhecida são amostrados de $D$,
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O \NomeModelo{} combina as duas linhas da Seção~\ref{sec:relacionados}: como o MLQ e o SMQ, descreve cada \batch por metacaracterísticas, aqui extraídas da distribuição dos escores de um classificador, e, nas configurações que incluem a estimativa do EM, usa a saída de um quantificador como entrada do regressor, como no \textit{stacking}. Ele estima a prevalência de um \batch em duas etapas (Figura~\ref{fig:fluxo}). No treinamento, um classificador gera escores para os exemplos de $D$, \batches de treinamento com prevalência conhecida são amostrados de $D$,
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei uma frase que situa o MRQ: meta-aprendizado em nível de batch e, nas configurações com o EM, stacking;
+  2. troquei "batches de calibração" por "batches de treinamento".
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~2 linhas).
+- **Confiança:** alta.
+
+### Mudança 19: Legenda e rótulo da Figura 1 sem "calibração"
+
+- **Onde:** Seção 3.1, Figura 1 (legenda e caixa do diagrama); página 5.
+- **Origem:** item 6 (orientador, [00:23:01–00:23:10]): "você fala dados ou treino de calibração ou batches de calibração".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a figura e a legenda usavam "calibração".
+- **Texto ANTES:**
+
+  ```latex
+  (a) treinamento do regressor com \batches de calibração;
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  (a) treinamento do regressor com \batches de treinamento;
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei o termo na legenda;
+  2. troquei "Batches de calibração" por "Batches de treinamento" na caixa do diagrama (scripts/figura_fluxo.py).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 20: 3.1, 2º parágrafo: "batches de treinamento"
+
+- **Onde:** Seção 3.1, 2º parágrafo; página 5.
+- **Origem:** item 6 (orientador).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** termo a evitar.
+- **Texto ANTES:**
+
+  ```latex
+  São amostrados $B$ \batches de calibração $S_b$,
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  São amostrados $B$ \batches de treinamento $S_b$,
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei o termo.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 21: Conjunto MOM renomeado para 4MF, com a origem no SMQ
+
+- **Onde:** Seção 3.1, lista dos conjuntos, item 1; página 5. Também nas tabelas e figuras (gerado).
+- **Origem:** pedido seu (resposta de 11/11): "Troque tudo o MOM por 4MF"; citação do SMQ: decisão sua sobre o IBERAMIA.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o nome MOM não era o usado no grupo (4MF).
+- **Texto ANTES:**
+
+  ```latex
+  \item MOM: média, variância, assimetria e curtose dos escores de cada classe no \batch ($4c$ valores);
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \item 4MF: média, variância, assimetria e curtose dos escores de cada classe no \batch ($4c$ valores), os descritores usados no SMQ \cite{riveros2026};
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei MOM por 4MF aqui e, via scripts/config.py, em todas as tabelas, figuras e frases geradas;
+  2. acrescentei que são os descritores do SMQ, o que faz a citação ao IBERAMIA aparecer de forma natural.
+- **Impacto em outras partes:** Seções 4.3 e 4.4 e Apêndices B–D (rótulos 4MF).
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 22: Conjunto EMQ renomeado para EM1
+
+- **Onde:** Seção 3.1, lista dos conjuntos, item 2; página 5. Também nas tabelas e figuras (gerado).
+- **Origem:** comentário do orientador [00:50:38–00:51:14]: "essa questão aqui do [...] de você nomear uma das suas variantes como MQ [...] vai inevitavelmente causar alguma confusão [...] a minha sugestão seria você mudar, mesmo que pouca coisa, essa nomenclatura"; [00:52:44]: "Você poderia chamar de EM1, E1"; nome escolhido por você: EM1.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** MRQ-EMQ e o baseline EMQ se confundiam nos resultados.
+- **Texto ANTES:**
+
+  ```latex
+  \item EMQ: estimativa final do EM
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \item EM1: estimativa final do EM
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei EMQ por EM1 no nome do conjunto; a configuração principal passa a ser MRQ-EM1 (GBR);
+  2. a troca vale para todas as tabelas, figuras e frases geradas (scripts/config.py).
+- **Impacto em outras partes:** Seções 4.3 e 4.4 e Apêndices B–D.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 23: Perturbação do SEN explicada de forma direta, sem o resultado 2×10⁻¹⁵ e sem "correção"
+
+- **Onde:** Seção 3.1, último parágrafo; página 6.
+- **Origem:** comentários do orientador [00:55:07–00:56:40]: "A perturbação multiplica as prevalências de todas as classes pelo mesmo fator. Após renormalização, devolve as... Eu acho que eu não entendi essa frase [...] Se você conseguir explicar melhor"; [00:56:47–00:57:03]: "Nos 30 datasets binários, o maior valor absoluto observado foi 2 elevado a 10 menos 15. Essa parte aqui [...] Não é bom tá aqui [...] Aqui você já tá adiantando uma parte de resultado"; item 8 ("correção").
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a explicação era confusa, havia um resultado no método e a frase "aprendem uma correção" remetia a calibração.
+- **Texto ANTES:**
+
+  ```latex
+  Na implementação avaliada, a perturbação multiplica as prevalências de todas as classes pelo mesmo fator e, após a renormalização, devolve as prevalências originais. Por isso, as diferenças por perturbação e seus resumos ($4c+2$ valores) são nulos em todos os \batches: nos \BinBases{} \datasets binários, o maior valor absoluto observado foi \FeatNulasMax. Na prática, o conjunto SEN é a estimativa do EM acrescida da variação entre as metades do \batch. Como os conjuntos EMQ e SEN contêm a estimativa do EM, as configurações que os usam aprendem uma correção dessa estimativa.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Na implementação avaliada, a perturbação não teve efeito. Ela multiplicava as prevalências de treinamento de todas as classes pelo mesmo fator e depois as dividia pela soma, para que voltassem a somar 1, o que as devolvia aos valores originais: com prevalências de 0,3 e 0,7 e perturbação de $+10\%$, por exemplo, os valores passavam a 0,33 e 0,77, que somam 1,1 e, divididos por 1,1, voltam a ser 0,3 e 0,7. Para mudar a proporção entre as classes, cada classe teria de ser perturbada separadamente. O EM perturbado rodou, portanto, com as prevalências originais, e as diferenças por perturbação e seus resumos ($4c+2$ valores) foram nulos (Apêndice~\ref{ap:features}). Na prática, o conjunto SEN é a estimativa do EM acrescida da variação entre as metades do \batch.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. comecei pela consequência ("não teve efeito") e depois expliquei o mecanismo (multiplicação de todas as classes pelo mesmo fator, divisão pela soma que desfaz a multiplicação), com um exemplo numérico (0,3 e 0,7 com +10%), reescrito em 12/11 porque a primeira versão também não ficou clara;
+  2. acrescentei que a correção exige perturbar cada classe separadamente;
+  3. tirei o valor 2×10⁻¹⁵, que já está no Apêndice D, e passei a remeter a ele;
+  4. removi a frase "aprendem uma correção dessa estimativa" (a ideia agora está na frase de stacking do 1º parágrafo).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~3 linhas).
+- **Confiança:** alta.
+
+### Mudança 24: Regressores com as citações que estavam na 2.3
+
+- **Onde:** Seção 3.1, último parágrafo; página 6.
+- **Origem:** consequência do item 16 (tirar o MRQ da 2.3, [00:46:14–00:46:24]).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** as citações de RF, ET e GBR estavam na 2.3, junto da descrição do MRQ.
+- **Texto ANTES:**
+
+  ```latex
+  Cada conjunto foi combinado com três regressores: RF e ET com \NArvores{} árvores e no mínimo \MinFolha{} exemplos por folha, e GBR com \NEstGBR{} estágios, ajustado separadamente para cada classe.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Cada conjunto foi combinado com três regressores: florestas aleatórias (RF, \textit{random forests}) \cite{breiman2001} e árvores extremamente aleatorizadas (ET, \textit{extremely randomized trees}) \cite{geurts2006}, com \NArvores{} árvores e no mínimo \MinFolha{} exemplos por folha, e \textit{gradient boosting} (GBR) \cite{friedman2001}, com \NEstGBR{} estágios, ajustado separadamente para cada classe.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. escrevi os nomes por extenso e as siglas, que antes eram definidos na 2.3;
+  2. trouxe as três citações.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 25: 3.2: "batches de treinamento" no protocolo
+
+- **Onde:** Seção 3.2, 3º parágrafo; página 6.
+- **Origem:** item 6 (orientador).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** termo a evitar.
+- **Texto ANTES:**
+
+  ```latex
+  Os \batches de calibração do \NomeModelo{} são sorteados do conjunto de treinamento,
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Os \batches de treinamento do \NomeModelo{} são sorteados da partição de treinamento,
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei o termo;
+  2. troquei "do conjunto de treinamento" por "da partição de treinamento" para não repetir "treinamento" na mesma oração e para casar com o parágrafo anterior, que fala em partição.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 26: Cálculo do AE por dataset explicitado e pior configuração na comparação
+
+- **Onde:** Seção 3.2, penúltimo parágrafo, início; página 7.
+- **Origem:** comentários do orientador [00:58:00–01:01:17] ("Aqui eu não entendi bem o que você tá querendo dizer [...] É a média dos 30 mil? Ou é [...] Média das médias"; "o menos pior é você aplicar as avaliações estatísticas sobre as 30 estimativas") e [01:06:42–01:07:10] ("Interessante incluir [...] A de menor e a de maior [...] Para ver onde que a melhor fica. E onde que a pior vai [...] Pelo menos no gráfico"); opção (b) escolhida por você.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o cálculo era ambíguo; só a melhor configuração entrava na comparação.
+- **Texto ANTES:**
+
+  ```latex
+  O desempenho de cada método em cada \dataset é o AE (Equação~\ref{eq:ae}) médio sobre todos os \batches de teste das \NRep{} repetições. A comparação com os quantificadores de referência usa uma única configuração do \NomeModelo{}, a de menor rank médio entre as nove na média dos dois cenários. Com as nove no mesmo ranking, as referências perderiam posições para variantes de um mesmo modelo, e o resultado do \NomeModelo{} ficaria inflado.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O desempenho de cada método em cada \dataset é calculado em três passos: o AE (Equação~\ref{eq:ae}) de cada \batch de teste, a média desses erros nos \batches de cada repetição e a média das \NRep{} repetições. Como todas as repetições têm o mesmo número de \batches, o resultado coincide com a média dos AE de todos os \batches, e os testes estatísticos usam esse valor, um por \dataset. A comparação com os quantificadores de referência inclui duas das nove configurações do \NomeModelo{}, a de menor e a de maior rank médio na média dos dois cenários, para mostrar a distância entre a melhor e a pior escolha; com as nove no mesmo ranking, as referências perderiam posições para variantes de um mesmo modelo, e o resultado do \NomeModelo{} ficaria inflado.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. descrevi o cálculo em três passos (batch → repetição → média das 30) e deixei claro que os testes usam um valor por dataset;
+  2. a pior configuração entra pela mesma regra da melhor (maior rank médio na média dos dois cenários): é a MRQ-4MF (RF), a mesma que você citou na reunião [01:07:25];
+  3. mantive a justificativa de não pôr as nove no mesmo ranking.
+- **Impacto em outras partes:** Tabela 1, Figuras 2 e 3 e texto da Seção 4 passam a ter a pior configuração; Friedman e Nemenyi passam a 10 métodos.
+- **Efeito no tamanho:** aumenta (~3 linhas).
+- **Confiança:** alta.
+
+### Mudança 27: Wilcoxon: cada teste vale para o seu par
+
+- **Onde:** Seção 3.2, penúltimo parágrafo, final; página 7.
+- **Origem:** comentário do orientador [01:20:02–01:20:49]: "A única coisa no Wilcoxon que você não pode fazer é tirar nenhuma conclusão a respeito de mais de uma comparação [...] você não vai poder falar, olha, o método A é o melhor dentre todos"; [01:21:21]: "Podemos deixar".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o texto não dizia que o Wilcoxon só vale para cada par.
+- **Texto ANTES:**
+
+  ```latex
+  a configuração escolhida também é comparada a cada quantificador de referência pelo teste de postos sinalizados de Wilcoxon \cite{wilcoxon1945}, com correção de Holm \cite{holm1979} para as comparações de cada cenário.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  a configuração de menor rank também é comparada a cada quantificador de referência pelo teste de postos sinalizados de Wilcoxon \cite{wilcoxon1945}, com correção de Holm \cite{holm1979}; cada um desses testes vale para o seu par e não ordena os métodos entre si.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. "a configuração escolhida" virou "a configuração de menor rank" (agora há duas configurações na comparação);
+  2. acrescentei que cada teste vale para o seu par e não ordena os métodos.
+- **Impacto em outras partes:** as frases geradas da Seção 4 foram reescritas no mesmo sentido (mudança na Seção 4).
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 28: Máquina descrita (processador e memória) e frase sobre scripts removida
+
+- **Onde:** Seção 3.2, último parágrafo; página 7.
+- **Origem:** comentários do orientador [01:22:21–01:22:33]: "É pra você detalhar um pouco melhor a configuração das máquinas. [...] Falar ali o tipo do processador [...] e quantidade de memória RAM"; [01:23:06–01:23:10]: "Eu acho que essa parte não precisa falar. Tabelas, figuras e valores numéricos desse texto são gerados por scripts".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** faltavam processador e memória; a frase sobre scripts era desnecessária no texto.
+- **Texto ANTES:**
+
+  ```latex
+  \Procedencia{} Tabelas, figuras e valores numéricos deste texto são gerados por \textit{scripts} a partir dos arquivos de resultados.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \Procedencia
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi a frase sobre os scripts;
+  2. a macro \Procedencia passou de "Todos foram executados em um servidor Linux de 32 núcleos." para "Todos foram executados em um servidor Linux com processador Intel Core i9-14900 (24 núcleos e 32 \textit{threads}) e 125 GiB de memória RAM.";
+  3. processador, núcleos, threads e memória são lidos do próprio servidor pelo scripts/protocolo.py (lscpu e /proc/meminfo); 125 GiB é a memória utilizável informada pelo sistema.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta (valor da memória: ver pendências).
+
+### Mudança 29: Abertura da Seção 4: melhor e pior configuração e conferência com a mediana
+
+- **Onde:** Seção 4, 1º parágrafo; página 7.
+- **Origem:** itens 24 (pior configuração, [01:06:42–01:07:10]) e 22 ([01:05:07–01:05:21]: "Depois gerar a tabela da mediana [...] Se a média e a mediana ficarem muito diferentes [...] É melhor seguir a mediana. [...] Se ficar igual, aí pode deixar a média").
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** faltavam a pior configuração e a conferência com a mediana.
+- **Texto ANTES:**
+
+  ```latex
+  A configuração de menor rank médio entre as nove, na média dos dois cenários, foi a \Principal{}, comparada aos quantificadores de referência nas Seções~\ref{sec:bin} e \ref{sec:mc}; as nove configurações são comparadas entre si na Seção~\ref{sec:ablacao}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Entre as nove configurações, a de menor rank médio na média dos dois cenários foi a \Principal{}, e a de maior, a \Pior{}; as duas são comparadas aos quantificadores de referência nas Seções~\ref{sec:bin} e \ref{sec:mc}, e as nove são comparadas entre si na Seção~\ref{sec:ablacao}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei a pior configuração;
+  2. a conferência pela mediana (pedido do orientador) foi feita por script; por decisão sua (12/11), o texto mantém a média e não relata a conferência; o resultado dela está em scripts/analise.py (macro FraseMedianaRep, não usada no texto).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 30: Citação do SMQ como "Riveros et al."
+
+- **Onde:** Seções 1, 2.3 e 3.1 (citações do SMQ) e lista de referências; páginas 1, 4, 5 e 15.
+- **Origem:** pedido seu (12/11): "quando se faz a citação não pode ser só Riveros et al?".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a citação saía "Riveros Cardus et al.", com os dois sobrenomes.
+- **Texto ANTES:**
+
+  ```latex
+  author = {Riveros Cardus, Julio Cesar and ...}  →  citação "(Riveros Cardus et al., 2026)"
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  author = {Riveros{\SegundoSobrenome{Cardus}}, Julio Cesar and ...}  →  citação "(Riveros et al., 2026)"; lista: "Riveros Cardus, J. C., Maletzke, A. G. e Zalewski, W. (2026)"
+  ```
+- **O que foi alterado, passo a passo:**
+  1. criei em formatacao.tex a macro \SegundoSobrenome, que só imprime o argumento dentro da lista de referências (chave \ifnabibliografia ligada em \referencias);
+  2. no .bib, o sobrenome passou a ser Riveros{\SegundoSobrenome{Cardus}}: a citação usa só "Riveros", e a lista mostra os dois sobrenomes, na ordem alfabética de "Riveros Cardus".
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 31: Tabela 1 com a pior configuração
+
+- **Onde:** Seção 4, Tabela 1 (legenda e linhas); página 8.
+- **Origem:** item 24 (orientador), opção (b) escolhida por você.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a tabela só tinha a melhor configuração.
+- **Texto ANTES:**
+
+  ```latex
+  \caption{AE médio e rank médio por método (rank 1 corresponde ao menor AE), com os ranks calculados entre o \Principal{} e os quantificadores de referência\SufTab.}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \caption{AE médio e rank médio por método (rank 1 corresponde ao menor AE), com os ranks calculados entre as configurações \Principal{} e \Pior{} e os quantificadores de referência\SufTab.}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. a tabela (gerada) ganhou a linha MRQ-4MF (RF) abaixo da MRQ-EM1 (GBR);
+  2. os ranks passaram a ser calculados entre 10 métodos (por isso mudam: binário, MRQ-EM1 (GBR) 2,60 → 2,67; multiclasse, 2,48 → 2,80);
+  3. a legenda menciona as duas configurações.
+- **Impacto em outras partes:** Figuras 2 e 3 e texto das Seções 4.1 e 4.2.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 32: Seções 4.1 e 4.2: frase sobre a pior configuração
+
+- **Onde:** Seção 4.1, 1º parágrafo, e Seção 4.2, parágrafo único; página 8.
+- **Origem:** item 24 (orientador).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o texto não dizia onde a pior configuração fica.
+- **Texto ANTES:**
+
+  ```latex
+  (não havia esta frase)
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Já \BinFrasePior.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei "Já \BinFrasePior." na 4.1 e "Já \McFrasePior." na 4.2;
+  2. no PDF (binário): "Já a configuração de maior rank médio, a MRQ-4MF (RF), teve rank 5,13 e AE médio 0,0472, atrás de 4 das 8 referências; a distância entre o rank dela e o da MRQ-EM1 (GBR) (2,467) fica logo abaixo da diferença crítica (2,473), de modo que o teste de Nemenyi não as distingue.";
+  3. no PDF (multiclasse): "Já a configuração de maior rank médio, a MRQ-4MF (RF), teve rank 5,30 e AE médio 0,0367, atrás de 3 das 8 referências; a distância entre o rank dela e o da MRQ-EM1 (GBR) (2,50) supera a diferença crítica."
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~4 linhas no total).
+- **Confiança:** alta.
+
+### Mudança 33: Comparações pareadas descritas par a par (Wilcoxon)
+
+- **Onde:** Seções 4.1 e 4.2, frase "Pelo mesmo teste, ..." (gerada); páginas 8 e 10.
+- **Origem:** item 25 (orientador).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** "teve AE significativamente menor que o de todas as 8 referências" soava como conclusão geral.
+- **Texto ANTES:**
+
+  ```latex
+  o MRQ-EMQ (GBR) teve AE significativamente menor que o de 6 das 8 referências, e nenhuma teve AE significativamente menor que o dele / o MRQ-EMQ (GBR) teve AE significativamente menor que o de todas as 8 referências
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  nas 8 comparações pareadas do MRQ-EM1 (GBR) com cada referência, a diferença foi significativa a favor dele em 6, e em nenhuma foi significativa contra ele / nas 8 comparações pareadas do MRQ-EM1 (GBR) com cada referência, a diferença foi significativa a favor dele em todas
+  ```
+- **O que foi alterado, passo a passo:**
+  1. reescrevi o gerador (scripts/analise.py, frase_refs) para descrever o resultado de cada comparação pareada, sem ordenar os métodos.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 34: Figura 2 (diagramas CD) com a pior configuração
+
+- **Onde:** Seção 4.1, Figura 2 (legenda e figura); página 9.
+- **Origem:** item 24 (orientador), opção (b).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a figura só tinha a melhor configuração.
+- **Texto ANTES:**
+
+  ```latex
+  \caption{Diagramas de diferença crítica entre o \Principal{} e os quantificadores de referência\SufBin.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \caption{Diagramas de diferença crítica entre as configurações \Principal{} e \Pior{} e os quantificadores de referência\SufBin.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. o diagrama (gerado) passou a ter 10 métodos, com as duas configurações em azul;
+  2. a diferença crítica muda com k = 10 (binário 2,19 → 2,47; multiclasse 1,90 → 2,14);
+  3. a legenda menciona as duas configurações.
+- **Impacto em outras partes:** texto das Seções 4.1 e 4.2 (valores gerados).
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 35: Figura 3 (boxplots) com a pior configuração e com o que cada caixa resume
+
+- **Onde:** Seção 4.1, Figura 3 (legenda e figura); página 9.
+- **Origem:** itens 24 e 23 (orientador, [01:25:15–01:25:24]: "os pontos que estão ali são datasets?").
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a figura não tinha a pior configuração e não dizia que cada caixa resume os datasets.
+- **Texto ANTES:**
+
+  ```latex
+  \caption{Rank de cada método por \dataset{} na comparação entre o \Principal{} (caixa azul) e os quantificadores de referência (1 = menor AE). Os métodos estão ordenados pelo rank médio (losango); a linha vertical na caixa é a mediana.}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \caption{Rank de cada método por \dataset{} na comparação entre as configurações \Principal{} e \Pior{} (caixas azuis) e os quantificadores de referência (1 = menor AE). Cada caixa resume os \BinN{} \datasets binários ou os \McN{} multiclasse; os métodos estão ordenados pelo rank médio (losango), e a linha vertical na caixa é a mediana.}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. o boxplot (gerado) ganhou a MRQ-4MF (RF), também em azul;
+  2. a legenda diz que cada caixa resume os 30 datasets binários ou os 40 multiclasse.
+- **Impacto em outras partes:** frase gerada \BinFraseMediana passa a considerar 10 métodos.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 36: Figuras distribuídas ao longo do texto
+
+- **Onde:** Seção 4: posição da Tabela 1 e das Figuras 2–5 no código; páginas 7–11.
+- **Origem:** comentário do orientador [01:23:33–01:23:56]: "se você conseguir distribuir um pouco melhor aqui os gráficos [...] Já mostra a tabela 1, figura 2 e a figura 3"; decisão sua (resposta de 11/11): "28 distribuir as figuras seria interessante".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a Tabela 1 e as Figuras 2 e 3 vinham juntas antes de qualquer texto da seção.
+- **Texto ANTES:**
+
+  ```latex
+  Tabela 1, Figura 2 e Figura 3 declaradas logo depois do 1º parágrafo da Seção 4, antes da 4.1 (posicionamento [htbp]).
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Tabela 1 depois do 1º parágrafo; Figura 2 depois do 1º parágrafo da 4.1; Figura 3 depois do parágrafo que a explica; Figura 4 depois do seu parágrafo; Figura 5 na 4.3 (posicionamento [!htb]).
+  ```
+- **O que foi alterado, passo a passo:**
+  1. movi cada float para logo depois do parágrafo que o cita pela primeira vez;
+  2. troquei [htbp] por [!htb] nesses floats, para o LaTeX aceitar pô-los no próprio ponto;
+  3. separei a frase da Figura 3 ("Na Figura 3a, a ordem pela mediana seria outra...") em um parágrafo próprio, entre a Figura 2 e a Figura 3.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 37: Seção 4.2: remissão às figuras
+
+- **Onde:** Seção 4.2, 1ª frase; página 8.
+- **Origem:** consequência do item 28 (figuras distribuídas).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** com as figuras na 4.1, a 4.2 precisava remeter a elas.
+- **Texto ANTES:**
+
+  ```latex
+  e a diferença crítica é \McCD. O \Principal{} teve rank médio
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  e a diferença crítica é \McCD{} (Tabela~\ref{tab:resultados} e Figuras~\ref{fig:cd} e \ref{fig:boxplot}). O \Principal{} teve rank médio
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei a remissão à Tabela 1 e às Figuras 2 e 3.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 38: Figura 5 (ablação): o que cada caixa resume
+
+- **Onde:** Seção 4.3, legenda da Figura 5; página 11.
+- **Origem:** item 23 (orientador).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** mesma dúvida dos pontos (datasets ou repetições).
+- **Texto ANTES:**
+
+  ```latex
+  \caption{Rank de cada configuração do \NomeModelo{} por \dataset{}, calculado apenas entre as nove configurações (1 = menor AE). As configurações estão ordenadas pelo rank médio (losango); a linha vertical na caixa é a mediana.}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \caption{Rank de cada configuração do \NomeModelo{} por \dataset{}, calculado apenas entre as nove configurações (1 = menor AE). Cada caixa resume os \BinN{} \datasets binários ou os \McN{} multiclasse; as configurações estão ordenadas pelo rank médio (losango), e a linha vertical na caixa é a mediana.}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei o que cada caixa resume.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 39: Seção 4.3: nomes 4MF e EM1
+
+- **Onde:** Seção 4.3, 2º parágrafo; página 11.
+- **Origem:** pedido seu (4MF) e item 17 (EM1).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** nomes antigos.
+- **Texto ANTES:**
+
+  ```latex
+  o rank foi \BinAblRankMom{} com MOM, \BinAblRankSen{} com SEN e \BinAblRankEmq{} com EMQ no binário
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  o rank foi \BinAblRankMom{} com 4MF, \BinAblRankSen{} com SEN e \BinAblRankEmq{} com EM1 no binário
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei MOM por 4MF e EMQ por EM1.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 40: Seção 4.4: "batches de treinamento", 4MF/EM1 e sem "correção não linear"
+
+- **Onde:** Seção 4.4, parágrafo único; página 11.
+- **Origem:** itens 6, 8 e 17 (orientador) e pedido seu (4MF).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** termos a evitar e nomes antigos.
+- **Texto ANTES:**
+
+  ```latex
+  Nos \batches de calibração da primeira repetição de cada \dataset binário, a fração da variância de cada metacaracterística associada à prevalência real ($\eta^2$) tem mediana \EtaMedEm{} para a estimativa do EM e \EtaMedMedia{} para a média dos escores, mas apenas \EtaMedSenMetades{} para a diferença entre as metades do \batch; no RF, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto MOM (\ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EMQ (\ImpEmqTopVal) e SEN (\ImpSenTopVal). Nas configurações com a estimativa do EM, o regressor funciona, portanto, como uma correção não linear dessa estimativa (Apêndice~\ref{ap:features}).
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Nos \batches de treinamento da primeira repetição de cada \dataset binário, a fração da variância de cada metacaracterística associada à prevalência real ($\eta^2$) tem mediana \EtaMedEm{} para a estimativa do EM e \EtaMedMedia{} para a média dos escores, mas apenas \EtaMedSenMetades{} para a diferença entre as metades do \batch; no RF, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto 4MF (\ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EM1 (\ImpEmqTopVal) e SEN (\ImpSenTopVal). Nas configurações com a estimativa do EM, o regressor parte, portanto, dessa estimativa e a combina às demais metacaracterísticas (Apêndice~\ref{ap:features}).
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei "de calibração" por "de treinamento";
+  2. troquei "conjunto MOM" por "conjunto 4MF" e "conjuntos EMQ" por "conjuntos EM1";
+  3. troquei "o regressor funciona, portanto, como uma correção não linear dessa estimativa" por "o regressor parte, portanto, dessa estimativa e a combina às demais metacaracterísticas";
+  4. acrescentei o rótulo sec:features, usado pela Discussão.
+- **Impacto em outras partes:** Discussão remete a esta seção.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 41: Discussão: interpretação em termos de stacking; veredito da hipótese vai para a Seção 5
+
+- **Onde:** Seção 4.5, 1º parágrafo (gerado); página 11.
+- **Origem:** itens 8 ("correção"), 5 (stacking) e 31 ([01:38:00–01:38:07]: "você traz aquela hipótese [...] confronta ela com os resultados que você obteve e tira suas conclusões parciais").
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a Discussão dava o veredito da hipótese, que agora fica na Seção 5, e dizia que o regressor "aprende a corrigi-la".
+- **Texto ANTES:**
+
+  ```latex
+  No binário, o MRQ-EMQ (GBR) não teve AE significativamente diferente do EMQ, a melhor referência. No multiclasse, teve AE significativamente menor que o do EMQ pelo teste de Wilcoxon, embora o teste de Nemenyi, mais conservador, não separe os dois. Sem os 9 \datasets{} quase duplicados, também teve AE significativamente menor que o da melhor referência nesse subconjunto, o EMQ-BCTS. A hipótese se sustenta, portanto, no cenário multiclasse e não no binário. Como a configuração MRQ-EMQ (GBR) foi escolhida com os mesmos \batches{} de teste, essas conclusões devem ser confirmadas com novas sementes. A estimativa do EM é a metacaracterística mais usada pelo regressor, o que é coerente com o bom desempenho do EM sob mudança na probabilidade a priori \cite{tasche2017,alexandari2020}: o regressor parte de uma estimativa competitiva e aprende a corrigi-la, como a QuaNet faz com estimativas de métodos de contagem \cite{esuli2018}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  A estimativa do EM foi a metacaracterística mais usada pelo regressor nos conjuntos que a contêm (Seção~\ref{sec:features}), o que é coerente com o bom desempenho do EM sob mudança na probabilidade a priori \cite{tasche2017,alexandari2020}. Nessas configurações, o \NomeModelo{} usa a saída de um quantificador como entrada de um segundo modelo, como no \textit{stacking} \cite{wolpert1992} e no RQ \cite{moreo2023}, mas acrescenta descritores da distribuição dos escores do \batch.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. tirei da Discussão o resumo dos testes e o veredito da hipótese (foram para a Seção 5, frase \ConclusaoParcial);
+  2. a frase sobre a seleção da configuração nos mesmos batches de teste também foi para a Seção 5;
+  3. troquei "aprende a corrigi-la, como a QuaNet faz..." por stacking (Wolpert, 1992) e RQ (Moreo et al., 2023);
+  4. o gerador inclui uma frase sobre a distância entre a melhor e a pior configuração só se ela superar a diferença crítica nos dois cenários (não é o caso no binário, então a frase não aparece).
+- **Impacto em outras partes:** Seção 5 recebe o veredito.
+- **Efeito no tamanho:** reduz (~5 linhas).
+- **Confiança:** alta.
+
+### Mudança 42: Título da Seção 5
+
+- **Onde:** Seção 5, título; página 12.
+- **Origem:** comentário do orientador [01:36:42–01:36:47]: "minha sugestão fosse você mudar pra algo do tipo, considerações parciais e próximos passos"; título escolhido por você, que também cobre a exigência da normativa.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o título anunciava só resultados esperados, e a seção parecia listar o que já foi feito.
+- **Texto ANTES:**
+
+  ```latex
+  \section{Resultados e contribuições esperadas}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \section{Considerações parciais, próximos passos e contribuições esperadas}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei o título.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 43: Seção 5, 1º parágrafo: hipótese confrontada com os resultados
+
+- **Onde:** Seção 5, 1º parágrafo; página 12.
+- **Origem:** comentário do orientador [01:37:08–01:38:21]: "Você faria uma espécie de uma conclusão resumida, você retomaria a tua hipótese [...] confronta ela com os resultados que você obteve e tira suas conclusões parciais [...] se você respondeu completamente ou parcialmente".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a seção começava pela confirmação dos resultados, sem retomar a hipótese.
+- **Texto ANTES:**
+
+  ```latex
+  O primeiro resultado esperado é a confirmação dos resultados da Seção~\ref{sec:resultados} com uma única configuração do \NomeModelo{}, fixada antes da análise e avaliada com novas sementes.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  A hipótese deste trabalho é que a distribuição dos escores de um \batch traz informação sobre a sua prevalência além da que os quantificadores de referência aproveitam. \ConclusaoParcial
+  ```
+- **O que foi alterado, passo a passo:**
+  1. retomei a hipótese da introdução;
+  2. acrescentei a conclusão parcial gerada a partir dos testes, que no PDF fica: "No binário, o MRQ-EM1 (GBR) não teve AE significativamente diferente do da melhor referência, o EMQ; no multiclasse, teve AE significativamente menor que o do EMQ pelo teste de Wilcoxon, embora o teste de Nemenyi não separe os dois, e o resultado se manteve sem os 9 \datasets{} quase duplicados. Os resultados sustentam a hipótese, portanto, no cenário multiclasse, mas não no binário. Como a configuração MRQ-EM1 (GBR) foi escolhida com os mesmos \batches{} de teste, essas conclusões ainda precisam ser confirmadas.";
+  3. a confirmação dos resultados passou para o parágrafo de próximos passos.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 44: Seção 5, 2º parágrafo: próximos passos
+
+- **Onde:** Seção 5, 2º parágrafo; página 12.
+- **Origem:** comentários do orientador [01:07:39–01:09:25] ("o ideal [...] seria a gente propor uma abordagem que a gente conseguisse determinar no treino já, qual é a melhor configuração do MRQ"), [00:24:43–00:24:48] ("fica para um segundo momento testar outros tipos de regressores") e [01:39:19–01:39:47] ("não somente experimental, mas até linhas de estudo").
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** faltavam a escolha da configuração só com o treino e regressores de outras famílias; "batches de calibração".
+- **Texto ANTES:**
+
+  ```latex
+  Em seguida, espera-se explicar em que condições o \NomeModelo{} reduz ou aumenta o erro, relacionando o ganho à prevalência real, ao número de classes, à dificuldade do \dataset e ao desajuste entre os \batches de calibração e de teste. Também se espera avaliar o conjunto SEN com a perturbação de prevalências corrigida, medir o custo computacional e analisar a sensibilidade do \NomeModelo{} ao tamanho do \batch, ao número de \batches de calibração e ao classificador base.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O primeiro dos próximos passos é escolher a configuração do \NomeModelo{} apenas com os dados de treinamento, em vez de compará-las nos \batches de teste, e confirmar os resultados com novas sementes. Em seguida, pretende-se estudar quais metacaracterísticas e quais regressores determinam o desempenho, incluindo regressores de outras famílias, e explicar em que condições o \NomeModelo{} reduz ou aumenta o erro, relacionando-o à prevalência real, à dificuldade do \dataset e ao desajuste entre os \batches de treinamento e de teste. Também se pretende avaliar o conjunto SEN com a perturbação de prevalências corrigida, medir o custo computacional e analisar a sensibilidade do \NomeModelo{} ao tamanho do \batch, ao número de \batches de treinamento e ao classificador base.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. o primeiro passo passou a ser escolher a configuração só com o treino e confirmar com novas sementes;
+  2. acrescentei o estudo de metacaracterísticas e regressores, com regressores de outras famílias;
+  3. tirei "ao número de classes" das condições (a análise mostrou que ele não explica o desempenho relativo);
+  4. troquei "de calibração" por "de treinamento" (2×) e "espera-se"/"se espera" por "pretende-se"/"se pretende" (são planos, não resultados).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~2 linhas).
+- **Confiança:** alta.
+
+### Mudança 45: Seção 5: contribuições 2 e 3 reformuladas
+
+- **Onde:** Seção 5, lista de contribuições, itens 2 e 3; página 12.
+- **Origem:** comentário do orientador [01:38:24–01:38:38]: "ali onde você tem ali as contribuições esperadas parece as coisas que você já fez [...] uma avaliação pareada de 30 datasets binários e 40 multiclasse, isso você já não fez?".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o item 2 descrevia o que já foi feito; o item 3 falava em "efeito do número de classes", e a análise não achou efeito.
+- **Texto ANTES:**
+
+  ```latex
+  \item uma avaliação pareada em \BinBases{} \datasets binários e \McBases{} multiclasse, com \NRep{} repetições, contra quantificadores clássicos e recentes, como o EMQ-BCTS, o KDEy-ML e o FM;
+  \item evidências sobre quais metacaracterísticas e quais regressores determinam o desempenho, incluindo o papel da estimativa do EM e o efeito do número de classes.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \item uma avaliação experimental do \NomeModelo{} frente a quantificadores clássicos e recentes, como o EMQ-BCTS, o KDEy-ML e o FM, em cenários binários e multiclasse, com protocolo pareado e testes estatísticos;
+  \item evidências sobre quais metacaracterísticas e quais regressores determinam o desempenho, incluindo o papel da estimativa do EM e a relação com o número de classes.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. item 2: tirei os números e descrevi a avaliação como contribuição da dissertação;
+  2. item 3: troquei "o efeito do número de classes" por "a relação com o número de classes".
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** média: as contribuições são decisão sua (regra 5); a mudança é mínima, mas confirme.
+
+### Mudança 46: Seção 6: texto e cronograma mais genéricos
+
+- **Onde:** Seção 6, parágrafo e Tabela 2; páginas 12–13.
+- **Origem:** comentário do orientador [01:40:43–01:41:03]: "eu acho que você pode deixar de maneira mais genérica, você pode, por exemplo, deixar um item [...] estudo dos próximos passos, ou das próximas linhas de estudo, não necessariamente especificar correção do SEN".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** o cronograma detalhava atividades (correção do SEN, custo, sensibilidade) que podem mudar.
+- **Texto ANTES:**
+
+  ```latex
+  A primeira atividade é confirmar os resultados com uma configuração do \NomeModelo{} fixada antes da análise.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  A primeira atividade é confirmar os resultados parciais, e a terceira reúne os próximos passos e as linhas de estudo descritos na Seção~\ref{sec:esperados}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. reescrevi a frase do parágrafo;
+  2. no cronograma.csv, "Confirmação com configuração fixada a priori" virou "Confirmação dos resultados parciais";
+  3. juntei "Análise das condições de ganho e perda do modelo proposto" e "Análises complementares (correção do SEN, custo e sensibilidade)" em "Estudo dos próximos passos e linhas de estudo", com os meses das duas (nov/26 a fev/27).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha na tabela).
+- **Confiança:** alta.
+
+### Mudança 47: Apêndices: "batches de calibração" → "batches de treinamento" (7 ocorrências)
+
+- **Onde:** Apêndice D: 1º parágrafo, 2º parágrafo, legenda da Figura 8, 3º parágrafo (2×), legendas das Figuras 9 e 11; páginas 21–25.
+- **Origem:** item 6 (orientador, [00:37:56–00:38:06]): "a minha sugestão é só tirar a questão da palavra calibração pra esse momento".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** termo a evitar.
+- **Texto ANTES:**
+
+  ```latex
+  \batches de calibração (prevalência uniforme) e de teste
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \batches de treinamento (prevalência uniforme) e de teste
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei "\batches de calibração" por "\batches de treinamento" nas 7 ocorrências (o trecho acima é a primeira; as outras seguem o mesmo padrão);
+  2. nas figuras (geradas): legenda "batches de treinamento (escores out-of-fold)" na Figura 8 e eixo "Desajuste treinamento/teste" na Figura 11.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 48: Apêndice C: \NomeModelo-EMQ → \NomeModelo-EM1
+
+- **Onde:** Apêndice C, 1º parágrafo e legenda da Figura 7; páginas 19–22.
+- **Origem:** item 17 (orientador).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** nome antigo.
+- **Texto ANTES:**
+
+  ```latex
+  \caption{Razão entre o AE de cada configuração \NomeModelo-EMQ e o do EMQ em função
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \caption{Razão entre o AE de cada configuração \NomeModelo-EM1 e o do EMQ em função
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei o nome na legenda (acima) e no texto do 1º parágrafo do Apêndice C ("à razão entre o AE de cada configuração \NomeModelo-EM1 e o do EMQ").
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 49: Apêndice D: cores da Figura 9 com os nomes novos
+
+- **Onde:** Apêndice D, legenda da Figura 9; página 24.
+- **Origem:** pedido seu (4MF) e item 17 (EM1).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** nomes antigos.
+- **Texto ANTES:**
+
+  ```latex
+  Cores: MOM (claro), EMQ (azul) e SEN (verde).
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Cores: 4MF (claro), EM1 (azul) e SEN (verde).
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei MOM por 4MF e EMQ por EM1 na legenda; os títulos dos painéis da Figura 10 (gerada) também mudaram.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 50: Apêndice D: leitura da Figura 8 explicada
+
+- **Onde:** Apêndice D, 2º parágrafo, e rótulos do eixo y da Figura 8; página 22.
+- **Origem:** comentário do orientador [01:47:31–01:49:05]: "o que que é o eixo Y [...] quando você coloca aqui estimativa do MQ não é que é só estimativa do MQ, né [...] tá, vou demorar depois, meio confuso".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** não estava dito que cada linha da figura é uma metacaracterística; o rótulo "(EMQ)" confundia com o quantificador EMQ.
+- **Texto ANTES:**
+
+  ```latex
+  A Figura~\ref{fig:featprev} mostra quatro metacaracterísticas em função da prevalência real em três \datasets de dificuldade crescente.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  A Figura~\ref{fig:featprev} mostra quatro metacaracterísticas em função da prevalência real em três \datasets de dificuldade crescente: cada linha da figura é uma metacaracterística, com o conjunto a que pertence entre parênteses, e cada coluna é um \dataset.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. expliquei no texto como ler a figura (linhas = metacaracterísticas, colunas = datasets);
+  2. no eixo y (gerado), o rótulo passou de "estimativa do EM (EMQ)" para "estimativa do EM (conjunto EM1)", e o mesmo nas outras linhas.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 51: Bibliografia: três referências novas
+
+- **Onde:** referencias.bib (fim do arquivo).
+- **Origem:** itens 4 (RQ) e 5 (stacking) do orientador e sua decisão de citar o artigo do IBERAMIA.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** faltavam as referências citadas nas mudanças acima.
+- **Texto ANTES:**
+
+  ```latex
+  (entradas inexistentes)
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  moreo2023, wolpert1992 e riveros2026, todas marcadas "% VERIFICAR" (ver lista de referências novas).
+  ```
+- **O que foi alterado, passo a passo:**
+  1. moreo2023: conferida no arXiv 2211.08063 (texto) e no registro da versão publicada (ACM TKDD 18(1), art. 4, DOI 10.1145/3606264);
+  2. wolpert1992: DOI 10.1016/S0893-6080(05)80023-1 conferido;
+  3. riveros2026: dados do PDF do artigo; sem DOI; nota [PREENCHER] para a situação da publicação.
+- **Impacto em outras partes:** lista de referências do PDF.
+- **Efeito no tamanho:** aumenta (~6 linhas na lista de referências).
+- **Confiança:** média para riveros2026 (situação da publicação desconhecida); alta para as outras.
+
+## (b) Português e clareza
+
+
+### Mudança 52: "Outras limitações permanecem" → "Há limitações"
+
+- **Onde:** Seção 4.5, 2º parágrafo; página 11.
+- **Origem:** correção de clareza por iniciativa minha.
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** "Outras" pressupunha limitações citadas antes, e elas saíram da Discussão (foram para a Seção 5).
+- **Texto ANTES:**
+
+  ```latex
+  Outras limitações permanecem.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Há limitações.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei a abertura do parágrafo.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 53: Introdução, 4º parágrafo: enumeração com três itens
+
+- **Onde:** Seção 1, 4º parágrafo; página 1.
+- **Origem:** ajuste de coesão por iniciativa minha (consequência da mudança do RQ).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** com o RQ, a enumeração passou a ter três itens e o "e" mudou de lugar.
+- **Texto ANTES:**
+
+  ```latex
+  a QuaNet combina as predições do classificador às estimativas de métodos de contagem \cite{esuli2018}, e a HistNetQ
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  a QuaNet combina as predições do classificador às estimativas de métodos de contagem \cite{esuli2018}, a HistNetQ
+  ```
+- **O que foi alterado, passo a passo:**
+  1. tirei o "e" antes da HistNetQ, que passou a ser o segundo de três itens.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+## (c) Diagramação e limite de páginas
+
+
+### Mudança 54: Diagramas CD um pouco mais estreitos
+
+- **Onde:** Seção 4.1, Figura 2; página 9.
+- **Origem:** ajuste de diagramação (não de limite de páginas): com 10 métodos, a página com as Figuras 2 e 3 passava 10 pt da altura útil (aviso "Overfull \vbox" do LaTeX).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a página com as Figuras 2 e 3 estourava a altura útil.
+- **Texto ANTES:**
+
+  ```latex
+  \includegraphics[width=0.95\textwidth]{figuras/cd_binario.pdf}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \includegraphics[width=0.9\textwidth]{figuras/cd_multiclasse.pdf}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. reduzi a largura dos dois diagramas de 95% para 90% da largura do texto; margens, fonte e espaçamento não mudaram.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~0,3 cm).
+- **Confiança:** alta.

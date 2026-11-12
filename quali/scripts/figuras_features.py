@@ -27,7 +27,9 @@ import analise as A
 import config as C
 
 AZUL = "#1f3b73"
-COR = {"MOM": "#9aa9c7", "EMQ": "#1f3b73", "SEN": "#2e7d6e"}
+COR = {C.VAR_MOM: "#9aa9c7", C.VAR_EM: "#1f3b73", C.VAR_SEN: "#2e7d6e"}
+# rótulos antigos gravados em dados/features_importancia.csv -> rótulos atuais
+ANTIGO = {"MOM": C.VAR_MOM, "EMQ": C.VAR_EM, "SEN": C.VAR_SEN}
 virgula = matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ","))
 
 ROTULOS = {
@@ -41,7 +43,7 @@ ROTULOS = {
     "sen_base_p1": "estimativa do EM", "sen_desvio_medio": "desvio médio sob perturbação",
     "sen_desvio_max": "desvio máximo sob perturbação", "sen_dif_metades": "diferença entre metades",
 }
-CONJUNTO = {f: ("MOM" if f.endswith("_s1") else "EMQ" if f.startswith("em_") else "SEN") for f in ROTULOS}
+CONJUNTO = {f: (C.VAR_MOM if f.endswith("_s1") else C.VAR_EM if f.startswith("em_") else C.VAR_SEN) for f in ROTULOS}
 EXEMPLOS = [("spambase", "fácil"), ("wine-q-white", "intermediária"), ("haberman", "difícil")]
 PAINEIS = ["media_s1", "var_s1", "em_p1", "sen_dif_metades"]
 
@@ -65,7 +67,7 @@ def figura_prevalencia(F, emq_ae):
                 ax = axs[i, j]
                 med = g[f].median()
                 ax.plot(med.index, med.values, ls=est, color=cor, lw=1.1,
-                        label="batches de calibração (escores out-of-fold)" if conj == "calibracao"
+                        label="batches de treinamento (escores out-of-fold)" if conj == "calibracao"
                         else "batches de teste")
                 if conj == "calibracao":
                     ax.fill_between(med.index, g[f].quantile(0.1).values, g[f].quantile(0.9).values,
@@ -75,7 +77,7 @@ def figura_prevalencia(F, emq_ae):
         axs[0, j].set_title(f"{ds} ({nivel};\nAE do EMQ = {A.num(emq_ae[ds], 3)})", fontsize=8)
         axs[-1, j].set_xlabel("Prevalência real", fontsize=8)
     for i, f in enumerate(PAINEIS):
-        axs[i, 0].set_ylabel(f"{ROTULOS[f]}\n({CONJUNTO[f]})", fontsize=8)
+        axs[i, 0].set_ylabel(f"{ROTULOS[f]}\n(conjunto {CONJUNTO[f]})", fontsize=8)
     for ax in axs.ravel():
         ax.tick_params(labelsize=7)
         ax.grid(alpha=0.3, lw=0.4)
@@ -139,7 +141,8 @@ def figura_importancia(I, macros, excluir):
     I["feature"] = I["feature"].map(par)
     I = I.groupby(["dataset", "variante", "feature"], as_index=False)["importancia"].sum()
     fig, axs = plt.subplots(1, 3, figsize=(6.3, 2.9), gridspec_kw=dict(width_ratios=[4, 3, 4]))
-    for ax, v in zip(axs, ["MOM", "EMQ", "SEN"]):
+    I["variante"] = I["variante"].map(lambda v: ANTIGO.get(v, v))
+    for ax, v in zip(axs, [C.VAR_MOM, C.VAR_EM, C.VAR_SEN]):
         d = I[I.variante == v].groupby("feature")["importancia"]
         med = d.median().sort_values(ascending=False)   # mediana entre as bases, barras = IQR
         q1, q3 = d.quantile(0.25)[med.index], d.quantile(0.75)[med.index]
@@ -153,8 +156,8 @@ def figura_importancia(I, macros, excluir):
         ax.set_ylim(0, 1)
         ax.grid(axis="y", alpha=0.3, lw=0.4)
         ax.yaxis.set_major_formatter(virgula)
-        macros[f"Imp{v.capitalize()}Top"] = ROTULOS.get(med.index[0], med.index[0])
-        macros[f"Imp{v.capitalize()}TopVal"] = A.num(med.iloc[0], 2)
+        macros[f"Imp{C.MACRO_VARIANTE[v]}Top"] = ROTULOS.get(med.index[0], med.index[0])
+        macros[f"Imp{C.MACRO_VARIANTE[v]}TopVal"] = A.num(med.iloc[0], 2)
     axs[0].set_ylabel("Importância no RF (mediana)")
     fig.tight_layout()
     fig.savefig(os.path.join(C.FIGURAS, "features_importancia.pdf"))
@@ -177,7 +180,7 @@ def figura_desajuste(F, M, macros):
             ax.annotate(ds, (desaj[ds], razao[ds]), fontsize=6.5, xytext=(3, 2), textcoords="offset points")
     ax.axhline(1, color="0.3", lw=0.8, ls="--")
     ax.set_yscale("log")
-    ax.set_xlabel("Desajuste calibração/teste da estimativa do EM")
+    ax.set_xlabel("Desajuste treinamento/teste da estimativa do EM")
     ax.set_ylabel(f"AE do {melhor} / AE do EMQ", fontsize=8)
     ax.grid(alpha=0.3, lw=0.4, which="both")
     ax.xaxis.set_major_formatter(virgula)

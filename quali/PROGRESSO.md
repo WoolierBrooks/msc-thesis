@@ -12,6 +12,7 @@ Detalhes da Fase 0: [fase0_reconhecimento.md](fase0_reconhecimento.md).
 | 2 Experimento final | exp_056 concluído; reexecução no Linux concluída às 17h12: as 1200 tarefas multiclasse do MRQ e as 1200 das referências vêm do servidor (`procedencia.json`: todos_linux = true) | 10/11/2026 |
 | 3 Escrita | versão com uma configuração principal + ablação; 15 páginas (capa, texto e referências) + 10 de apêndices | 10/11/2026 |
 | 4 Revisão como banca | concluída: REVISAO.md e quali_overleaf.zip | 10/11/2026 |
+| 5 Correções do orientador (reunião 11/11) | concluída: 54 mudanças em `mudancas_orientador.md`; decisões do aluno em `correcoes_orientador.md`. Falta só informação do aluno: nome na capa e situação do artigo IBERAMIA no .bib | 12/11/2026 |
 
 ### Reexecução no Linux (exp_056): concluída
 

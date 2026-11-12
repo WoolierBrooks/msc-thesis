@@ -233,6 +233,36 @@ def figura_prevalencia(nome, metodos_sel, path):
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
+    # versão com a dispersão entre datasets (pedido do orientador): AE de cada dataset em alguns níveis
+    por_ds = (d.groupby(["metodo", "dataset", "prev"])["sum"].sum() /
+              d.groupby(["metodo", "dataset", "prev"])["count"].sum())
+    niveis = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    fig, ax = plt.subplots(figsize=(6.3, 3.0))
+    larg = 0.8 / len(metodos_sel)
+    for n, m in enumerate(metodos_sel):
+        prop = m.startswith(C.NOME_MODELO)
+        cor = AZUL if prop else CORES.get(m, "0.3")
+        dados_m = [por_ds.loc[m].xs(nv, level="prev").values for nv in niveis]
+        pos = [i + (n - (len(metodos_sel) - 1) / 2) * larg for i in range(len(niveis))]
+        bp = ax.boxplot(dados_m, positions=pos, widths=larg * 0.85, patch_artist=True, showfliers=True,
+                        medianprops=dict(color="k", lw=0.9), flierprops=dict(ms=1.8, mec=cor),
+                        whiskerprops=dict(lw=0.6, color=cor), capprops=dict(lw=0.6, color=cor),
+                        boxprops=dict(lw=0.6, color=cor))
+        for b in bp["boxes"]:
+            b.set_facecolor(cor)
+            b.set_alpha(0.55 if prop else 0.4)
+        ax.plot([], [], color=cor, lw=6, alpha=0.55, label=m)
+    ax.set_xticks(range(len(niveis)))
+    ax.set_xticklabels([f"{v:g}".replace(".", ",") for v in niveis])
+    ax.set_xlabel("Prevalência real da classe positiva")
+    ax.set_ylabel("AE no dataset")
+    ax.set_ylim(bottom=0)
+    ax.yaxis.set_major_formatter(virgula)
+    ax.grid(axis="y", alpha=0.3, lw=0.4)
+    ax.legend(ncol=len(metodos_sel), fontsize=8.5, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout()
+    fig.savefig(path.replace(".pdf", "_box.pdf"))
+    plt.close(fig)
     return g
 
 # ------------------------------------------------------------------
@@ -261,17 +291,19 @@ def ds_plural(n):
 
 
 def frase_refs(menor, maior, n, principal):
-    """Resumo das comparações de Wilcoxon-Holm do principal contra cada referência."""
+    """Resumo das comparações pareadas de Wilcoxon-Holm do principal contra cada referência.
+    Cada teste vale para o seu par; a frase não afirma ordenação geral entre os métodos."""
+    s = f"nas {n} comparações pareadas do {principal} com cada referência, "
     if menor == n:
-        s = f"o {principal} teve AE significativamente menor que o de todas as {n} referências"
+        s += "a diferença foi significativa a favor dele em todas"
     elif menor == 0:
-        s = f"o {principal} não teve AE significativamente menor que o de nenhuma das {n} referências"
+        s += "nenhuma diferença foi significativa a favor dele"
     else:
-        s = f"o {principal} teve AE significativamente menor que o de {menor} das {n} referências"
+        s += f"a diferença foi significativa a favor dele em {menor}"
     if maior:
-        s += f" e significativamente maior que o de {maior}"
+        s += f" e significativa contra ele em {maior}"
     elif menor < n:
-        s += ", e nenhuma teve AE significativamente menor que o dele"
+        s += ", e em nenhuma foi significativa contra ele"
     return s
 
 
@@ -280,22 +312,66 @@ def frase_cenarios(fb, fm):
     return f"nos dois cenários, {fb}" if fb == fm else f"no binário, {fb}, e, no multiclasse, {fm}"
 
 
-def analisar(nome, Mfull, reps, n_tarefas, principal, macros, P):
+def analisar(nome, Mfull, reps, n_tarefas, principal, pior, macros, P, Mmed=None):
     cen = C.CENARIOS[nome]
     props = propostos_de(Mfull)
     refs = [m for m in Mfull.columns if m not in props]
     final = (len(Mfull) == cen["n_datasets"]) and (reps.min() == cen["n_reps"])
-    # --- comparação principal
-    M = Mfull[refs + [principal]]
+    # --- comparação principal: a melhor e a pior configuração (na média dos cenários) e as referências
+    M = Mfull[refs + [principal, pior]]
     rm, R, st = friedman(M)
     melhor_ref = rm[refs].idxmin()
     W = wilcoxon_holm(M, principal, refs)
     wl = W.set_index("referencia").loc[melhor_ref]
     os.makedirs(C.FIGURAS, exist_ok=True)
     os.makedirs(C.TABELAS, exist_ok=True)
-    gs = diagrama_cd(rm, st["CD"], os.path.join(C.FIGURAS, f"cd_{nome}.pdf"), [principal])
+    gs = diagrama_cd(rm, st["CD"], os.path.join(C.FIGURAS, f"cd_{nome}.pdf"), [principal, pior])
     sig = wl["p_holm"] < C.ALFA
     dif = rm[melhor_ref] - rm[principal]
+    dif_pior = rm[pior] - rm[principal]
+    n_ref_acima = int((rm[refs] < rm[pior]).sum())
+    macros.update({
+        f"{P}PiorRank": num(rm[pior], 2), f"{P}PiorAE": num(M[pior].mean()),
+        f"{P}FrasePior": (
+            f"a configuração de maior rank médio, a {pior}, teve rank {num(rm[pior], 2)} e AE médio "
+            f"{num(M[pior].mean())}, atrás de {n_ref_acima} das {len(refs)} referências; a distância entre o "
+            f"rank dela e o da {principal} " +
+            ((f"({num(dif_pior, 3)}) fica logo " + ("acima" if dif_pior >= st["CD"] else "abaixo") +
+              f" da diferença crítica ({num(st['CD'], 3)})") if abs(dif_pior - st["CD"]) < 0.01 else
+             (f"({num(dif_pior, 2)}) " + ("supera a diferença crítica" if dif_pior >= st["CD"]
+                                          else "é menor que a diferença crítica"))) +
+            ("" if abs(dif_pior - st["CD"]) >= 0.01 else
+             ("" if dif_pior >= st["CD"] else ", de modo que o teste de Nemenyi não as distingue"))),
+    })
+    # --- robustez: mediana das 30 médias por repetição no lugar da média (pedido do orientador)
+    if Mmed is not None:
+        Mm = Mmed.loc[M.index, M.columns]
+        rmm, _, stm = friedman(Mm)
+        Wm = wilcoxon_holm(Mm, principal, refs).set_index("referencia")
+        melhor_ref_m = rmm[refs].idxmin()
+        sig_m = bool(Wm.loc[melhor_ref_m, "p_holm"] < C.ALFA)
+        partes = []
+        if melhor_ref_m != melhor_ref:
+            partes.append(f"a melhor referência passa a ser o {melhor_ref_m}, com o qual a diferença " +
+                          ("continua " if sig_m == sig else "passa a ser ") +
+                          ("significativa" if sig_m else "não significativa") +
+                          f" ($p$ ajustado = {pval(Wm.loc[melhor_ref_m, 'p_holm'])})")
+            sig_old = bool(Wm.loc[melhor_ref, "p_holm"] < C.ALFA)
+            if sig_old != sig:
+                partes.append(f"a diferença para o {melhor_ref} passa a ser " +
+                              ("significativa" if sig_old else "não significativa") +
+                              f" ($p$ ajustado = {pval(Wm.loc[melhor_ref, 'p_holm'])})")
+        elif sig_m != sig:
+            partes.append(f"a diferença para o {melhor_ref} passa a ser " +
+                          ("significativa" if sig_m else "não significativa") +
+                          f" ($p$ ajustado = {pval(Wm.loc[melhor_ref, 'p_holm'])})")
+        if (stm["p_FF"] < C.ALFA) != (st["p_FF"] < C.ALFA):
+            partes.append("o teste de Friedman muda de conclusão")
+        macros.update({
+            f"{P}MedDifRankMax": num((rmm - rm).abs().max(), 2),
+            f"{P}MedMesmoVeredito": "sim" if sig_m == sig else "nao",
+            f"{P}MedMudancas": " e ".join(partes),
+        })
     macros.update({
         f"{P}Status": "final" if final else "parcial",
         f"{P}N": str(len(M)), f"{P}K": str(st["k"]), f"{P}Tarefas": str(n_tarefas),
@@ -347,7 +423,7 @@ def analisar(nome, Mfull, reps, n_tarefas, principal, macros, P):
     rv = {suf: rmA[[m for m in props if m.startswith(f"{C.NOME_MODELO}-{suf} ")]].mean() for suf in C.VARIANTES.values()}
     rr = {suf: rmA[[m for m in props if m.endswith(f"({suf})")]].mean() for suf in C.REGRESSORES.values()}
     for suf, v in {**rv, **rr}.items():
-        macros[f"{P}AblRank{suf.capitalize()}"] = num(v, 2)
+        macros[f"{P}AblRank{C.MACRO_VARIANTE.get(suf, suf.capitalize())}"] = num(v, 2)
     amp_v, amp_r = max(rv.values()) - min(rv.values()), max(rr.values()) - min(rr.values())
     macros.update({
         f"{P}AblMelhor": rmA.idxmin(), f"{P}AblMelhorRank": num(rmA.min(), 2),
@@ -356,9 +432,9 @@ def analisar(nome, Mfull, reps, n_tarefas, principal, macros, P):
         f"{P}AblDescritoresPesamMais": "sim" if amp_v > amp_r else "nao",
         f"{P}AblFraseEM": (
             "os dois conjuntos que contêm a estimativa do EM tiveram rank médio menor que o do conjunto baseado "
-            "apenas nos momentos dos escores" if max(rv["SEN"], rv["EMQ"]) < rv["MOM"] else
+            "apenas nos momentos dos escores" if max(rv[C.VAR_SEN], rv[C.VAR_EM]) < rv[C.VAR_MOM] else
             ("ao menos um dos conjuntos que contêm a estimativa do EM teve rank médio menor que o do conjunto "
-             "baseado apenas nos momentos dos escores" if min(rv["SEN"], rv["EMQ"]) < rv["MOM"] else
+             "baseado apenas nos momentos dos escores" if min(rv[C.VAR_SEN], rv[C.VAR_EM]) < rv[C.VAR_MOM] else
              "o conjunto baseado apenas nos momentos dos escores teve rank médio menor que os conjuntos com a "
              "estimativa do EM")),
     })
@@ -385,7 +461,7 @@ def analisar(nome, Mfull, reps, n_tarefas, principal, macros, P):
             f"pelo teste de Nemenyi (CD = {num(stA['CD'], 2)}), {extenso[len(indist)]} das outras {outras} "
             f"configurações não se {'distingue' if len(indist) == 1 else 'distinguem'} da {melhorA}"),
     })
-    resumo = dict(cenario=nome, final=final, n_datasets=int(len(M)), principal=principal,
+    resumo = dict(cenario=nome, final=final, n_datasets=int(len(M)), principal=principal, pior=pior,
                   melhor_baseline=melhor_ref, rank_medio=rm.to_dict(), ae_medio=M.mean().to_dict(),
                   rank_ablacao=rmA.to_dict(), ae_ablacao=Aab.mean().to_dict(),
                   wilcoxon_principal=W.to_dict(orient="records"),
@@ -405,8 +481,14 @@ def escolher_principal(Ms):
     return pd.concat(ranks, axis=1).mean(axis=1).idxmin()
 
 
-def tabela_resultados(out, principal):
-    ordem = ["CC", "PCC", "ACC", "PACC", "EMQ", "EMQ-BCTS", "DyS", "KDEy-ML", "FM", "PWK", principal]
+def escolher_pior(Ms):
+    """Configuração de pior rank médio entre as nove, na média dos dois cenários (mesma regra)."""
+    ranks = [M[propostos_de(M)].rank(axis=1).mean() for M in Ms.values()]
+    return pd.concat(ranks, axis=1).mean(axis=1).idxmax()
+
+
+def tabela_resultados(out, principal, pior):
+    ordem = ["CC", "PCC", "ACC", "PACC", "EMQ", "EMQ-BCTS", "DyS", "KDEy-ML", "FM", "PWK", principal, pior]
     cens = [n for n in ("binario", "multiclasse") if out.get(n) is not None]
     with open(os.path.join(C.TABELAS, "resultados.tex"), "w") as f:
         f.write("% gerado por scripts/analise.py — não editar à mão\n")
@@ -458,15 +540,28 @@ def main():
             print(f"[{nome}] sem tarefas completas")
             continue
         tab, _ = res
-        dados[nome] = (por_dataset(tab), tab.groupby(level="dataset").size(), len(tab))
+        dados[nome] = (por_dataset(tab), tab.groupby(level="dataset").size(), len(tab),
+                       tab.groupby(level="dataset").median())
     principal = escolher_principal({n: v[0] for n, v in dados.items()})
-    macros["Principal"] = principal
+    pior = escolher_pior({n: v[0] for n, v in dados.items()})
+    macros["Principal"], macros["Pior"] = principal, pior
     out = {}
     for nome, P in (("binario", "Bin"), ("multiclasse", "Mc")):
         if nome in dados:
-            Mfull, reps, ntar = dados[nome]
-            out[nome] = analisar(nome, Mfull, reps, ntar, principal, macros, P)
-    tabela_resultados(out, principal)
+            Mfull, reps, ntar, Mmed = dados[nome]
+            out[nome] = analisar(nome, Mfull, reps, ntar, principal, pior, macros, P, Mmed)
+    tabela_resultados(out, principal, pior)
+    if len(out) == 2:
+        dmax = max(float(macros[f"{P}MedDifRankMax"].replace(",", ".")) for P in ("Bin", "Mc"))
+        veredito = all(macros[f"{P}MedMesmoVeredito"] == "sim" for P in ("Bin", "Mc"))
+        mud = {P: macros[f"{P}MedMudancas"] for P in ("Bin", "Mc")}
+        frase = (f"Com a mediana das 30 médias por repetição no lugar da média, os ranks médios mudam no máximo "
+                 f"{num(dmax, 2)}, e a conclusão sobre a diferença para a melhor referência " +
+                 ("se mantém nos dois cenários" if veredito else "muda em ao menos um cenário"))
+        detalhes = [f"no {'binário' if P == 'Bin' else 'multiclasse'}, {mud[P]}" for P in ("Bin", "Mc") if mud[P]]
+        if detalhes:
+            frase += "; " + "; ".join(detalhes)
+        macros["FraseMedianaRep"] = frase
     tabela_ablacao(out)
     if len(out) == 2:
         macros["AblFraseEM"] = frase_cenarios(macros["BinAblFraseEM"], macros["McAblFraseEM"])

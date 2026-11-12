@@ -13,7 +13,10 @@ NOME_MODELO = "MRQ"                          # sigla do modelo proposto
 NOME_MODELO_EXTENSO = "Metafeature Regression Quantifier"
 
 # variante de metacaracterísticas (coluna "variante" do exp_055) -> sufixo
-VARIANTES = {"momentos": "MOM", "sens": "SEN", "emq1": "EMQ"}
+VARIANTES = {"momentos": "4MF", "sens": "SEN", "emq1": "EM1"}
+VAR_MOM, VAR_SEN, VAR_EM = VARIANTES["momentos"], VARIANTES["sens"], VARIANTES["emq1"]
+# nomes das macros LaTeX não aceitam dígitos: rótulo -> trecho usado no nome da macro
+MACRO_VARIANTE = {VAR_MOM: "Mom", VAR_SEN: "Sen", VAR_EM: "Emq"}
 # regressor (coluna "modelo" do exp_055) -> rótulo
 REGRESSORES = {"nosyn_rf": "RF", "nosyn_et": "ET", "nosyn_gbr": "GBR"}
 

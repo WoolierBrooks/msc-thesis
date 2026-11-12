@@ -92,9 +92,14 @@
 \makeatletter
 \renewcommand{\@openbib@code}{\setlength{\itemsep}{0pt}\setlength{\parsep}{6pt}}
 \makeatother
+% segundo sobrenome que aparece na lista de referências, mas não na citação
+% (ex.: "Riveros et al., 2026" no texto e "Riveros Cardus, J. C." na lista)
+\newif\ifnabibliografia
+\DeclareRobustCommand{\SegundoSobrenome}[1]{\ifnabibliografia~#1\fi}
 \newcommand{\referencias}{%
   \FloatBarrier
   \begin{singlespace}
+  \nabibliografiatrue
   \bibliographystyle{dcu}
   \bibliography{referencias}
   \end{singlespace}}

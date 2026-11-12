@@ -92,7 +92,7 @@ As Tabelas~\ref{tab:wilpbin} e \ref{tab:wilpmc} comparam o \Principal{} a cada q
 
 A Figura~\ref{fig:classestodos} mostra o rank médio no cenário multiclasse considerando apenas os \datasets com pelo menos $k$ classes: em (a), as nove configurações do \NomeModelo{}, ranqueadas apenas entre si; em (b), o \Principal{} e os oito quantificadores de referência. De todos os \datasets para os de pelo menos \McKmax{} classes, o rank médio das configurações com ET em (a) passa de \McAblFamEtKmin{} para \McAblFamEtKmax, e o das com GBR, de \McAblFamGbrKmin{} para \McAblFamGbrKmax. \McNotaComposicao
 
-A Figura~\ref{fig:dificuldade} relaciona o AE do PCC em cada \dataset, uma medida da dificuldade do \dataset para o classificador que não entra na razão, à razão entre o AE de cada configuração \NomeModelo-EMQ e o do EMQ; valores abaixo de 1 indicam que o \NomeModelo{} errou menos. A correlação de Spearman entre as duas grandezas é, no binário, \BinRhoDifRf{} com RF ($p=\BinRhoDifRfP$), \BinRhoDifEt{} com ET ($p=\BinRhoDifEtP$) e \BinRhoDifGbr{} com GBR ($p=\BinRhoDifGbrP$); no multiclasse, \McRhoDifRf{} ($p=\McRhoDifRfP$), \McRhoDifEt{} ($p=\McRhoDifEtP$) e \McRhoDifGbr{} ($p=\McRhoDifGbrP$), sem correção para comparações múltiplas.
+A Figura~\ref{fig:dificuldade} relaciona o AE do PCC em cada \dataset, uma medida da dificuldade do \dataset para o classificador que não entra na razão, à razão entre o AE de cada configuração \NomeModelo-EM1 e o do EMQ; valores abaixo de 1 indicam que o \NomeModelo{} errou menos. A correlação de Spearman entre as duas grandezas é, no binário, \BinRhoDifRf{} com RF ($p=\BinRhoDifRfP$), \BinRhoDifEt{} com ET ($p=\BinRhoDifEtP$) e \BinRhoDifGbr{} com GBR ($p=\BinRhoDifGbrP$); no multiclasse, \McRhoDifRf{} ($p=\McRhoDifRfP$), \McRhoDifEt{} ($p=\McRhoDifEtP$) e \McRhoDifGbr{} ($p=\McRhoDifGbrP$), sem correção para comparações múltiplas.
 
 \begin{figure}[htbp]
 \centering
@@ -106,32 +106,32 @@ A Figura~\ref{fig:dificuldade} relaciona o AE do PCC em cada \dataset, uma medid
 \centering
 \includegraphics[width=\textwidth]{figuras/dificuldade.pdf}
 \fonte{elaboração própria (\Ano).}
-\caption{Razão entre o AE de cada configuração \NomeModelo-EMQ e o do EMQ em função do AE do PCC no \dataset{} (escalas logarítmicas).}
+\caption{Razão entre o AE de cada configuração \NomeModelo-EM1 e o do EMQ em função do AE do PCC no \dataset{} (escalas logarítmicas).}
 \label{fig:dificuldade}
 \end{figure}
 
 \section{Metacaracterísticas e prevalência}
 \label{ap:features}
 
-Esta análise usa a primeira repetição de cada \dataset binário e as mesmas funções do experimento: divisão dos dados, classificador, \batches de calibração (prevalência uniforme) e de teste, e extração das metacaracterísticas. No binário, as metacaracterísticas da classe negativa são funções das da classe positiva (por exemplo, a média dos escores da classe 0 é 1 menos a da classe 1), e por isso só as da classe positiva aparecem. As \NFeatNulas{} metacaracterísticas do conjunto SEN ligadas à perturbação das prevalências de treinamento ficaram nulas em todos os \batches (valor absoluto máximo de \FeatNulasMax) e foram omitidas.
+Esta análise usa a primeira repetição de cada \dataset binário e as mesmas funções do experimento: divisão dos dados, classificador, \batches de treinamento (prevalência uniforme) e de teste, e extração das metacaracterísticas. No binário, as metacaracterísticas da classe negativa são funções das da classe positiva (por exemplo, a média dos escores da classe 0 é 1 menos a da classe 1), e por isso só as da classe positiva aparecem. As \NFeatNulas{} metacaracterísticas do conjunto SEN ligadas à perturbação das prevalências de treinamento ficaram nulas em todos os \batches (valor absoluto máximo de \FeatNulasMax) e foram omitidas.
 
-A Figura~\ref{fig:featprev} mostra quatro metacaracterísticas em função da prevalência real em três \datasets de dificuldade crescente. A estimativa do EM e a média dos escores crescem de forma quase linear com a prevalência; a variância tem máximo na faixa central, o que um regressor baseado em árvores aproveita e uma correção linear não. A diferença entre as metades do \batch varia pouco com a prevalência. No \dataset difícil, as curvas dos \batches de calibração e de teste se separam.
+A Figura~\ref{fig:featprev} mostra quatro metacaracterísticas em função da prevalência real em três \datasets de dificuldade crescente: cada linha da figura é uma metacaracterística, com o conjunto a que pertence entre parênteses, e cada coluna é um \dataset. A estimativa do EM e a média dos escores crescem de forma quase linear com a prevalência; a variância tem máximo na faixa central, o que um regressor baseado em árvores aproveita e uma correção linear não. A diferença entre as metades do \batch varia pouco com a prevalência. No \dataset difícil, as curvas dos \batches de treinamento e de teste se separam.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figuras/features_prevalencia.pdf}
 \fonte{elaboração própria (\Ano).}
-\caption{Metacaracterísticas em função da prevalência real em três \datasets binários. Linha azul: mediana nos \batches de calibração, com a faixa entre os percentis 10 e 90; linha cinza tracejada: mediana nos \batches de teste. Na terceira linha, a linha pontilhada é a diagonal.}
+\caption{Metacaracterísticas em função da prevalência real em três \datasets binários. Linha azul: mediana nos \batches de treinamento, com a faixa entre os percentis 10 e 90; linha cinza tracejada: mediana nos \batches de teste. Na terceira linha, a linha pontilhada é a diagonal.}
 \label{fig:featprev}
 \end{figure}
 
-A Figura~\ref{fig:eta} resume os \BinBases{} \datasets: para cada metacaracterística, $\eta^2$ é a fração da sua variância entre os \batches explicada pela prevalência (agrupada em faixas de 0,05). A mediana é \EtaMedEm{} para a estimativa do EM, \EtaMedMedia{} para a média dos escores, \EtaMedIter{} para o número de iterações do EM e \EtaMedSenMetades{} para a diferença entre metades. A Figura~\ref{fig:imp} mostra a importância de cada metacaracterística no regressor RF ajustado nos \batches de calibração; as importâncias de cada par espelhado (classes 0 e 1) foram somadas. A Figura~\ref{fig:desajuste} relaciona o desajuste entre \batches de calibração e de teste, medido como a diferença média entre as medianas da estimativa do EM nos dois conjuntos ao longo das prevalências, à razão entre o AE do \DesajMelhor{} e o do EMQ. A correlação de Spearman entre os dois é \DesajRhoRazao{} ($p=\DesajRhoRazaoP$), sem significância estatística; o desajuste tem correlação \DesajRhoEMQ{} ($p=\DesajRhoEMQP$) com o AE do EMQ, de modo que os dois efeitos não podem ser separados com esta análise.
+A Figura~\ref{fig:eta} resume os \BinBases{} \datasets: para cada metacaracterística, $\eta^2$ é a fração da sua variância entre os \batches explicada pela prevalência (agrupada em faixas de 0,05). A mediana é \EtaMedEm{} para a estimativa do EM, \EtaMedMedia{} para a média dos escores, \EtaMedIter{} para o número de iterações do EM e \EtaMedSenMetades{} para a diferença entre metades. A Figura~\ref{fig:imp} mostra a importância de cada metacaracterística no regressor RF ajustado nos \batches de treinamento; as importâncias de cada par espelhado (classes 0 e 1) foram somadas. A Figura~\ref{fig:desajuste} relaciona o desajuste entre \batches de treinamento e de teste, medido como a diferença média entre as medianas da estimativa do EM nos dois conjuntos ao longo das prevalências, à razão entre o AE do \DesajMelhor{} e o do EMQ. A correlação de Spearman entre os dois é \DesajRhoRazao{} ($p=\DesajRhoRazaoP$), sem significância estatística; o desajuste tem correlação \DesajRhoEMQ{} ($p=\DesajRhoEMQP$) com o AE do EMQ, de modo que os dois efeitos não podem ser separados com esta análise.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figuras/features_eta2.pdf}
 \fonte{elaboração própria (\Ano).}
-\caption{Fração da variância de cada metacaracterística explicada pela prevalência ($\eta^2$) nos \batches de calibração dos \BinBases{} \datasets binários. Cores: MOM (claro), EMQ (azul) e SEN (verde).}
+\caption{Fração da variância de cada metacaracterística explicada pela prevalência ($\eta^2$) nos \batches de treinamento dos \BinBases{} \datasets binários. Cores: 4MF (claro), EM1 (azul) e SEN (verde).}
 \label{fig:eta}
 \end{figure}
 
@@ -147,6 +147,6 @@ A Figura~\ref{fig:eta} resume os \BinBases{} \datasets: para cada metacaracterí
 \centering
 \includegraphics[width=0.7\textwidth]{figuras/features_desajuste.pdf}
 \fonte{elaboração própria (\Ano).}
-\caption{Desajuste entre \batches de calibração e de teste e razão entre o AE do \DesajMelhor{} e o do EMQ, por \dataset{} binário.}
+\caption{Desajuste entre \batches de treinamento e de teste e razão entre o AE do \DesajMelhor{} e o do EMQ, por \dataset{} binário.}
 \label{fig:desajuste}
 \end{figure}

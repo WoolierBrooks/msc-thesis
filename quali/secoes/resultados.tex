@@ -5,42 +5,46 @@
 \ifthenelse{\equal{\BinStatus}{final}}{\def\SufBin{}\def\SufTab{}}{\def\SufBin{ (resultados parciais)}\def\SufTab{ com resultados até \DataAnalise}}
 \ifthenelse{\equal{\McStatus}{final}}{\def\SufMc{}}{\def\SufMc{ (resultados parciais)}}
 
-Os resultados cobrem \BinTarefas{} tarefas (pares \dataset--repetição) no binário e \McTarefas{} no multiclasse. A configuração de menor rank médio entre as nove, na média dos dois cenários, foi a \Principal{}, comparada aos quantificadores de referência nas Seções~\ref{sec:bin} e \ref{sec:mc}; as nove configurações são comparadas entre si na Seção~\ref{sec:ablacao}.
+Os resultados cobrem \BinTarefas{} tarefas (pares \dataset--repetição) no binário e \McTarefas{} no multiclasse. Entre as nove configurações, a de menor rank médio na média dos dois cenários foi a \Principal{}, e a de maior, a \Pior{}; as duas são comparadas aos quantificadores de referência nas Seções~\ref{sec:bin} e \ref{sec:mc}, e as nove são comparadas entre si na Seção~\ref{sec:ablacao}.
 
-\begin{table}[htbp]
+\begin{table}[!htb]
 \centering
-\caption{AE médio e rank médio por método (rank 1 corresponde ao menor AE), com os ranks calculados entre o \Principal{} e os quantificadores de referência\SufTab.}
+\caption{AE médio e rank médio por método (rank 1 corresponde ao menor AE), com os ranks calculados entre as configurações \Principal{} e \Pior{} e os quantificadores de referência\SufTab.}
 \label{tab:resultados}
 \small
 \input{tabelas/resultados}
 \fonte{elaboração própria (\Ano).}
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-{\small (a) Binário}\par
-\includegraphics[width=0.95\textwidth]{figuras/cd_binario.pdf}\par
-{\small (b) Multiclasse}\par
-\includegraphics[width=0.95\textwidth]{figuras/cd_multiclasse.pdf}
-\fonte{elaboração própria (\Ano).}
-\caption{Diagramas de diferença crítica entre o \Principal{} e os quantificadores de referência\SufBin. Os números indicam o rank médio, e as barras horizontais unem métodos que o teste de Nemenyi não distingue ($\alpha=\Alfa$).}
-\label{fig:cd}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figuras/boxplot_ranks.pdf}
-\fonte{elaboração própria (\Ano).}
-\caption{Rank de cada método por \dataset{} na comparação entre o \Principal{} (caixa azul) e os quantificadores de referência (1 = menor AE). Os métodos estão ordenados pelo rank médio (losango); a linha vertical na caixa é a mediana.}
-\label{fig:boxplot}
-\end{figure}
-
 \subsection{Cenário binário}
 \label{sec:bin}
 
-Nos \BinN{} \datasets binários, o teste de Friedman \BinFraseFriedman{} ($\chi^2_F=\BinChi$, $p=\BinChiP$; $F_F=\BinFF$, $p=\BinFFP$), e a diferença crítica de Nemenyi é \BinCD{} (Tabela~\ref{tab:resultados} e Figura~\ref{fig:cd}). O \Principal{} teve rank médio \BinPrincipalRank{} e AE médio \BinPrincipalAE; o quantificador de referência mais bem colocado foi o \BinMelhorBase{} (rank \BinMelhorBaseRank, AE médio \BinMelhorBaseAE), e \BinFraseNemenyi. Na comparação pareada, \BinFraseWilcoxon.\BinFraseLimite{} Pelo mesmo teste, \BinFraseRefs{} (Apêndice~\ref{ap:wilcoxon}). Na Figura~\ref{fig:boxplot}a, a ordem pela mediana seria outra. \BinFraseMediana
+Nos \BinN{} \datasets binários, o teste de Friedman \BinFraseFriedman{} ($\chi^2_F=\BinChi$, $p=\BinChiP$; $F_F=\BinFF$, $p=\BinFFP$), e a diferença crítica de Nemenyi é \BinCD{} (Tabela~\ref{tab:resultados} e Figura~\ref{fig:cd}). O \Principal{} teve rank médio \BinPrincipalRank{} e AE médio \BinPrincipalAE; o quantificador de referência mais bem colocado foi o \BinMelhorBase{} (rank \BinMelhorBaseRank, AE médio \BinMelhorBaseAE), e \BinFraseNemenyi. Já \BinFrasePior. Na comparação pareada, \BinFraseWilcoxon.\BinFraseLimite{} Pelo mesmo teste, \BinFraseRefs{} (Apêndice~\ref{ap:wilcoxon}).
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
+\centering
+{\small (a) Binário}\par
+\includegraphics[width=0.9\textwidth]{figuras/cd_binario.pdf}\par
+{\small (b) Multiclasse}\par
+\includegraphics[width=0.9\textwidth]{figuras/cd_multiclasse.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Diagramas de diferença crítica entre as configurações \Principal{} e \Pior{} e os quantificadores de referência\SufBin. Os números indicam o rank médio, e as barras horizontais unem métodos que o teste de Nemenyi não distingue ($\alpha=\Alfa$).}
+\label{fig:cd}
+\end{figure}
+
+Na Figura~\ref{fig:boxplot}a, a ordem pela mediana seria outra. \BinFraseMediana
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figuras/boxplot_ranks.pdf}
+\fonte{elaboração própria (\Ano).}
+\caption{Rank de cada método por \dataset{} na comparação entre as configurações \Principal{} e \Pior{} (caixas azuis) e os quantificadores de referência (1 = menor AE). Cada caixa resume os \BinN{} \datasets binários ou os \McN{} multiclasse; os métodos estão ordenados pelo rank médio (losango), e a linha vertical na caixa é a mediana.}
+\label{fig:boxplot}
+\end{figure}
+
+Por prevalência real (Figura~\ref{fig:prev}), o AE médio do \Principal{} nas prevalências extremas ($p\le0{,}1$ ou $p\ge0{,}9$) foi \BinAEExtProp, contra \BinAEExtBase{} do \BinMelhorBase{} (\BinDifExt); na faixa central ($0{,}3\le p\le0{,}7$), foi \BinAEMeioProp, contra \BinAEMeioBase{} (\BinDifMeio). Essas diferenças são descritivas: não foi aplicado teste estatístico por faixa de prevalência.
+
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figuras/ae_prevalencia_binario.pdf}
 \fonte{elaboração própria (\Ano).}
@@ -48,35 +52,34 @@ Nos \BinN{} \datasets binários, o teste de Friedman \BinFraseFriedman{} ($\chi^
 \label{fig:prev}
 \end{figure}
 
-Por prevalência real (Figura~\ref{fig:prev}), o AE médio do \Principal{} nas prevalências extremas ($p\le0{,}1$ ou $p\ge0{,}9$) foi \BinAEExtProp, contra \BinAEExtBase{} do \BinMelhorBase{} (\BinDifExt); na faixa central ($0{,}3\le p\le0{,}7$), foi \BinAEMeioProp, contra \BinAEMeioBase{} (\BinDifMeio). Essas diferenças são descritivas: não foi aplicado teste estatístico por faixa de prevalência.
-
 \subsection{Cenário multiclasse}
 \label{sec:mc}
 
-Nos \McN{} \datasets multiclasse, o teste de Friedman \McFraseFriedman{} ($\chi^2_F=\McChi$, $p=\McChiP$; $F_F=\McFF$, $p=\McFFP$), e a diferença crítica é \McCD. O \Principal{} teve rank médio \McPrincipalRank{} e AE médio \McPrincipalAE, e a melhor referência foi o \McMelhorBase{} (rank \McMelhorBaseRank, AE médio \McMelhorBaseAE); \McFraseNemenyi. Na comparação pareada, \McFraseWilcoxon.\McFraseLimite{} Pelo mesmo teste, \McFraseRefs. Sem os \McDedupFora{} \datasets quase duplicados (versões de digits, letter, fashion-mnist e das avaliações da Amazon), restam \McDedupN; neles, o \Principal{} teve rank médio \McDedupPrincipalRank, a melhor referência foi o \McDedupMelhorBase{} (rank \McDedupMelhorBaseRank), e \McDedupFraseWilcoxon. \McFraseClassesNulo{} (Apêndice~\ref{ap:classes}).
+Nos \McN{} \datasets multiclasse, o teste de Friedman \McFraseFriedman{} ($\chi^2_F=\McChi$, $p=\McChiP$; $F_F=\McFF$, $p=\McFFP$), e a diferença crítica é \McCD{} (Tabela~\ref{tab:resultados} e Figuras~\ref{fig:cd} e \ref{fig:boxplot}). O \Principal{} teve rank médio \McPrincipalRank{} e AE médio \McPrincipalAE, e a melhor referência foi o \McMelhorBase{} (rank \McMelhorBaseRank, AE médio \McMelhorBaseAE); \McFraseNemenyi. Já \McFrasePior. Na comparação pareada, \McFraseWilcoxon.\McFraseLimite{} Pelo mesmo teste, \McFraseRefs. Sem os \McDedupFora{} \datasets quase duplicados (versões de digits, letter, fashion-mnist e das avaliações da Amazon), restam \McDedupN; neles, o \Principal{} teve rank médio \McDedupPrincipalRank, a melhor referência foi o \McDedupMelhorBase{} (rank \McDedupMelhorBaseRank), e \McDedupFraseWilcoxon. \McFraseClassesNulo{} (Apêndice~\ref{ap:classes}).
 
 \subsection{Ablação: conjuntos de metacaracterísticas e regressores}
 \label{sec:ablacao}
 
 A Figura~\ref{fig:boxablacao} e a Tabela~\ref{tab:ablacao} (Apêndice~\ref{ap:wilcoxon}) comparam as nove configurações entre si, sem os quantificadores de referência. Entre elas, \AblFraseFriedman{} ($p=\BinAblFFP$ no binário e $p=\McAblFFP$ no multiclasse, com a correção de Iman-Davenport). No binário, \BinAblFrasePrincipal; \BinAblFraseNemenyi. No multiclasse, \McAblFrasePrincipal; \McAblFraseNemenyi.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figuras/boxplot_ablacao.pdf}
 \fonte{elaboração própria (\Ano).}
-\caption{Rank de cada configuração do \NomeModelo{} por \dataset{}, calculado apenas entre as nove configurações (1 = menor AE). As configurações estão ordenadas pelo rank médio (losango); a linha vertical na caixa é a mediana.}
+\caption{Rank de cada configuração do \NomeModelo{} por \dataset{}, calculado apenas entre as nove configurações (1 = menor AE). Cada caixa resume os \BinN{} \datasets binários ou os \McN{} multiclasse; as configurações estão ordenadas pelo rank médio (losango), e a linha vertical na caixa é a mediana.}
 \label{fig:boxablacao}
 \end{figure}
 
-Na média das três configurações de cada conjunto, o rank foi \BinAblRankMom{} com MOM, \BinAblRankSen{} com SEN e \BinAblRankEmq{} com EMQ no binário, e \McAblRankMom, \McAblRankSen{} e \McAblRankEmq{} no multiclasse; \AblFraseEM. Na média de cada regressor, o rank foi \BinAblRankRf{} com RF, \BinAblRankEt{} com ET e \BinAblRankGbr{} com GBR no binário, e \McAblRankRf, \McAblRankEt{} e \McAblRankGbr{} no multiclasse. Assim, \AblFraseFatorCenarios.
+Na média das três configurações de cada conjunto, o rank foi \BinAblRankMom{} com 4MF, \BinAblRankSen{} com SEN e \BinAblRankEmq{} com EM1 no binário, e \McAblRankMom, \McAblRankSen{} e \McAblRankEmq{} no multiclasse; \AblFraseEM. Na média de cada regressor, o rank foi \BinAblRankRf{} com RF, \BinAblRankEt{} com ET e \BinAblRankGbr{} com GBR no binário, e \McAblRankRf, \McAblRankEt{} e \McAblRankGbr{} no multiclasse. Assim, \AblFraseFatorCenarios.
 
 \subsection{O que as metacaracterísticas capturam}
+\label{sec:features}
 
-Nos \batches de calibração da primeira repetição de cada \dataset binário, a fração da variância de cada metacaracterística associada à prevalência real ($\eta^2$) tem mediana \EtaMedEm{} para a estimativa do EM e \EtaMedMedia{} para a média dos escores, mas apenas \EtaMedSenMetades{} para a diferença entre as metades do \batch; no RF, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto MOM (\ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EMQ (\ImpEmqTopVal) e SEN (\ImpSenTopVal). Nas configurações com a estimativa do EM, o regressor funciona, portanto, como uma correção não linear dessa estimativa (Apêndice~\ref{ap:features}).
+Nos \batches de treinamento da primeira repetição de cada \dataset binário, a fração da variância de cada metacaracterística associada à prevalência real ($\eta^2$) tem mediana \EtaMedEm{} para a estimativa do EM e \EtaMedMedia{} para a média dos escores, mas apenas \EtaMedSenMetades{} para a diferença entre as metades do \batch; no RF, a metacaracterística mais importante foi a \ImpMomTop{} no conjunto 4MF (\ImpMomTopVal) e a \ImpEmqTop{} nos conjuntos EM1 (\ImpEmqTopVal) e SEN (\ImpSenTopVal). Nas configurações com a estimativa do EM, o regressor parte, portanto, dessa estimativa e a combina às demais metacaracterísticas (Apêndice~\ref{ap:features}).
 
 \subsection{Discussão}
 \label{sec:discussao}
 
 \input{tabelas/discussao}
 
-Outras limitações permanecem. O protocolo cobre apenas a mudança na probabilidade a priori, e métodos que funcionam bem nesse caso podem falhar em outros \cite{gonzalez2024}. Todos os métodos usam a regressão logística como classificador base, e os conjuntos de referência diferem entre os cenários: DyS e PACC só entram no binário, e FM e PWK só no multiclasse, em que o FM teve o pior rank médio, ao contrário do que relatam \citeasnoun{schumacher2025}. A perturbação de prevalências do conjunto SEN não teve efeito (Seção~\ref{sec:metodos}). Por fim, o custo computacional do \NomeModelo{} ainda não foi medido.
+Há limitações. O protocolo cobre apenas a mudança na probabilidade a priori, e métodos que funcionam bem nesse caso podem falhar em outros \cite{gonzalez2024}. Todos os métodos usam a regressão logística como classificador base, e os conjuntos de referência diferem entre os cenários: DyS e PACC só entram no binário, e FM e PWK só no multiclasse, em que o FM teve o pior rank médio, ao contrário do que relatam \citeasnoun{schumacher2025}. A perturbação de prevalências do conjunto SEN não teve efeito (Seção~\ref{sec:metodos}). Por fim, o custo computacional do \NomeModelo{} ainda não foi medido.

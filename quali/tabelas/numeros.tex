@@ -2,23 +2,30 @@
 \newcommand{\NomeModelo}{MRQ}
 \newcommand{\NomeModeloExtenso}{Metafeature Regression Quantifier}
 \newcommand{\Alfa}{0,05}
-\newcommand{\DataAnalise}{10/11/2026}
-\newcommand{\Principal}{MRQ-EMQ (GBR)}
+\newcommand{\DataAnalise}{12/11/2026}
+\newcommand{\Principal}{MRQ-EM1 (GBR)}
+\newcommand{\Pior}{MRQ-4MF (RF)}
+\newcommand{\BinPiorRank}{5,13}
+\newcommand{\BinPiorAE}{0,0472}
+\newcommand{\BinFrasePior}{a configuração de maior rank médio, a MRQ-4MF (RF), teve rank 5,13 e AE médio 0,0472, atrás de 4 das 8 referências; a distância entre o rank dela e o da MRQ-EM1 (GBR) (2,467) fica logo abaixo da diferença crítica (2,473), de modo que o teste de Nemenyi não as distingue}
+\newcommand{\BinMedDifRankMax}{0,83}
+\newcommand{\BinMedMesmoVeredito}{sim}
+\newcommand{\BinMedMudancas}{a melhor referência passa a ser o EMQ-BCTS, com o qual a diferença continua não significativa ($p$ ajustado = 0,792) e a diferença para o EMQ passa a ser significativa ($p$ ajustado = 0,0436)}
 \newcommand{\BinStatus}{final}
 \newcommand{\BinN}{30}
-\newcommand{\BinK}{9}
+\newcommand{\BinK}{10}
 \newcommand{\BinTarefas}{900}
 \newcommand{\BinRepsMin}{30}
 \newcommand{\BinRepsMax}{30}
-\newcommand{\BinChi}{147,14}
-\newcommand{\BinChiP}{\ensuremath{7{,}7 \times 10^{-28}}}
-\newcommand{\BinFF}{45,95}
-\newcommand{\BinFFP}{\ensuremath{9{,}4 \times 10^{-44}}}
-\newcommand{\BinCD}{2,19}
+\newcommand{\BinChi}{165,77}
+\newcommand{\BinChiP}{\ensuremath{4{,}7 \times 10^{-31}}}
+\newcommand{\BinFF}{46,12}
+\newcommand{\BinFFP}{\ensuremath{4{,}9 \times 10^{-49}}}
+\newcommand{\BinCD}{2,47}
 \newcommand{\BinMelhorBase}{EMQ}
-\newcommand{\BinMelhorBaseRank}{3,00}
+\newcommand{\BinMelhorBaseRank}{3,20}
 \newcommand{\BinMelhorBaseAE}{0,0450}
-\newcommand{\BinPrincipalRank}{2,60}
+\newcommand{\BinPrincipalRank}{2,67}
 \newcommand{\BinPrincipalAE}{0,0428}
 \newcommand{\BinPrincipalVit}{15}
 \newcommand{\BinPrincipalDer}{15}
@@ -26,10 +33,10 @@
 \newcommand{\BinNRefPiores}{6}
 \newcommand{\BinNRefMelhores}{0}
 \newcommand{\BinNRef}{8}
-\newcommand{\BinFraseRefs}{o MRQ-EMQ (GBR) teve AE significativamente menor que o de 6 das 8 referências, e nenhuma teve AE significativamente menor que o dele}
-\newcommand{\BinFraseFriedman}{rejeitou a hipótese de desempenho equivalente entre os 9 métodos}
-\newcommand{\BinFraseNemenyi}{a diferença de rank médio entre eles (0,40) é menor que a diferença crítica (2,19), de modo que o teste de Nemenyi não os distingue}
-\newcommand{\BinFraseWilcoxon}{o MRQ-EMQ (GBR) teve AE menor que o EMQ em 15 dos 30 \datasets{} e maior em 15; o teste de Wilcoxon, com correção de Holm para as 8 comparações, não indica diferença significativa ($p$ ajustado = 0,382)}
+\newcommand{\BinFraseRefs}{nas 8 comparações pareadas do MRQ-EM1 (GBR) com cada referência, a diferença foi significativa a favor dele em 6, e em nenhuma foi significativa contra ele}
+\newcommand{\BinFraseFriedman}{rejeitou a hipótese de desempenho equivalente entre os 10 métodos}
+\newcommand{\BinFraseNemenyi}{a diferença de rank médio entre eles (0,53) é menor que a diferença crítica (2,47), de modo que o teste de Nemenyi não os distingue}
+\newcommand{\BinFraseWilcoxon}{o MRQ-EM1 (GBR) teve AE menor que o EMQ em 15 dos 30 \datasets{} e maior em 15; o teste de Wilcoxon, com correção de Holm para as 8 comparações, não indica diferença significativa ($p$ ajustado = 0,382)}
 \newcommand{\BinFraseLimite}{}
 \newcommand{\BinAEExtProp}{0,0332}
 \newcommand{\BinAEExtBase}{0,0385}
@@ -43,7 +50,7 @@
 \newcommand{\BinAblRankRf}{5,12}
 \newcommand{\BinAblRankEt}{5,47}
 \newcommand{\BinAblRankGbr}{4,41}
-\newcommand{\BinAblMelhor}{MRQ-EMQ (GBR)}
+\newcommand{\BinAblMelhor}{MRQ-EM1 (GBR)}
 \newcommand{\BinAblMelhorRank}{2,37}
 \newcommand{\BinAblChi}{132,49}
 \newcommand{\BinAblFFP}{\ensuremath{1{,}6 \times 10^{-36}}}
@@ -54,23 +61,29 @@
 \newcommand{\BinAblFraseEM}{os dois conjuntos que contêm a estimativa do EM tiveram rank médio menor que o do conjunto baseado apenas nos momentos dos escores}
 \newcommand{\BinAblFraseFator}{a escolha do conjunto de metacaracterísticas mudou mais o rank médio que a do regressor}
 \newcommand{\BinAblPrincipalRank}{2,37}
-\newcommand{\BinAblFrasePrincipal}{a configuração MRQ-EMQ (GBR) teve o menor rank médio entre as nove (2,37)}
-\newcommand{\BinAblFraseNemenyi}{pelo teste de Nemenyi (CD = 2,19), três das outras oito configurações não se distinguem da MRQ-EMQ (GBR)}
+\newcommand{\BinAblFrasePrincipal}{a configuração MRQ-EM1 (GBR) teve o menor rank médio entre as nove (2,37)}
+\newcommand{\BinAblFraseNemenyi}{pelo teste de Nemenyi (CD = 2,19), três das outras oito configurações não se distinguem da MRQ-EM1 (GBR)}
+\newcommand{\McPiorRank}{5,30}
+\newcommand{\McPiorAE}{0,0367}
+\newcommand{\McFrasePior}{a configuração de maior rank médio, a MRQ-4MF (RF), teve rank 5,30 e AE médio 0,0367, atrás de 3 das 8 referências; a distância entre o rank dela e o da MRQ-EM1 (GBR) (2,50) supera a diferença crítica}
+\newcommand{\McMedDifRankMax}{0,19}
+\newcommand{\McMedMesmoVeredito}{sim}
+\newcommand{\McMedMudancas}{}
 \newcommand{\McStatus}{final}
 \newcommand{\McN}{40}
-\newcommand{\McK}{9}
+\newcommand{\McK}{10}
 \newcommand{\McTarefas}{1200}
 \newcommand{\McRepsMin}{30}
 \newcommand{\McRepsMax}{30}
-\newcommand{\McChi}{138,98}
-\newcommand{\McChiP}{\ensuremath{3{,}9 \times 10^{-26}}}
-\newcommand{\McFF}{29,94}
-\newcommand{\McFFP}{\ensuremath{1{,}4 \times 10^{-34}}}
-\newcommand{\McCD}{1,90}
+\newcommand{\McChi}{132,82}
+\newcommand{\McChiP}{\ensuremath{3{,}1 \times 10^{-24}}}
+\newcommand{\McFF}{22,80}
+\newcommand{\McFFP}{\ensuremath{1{,}7 \times 10^{-30}}}
+\newcommand{\McCD}{2,14}
 \newcommand{\McMelhorBase}{EMQ}
-\newcommand{\McMelhorBaseRank}{3,27}
+\newcommand{\McMelhorBaseRank}{3,65}
 \newcommand{\McMelhorBaseAE}{0,0336}
-\newcommand{\McPrincipalRank}{2,48}
+\newcommand{\McPrincipalRank}{2,80}
 \newcommand{\McPrincipalAE}{0,0281}
 \newcommand{\McPrincipalVit}{28}
 \newcommand{\McPrincipalDer}{12}
@@ -78,10 +91,10 @@
 \newcommand{\McNRefPiores}{8}
 \newcommand{\McNRefMelhores}{0}
 \newcommand{\McNRef}{8}
-\newcommand{\McFraseRefs}{o MRQ-EMQ (GBR) teve AE significativamente menor que o de todas as 8 referências}
-\newcommand{\McFraseFriedman}{rejeitou a hipótese de desempenho equivalente entre os 9 métodos}
-\newcommand{\McFraseNemenyi}{a diferença de rank médio entre eles (0,80) é menor que a diferença crítica (1,90), de modo que o teste de Nemenyi não os distingue}
-\newcommand{\McFraseWilcoxon}{o MRQ-EMQ (GBR) teve AE menor que o EMQ em 28 dos 40 \datasets{} e maior em 12; o teste de Wilcoxon, com correção de Holm para as 8 comparações, indica diferença significativa ($p$ ajustado = \ensuremath{2{,}2 \times 10^{-4}})}
+\newcommand{\McFraseRefs}{nas 8 comparações pareadas do MRQ-EM1 (GBR) com cada referência, a diferença foi significativa a favor dele em todas}
+\newcommand{\McFraseFriedman}{rejeitou a hipótese de desempenho equivalente entre os 10 métodos}
+\newcommand{\McFraseNemenyi}{a diferença de rank médio entre eles (0,85) é menor que a diferença crítica (2,14), de modo que o teste de Nemenyi não os distingue}
+\newcommand{\McFraseWilcoxon}{o MRQ-EM1 (GBR) teve AE menor que o EMQ em 28 dos 40 \datasets{} e maior em 12; o teste de Wilcoxon, com correção de Holm para as 8 comparações, indica diferença significativa ($p$ ajustado = \ensuremath{2{,}2 \times 10^{-4}})}
 \newcommand{\McFraseLimite}{}
 \newcommand{\McAblRankMom}{5,48}
 \newcommand{\McAblRankSen}{5,03}
@@ -100,8 +113,9 @@
 \newcommand{\McAblFraseEM}{os dois conjuntos que contêm a estimativa do EM tiveram rank médio menor que o do conjunto baseado apenas nos momentos dos escores}
 \newcommand{\McAblFraseFator}{a escolha do regressor mudou mais o rank médio que a do conjunto de metacaracterísticas}
 \newcommand{\McAblPrincipalRank}{3,65}
-\newcommand{\McAblFrasePrincipal}{a configuração de menor rank médio foi a MRQ-SEN (GBR) (3,48), e a MRQ-EMQ (GBR) ficou na terceira posição (3,65)}
+\newcommand{\McAblFrasePrincipal}{a configuração de menor rank médio foi a MRQ-SEN (GBR) (3,48), e a MRQ-EM1 (GBR) ficou na terceira posição (3,65)}
 \newcommand{\McAblFraseNemenyi}{pelo teste de Nemenyi (CD = 1,90), cinco das outras oito configurações não se distinguem da MRQ-SEN (GBR)}
+\newcommand{\FraseMedianaRep}{Com a mediana das 30 médias por repetição no lugar da média, os ranks médios mudam no máximo 0,83, e a conclusão sobre a diferença para a melhor referência se mantém nos dois cenários; no binário, a melhor referência passa a ser o EMQ-BCTS, com o qual a diferença continua não significativa ($p$ ajustado = 0,792) e a diferença para o EMQ passa a ser significativa ($p$ ajustado = 0,0436)}
 \newcommand{\AblFraseEM}{nos dois cenários, os dois conjuntos que contêm a estimativa do EM tiveram rank médio menor que o do conjunto baseado apenas nos momentos dos escores}
 \newcommand{\AblFraseFatorCenarios}{a escolha do conjunto de metacaracterísticas mudou mais o rank médio no binário, e a do regressor, no multiclasse}
 \newcommand{\AblFraseFriedman}{o teste de Friedman rejeitou a hipótese de desempenho equivalente nos dois cenários}

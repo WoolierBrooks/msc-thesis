@@ -1,5 +1,5 @@
 % gerado por scripts/figuras_extra.py — não editar à mão
-\newcommand{\McFraseClassesNulo}{A correlação de Spearman entre o número de classes do \dataset{} e a razão entre o AE do MRQ-EMQ (GBR) e o do EMQ é \ensuremath{-0,17} ($p=0,302$), e \ensuremath{-0,29} ($p=0,115$) sem os \datasets{} quase duplicados, de modo que o número de classes não explica o desempenho relativo do modelo}
+\newcommand{\McFraseClassesNulo}{A correlação de Spearman entre o número de classes do \dataset{} e a razão entre o AE do MRQ-EM1 (GBR) e o do EMQ é \ensuremath{-0,17} ($p=0,302$), e \ensuremath{-0,29} ($p=0,115$) sem os \datasets{} quase duplicados, de modo que o número de classes não explica o desempenho relativo do modelo}
 \newcommand{\McAblFamRfKmin}{6,75}
 \newcommand{\McAblFamRfKmax}{5,50}
 \newcommand{\McAblFamEtKmin}{4,26}
@@ -7,7 +7,7 @@
 \newcommand{\McAblFamGbrKmin}{3,99}
 \newcommand{\McAblFamGbrKmax}{7,00}
 \newcommand{\McKmax}{50}
-\newcommand{\McNotaComposicao}{As curvas são acumuladas: cada ponto à direita exclui \datasets{}, e a diferença entre pontos vizinhos reflete também a troca de composição do conjunto. As maiores melhoras das configurações com ET em (a) vêm dessa troca: de $k\ge10$ para $k\ge11$ saem os 7 \datasets{} com 10 classes (mfeat, digits, fashion-mnist e hand-digits), nos quais o rank médio dessas configurações na ablação é 5,00 e o MRQ-EMQ (ET) fica entre a sétima e a nona posição contra as referências; de $k\ge26$ para $k\ge46$ saem os 3 \datasets{} com 26 classes (isolet e letter), nos quais o rank médio dessas configurações na ablação é 5,00 e o MRQ-EMQ (ET) fica entre a oitava e a nona posição contra as referências. A correlação de Spearman entre o número de classes e a razão entre o AE do MRQ-EMQ (ET) e o do EMQ é \ensuremath{-0,05} ($p=0,769$). Em (b), têm rank médio menor que o do MRQ-EMQ (GBR) o PCC, em $k\ge46$ e $k\ge50$, e o CC, em $k\ge50$; com $k\ge46$ restam 7 \datasets{}, 6 deles derivados das avaliações da Amazon.}
+\newcommand{\McNotaComposicao}{As curvas são acumuladas: cada ponto à direita exclui \datasets{}, e a diferença entre pontos vizinhos reflete também a troca de composição do conjunto. As maiores melhoras das configurações com ET em (a) vêm dessa troca: de $k\ge10$ para $k\ge11$ saem os 7 \datasets{} com 10 classes (mfeat, digits, fashion-mnist e hand-digits), nos quais o rank médio dessas configurações na ablação é 5,00 e o MRQ-EM1 (ET) fica entre a sétima e a nona posição contra as referências; de $k\ge26$ para $k\ge46$ saem os 3 \datasets{} com 26 classes (isolet e letter), nos quais o rank médio dessas configurações na ablação é 5,00 e o MRQ-EM1 (ET) fica entre a oitava e a nona posição contra as referências. A correlação de Spearman entre o número de classes e a razão entre o AE do MRQ-EM1 (ET) e o do EMQ é \ensuremath{-0,05} ($p=0,769$). Em (b), têm rank médio menor que o do MRQ-EM1 (GBR) o PCC, em $k\ge46$ e $k\ge50$, e o CC, em $k\ge50$; com $k\ge46$ restam 7 \datasets{}, 6 deles derivados das avaliações da Amazon.}
 \newcommand{\BinRhoDifRf}{\ensuremath{0,45}}
 \newcommand{\BinRhoDifRfP}{0,0136}
 \newcommand{\BinRhoDifEt}{\ensuremath{0,45}}
@@ -31,8 +31,9 @@
 \newcommand{\McDedupPHolm}{0,0117}
 \newcommand{\McDedupSig}{sim}
 \newcommand{\McDedupCD}{2,16}
-\newcommand{\McDedupFraseWilcoxon}{o MRQ-EMQ (GBR) teve AE significativamente menor que o do EMQ-BCTS pelo teste de Wilcoxon ($p$ ajustado = 0,0117)}
-\newcommand{\BinFraseMediana}{O EMQ foi o primeiro colocado em 10 \datasets{}, e o MRQ-EMQ (GBR), em 4; em compensação, a pior posição do MRQ-EMQ (GBR) foi a quinta, e o EMQ ficou entre as quatro últimas em 4. Por isso, o EMQ tem a menor mediana de rank, e o MRQ-EMQ (GBR), o menor rank médio.}
+\newcommand{\McDedupFraseWilcoxon}{o MRQ-EM1 (GBR) teve AE significativamente menor que o do EMQ-BCTS pelo teste de Wilcoxon ($p$ ajustado = 0,0117)}
+\newcommand{\BinFraseMediana}{O EMQ foi o primeiro colocado em 9 \datasets{}, e o MRQ-EM1 (GBR), em 4; em compensação, a pior posição do MRQ-EM1 (GBR) foi a quinta, e o EMQ ficou entre as quatro últimas em 4. Por isso, o EMQ tem a menor mediana de rank, e o MRQ-EM1 (GBR), o menor rank médio.}
 \newcommand{\BinWilcoxonRef}{EMQ}
 \newcommand{\McFraseMediana}{}
 \newcommand{\McWilcoxonRef}{EMQ}
+\newcommand{\ConclusaoParcial}{No binário, o MRQ-EM1 (GBR) não teve AE significativamente diferente do da melhor referência, o EMQ; no multiclasse, teve AE significativamente menor que o do EMQ pelo teste de Wilcoxon, embora o teste de Nemenyi não separe os dois, e o resultado se manteve sem os 9 \datasets{} quase duplicados. Os resultados sustentam a hipótese, portanto, no cenário multiclasse, mas não no binário. Como a configuração MRQ-EM1 (GBR) foi escolhida com os mesmos \batches{} de teste, essas conclusões ainda precisam ser confirmadas.}

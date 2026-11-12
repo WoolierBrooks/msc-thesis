@@ -1,12 +1,14 @@
-\section{Resultados e contribuições esperadas}
+\section{Considerações parciais, próximos passos e contribuições esperadas}
 \label{sec:esperados}
 
-O primeiro resultado esperado é a confirmação dos resultados da Seção~\ref{sec:resultados} com uma única configuração do \NomeModelo{}, fixada antes da análise e avaliada com novas sementes. Em seguida, espera-se explicar em que condições o \NomeModelo{} reduz ou aumenta o erro, relacionando o ganho à prevalência real, ao número de classes, à dificuldade do \dataset e ao desajuste entre os \batches de calibração e de teste. Também se espera avaliar o conjunto SEN com a perturbação de prevalências corrigida, medir o custo computacional e analisar a sensibilidade do \NomeModelo{} ao tamanho do \batch, ao número de \batches de calibração e ao classificador base.
+A hipótese deste trabalho é que a distribuição dos escores de um \batch traz informação sobre a sua prevalência além da que os quantificadores de referência aproveitam. \ConclusaoParcial
+
+O primeiro dos próximos passos é escolher a configuração do \NomeModelo{} apenas com os dados de treinamento, em vez de compará-las nos \batches de teste, e confirmar os resultados com novas sementes. Em seguida, pretende-se estudar quais metacaracterísticas e quais regressores determinam o desempenho, incluindo regressores de outras famílias, e explicar em que condições o \NomeModelo{} reduz ou aumenta o erro, relacionando-o à prevalência real, à dificuldade do \dataset e ao desajuste entre os \batches de treinamento e de teste. Também se pretende avaliar o conjunto SEN com a perturbação de prevalências corrigida, medir o custo computacional e analisar a sensibilidade do \NomeModelo{} ao tamanho do \batch, ao número de \batches de treinamento e ao classificador base.
 
 As contribuições esperadas são:
 \begin{enumerate}
 \item um quantificador formulado como regressão em nível de \batch sobre metacaracterísticas da distribuição de escores, treinado apenas com \batches extraídos do conjunto de treinamento e com regressores de uso corrente;
-\item uma avaliação pareada em \BinBases{} \datasets binários e \McBases{} multiclasse, com \NRep{} repetições, contra quantificadores clássicos e recentes, como o EMQ-BCTS, o KDEy-ML e o FM;
-\item evidências sobre quais metacaracterísticas e quais regressores determinam o desempenho, incluindo o papel da estimativa do EM e o efeito do número de classes.
+\item uma avaliação experimental do \NomeModelo{} frente a quantificadores clássicos e recentes, como o EMQ-BCTS, o KDEy-ML e o FM, em cenários binários e multiclasse, com protocolo pareado e testes estatísticos;
+\item evidências sobre quais metacaracterísticas e quais regressores determinam o desempenho, incluindo o papel da estimativa do EM e a relação com o número de classes.
 \end{enumerate}
 O código e os resultados ficam reprodutíveis, com tabelas e figuras geradas dos arquivos de resultados, e está prevista a submissão de ao menos um artigo.

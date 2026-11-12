@@ -43,7 +43,7 @@ def main():
     ax.text(0.05, 0.95, "(b) Aplicação a um batch de teste", fontsize=8.5, style="italic")
     topo = ["Conjunto de\ntreinamento $D$",
             "Escores\n$\\mathit{out\\text{-}of\\text{-}fold}$\n(validação cruzada)",
-            "Batches de calibração\n$S_b$ com prevalência\nconhecida $\\mathbf{p}_b$",
+            "Batches de treinamento\n$S_b$ com prevalência\nconhecida $\\mathbf{p}_b$",
             "Metacaracterísticas\n$\\phi(S_b)$",
             "Regressor\nmultissaída $f$\n(RF, ET ou GBR)"]
     baixo = ["Batch de teste $S$\n(sem rótulos)",
