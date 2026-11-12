@@ -136,9 +136,9 @@ mencionada no item 38 (consultada a p. 4; nada aproveitado, porque a mudança é
 | 43 | 00:27:24–00:27:55; 00:34:26–00:41:13 | Retomar a constatação (iii) entre a lacuna e a hipótese: os quantificadores olham para os escores, mas os resumem | não | Intro §4, fim | frase nova | ✅ (conferir a redação) |
 | 44 | 00:28:47–00:31:11; 00:37:02–00:37:24; 00:40:12–00:40:20 | Hipótese: tirar o erro absoluto ("está subjacente"); "a prevalência de cada batch" | não | Intro §5 | reescrita | ✅ |
 | 45 | 00:31:45; 00:36:26–00:36:38 | "quantificadores de referência" → "quantificadores" (áudio pouco claro) | não | Intro §5; Seção 5 | aplicado | ❓ (confirmar) |
-| 46 | 00:41:42–00:42:49 | Taxonomia: ele queria expandida, mas não há espaço; os tipos de mudança já estão na 2.1 | não | 2.2 | nada | — |
+| 46 | 00:41:42–00:42:49 | Taxonomia: o orientador queria expandida, mas não há espaço; os tipos de mudança já estão na 2.1 | não | 2.2 | nada | — |
 | 47 | 00:43:06–00:48:37; 00:51:49–00:52:04 | 2.3 "perdida" e 2.4 com um parágrafo: juntar, focar no meta-aprendizado e apresentar o RQ como meta-aprendizado com estrutura de stacking; "pensar se junta" | não | 2.3–2.4; 3.1 | unidas em "Meta-aprendizado e trabalhos relacionados" | ✅ (reversível: commit 91c435e) |
-| 48 | 00:45:14–00:47:03 | Você: stacking não se aplica à QuaNet nem ao MRQ, que usam outras features; ele: "questão interpretativa, mas é mais que não do que sim"; "eu colocaria tudo em meta-learning" | não | 3.1 ("como no stacking"); 4.5 (frase gerada: "funciona como um stacking no nível do batch") | não alterado | ❓ |
+| 48 | 00:45:14–00:47:03 | Você: stacking não se aplica à QuaNet nem ao MRQ, que usam outras features; o orientador: "questão interpretativa, mas é mais que não do que sim"; "eu colocaria tudo em meta-learning" | não | 3.1 ("como no stacking"); 4.5 (frase gerada: "funciona como um stacking no nível do batch") | não alterado | ❓ |
 | 49 | 00:48:45–00:51:44 | Fig. 4: a curva de médias pode esconder outliers; os boxplots "contam mais história"; "talvez tiraria ou colocaria outro"; "se deixar, vai ter que responder perguntas"; "você que decide" | não | 4.1, Fig. 4 | não alterado | ❓ |
 | 50 | 00:52:04–00:52:28 | Envio à banca amanhã (13/11), 15 dias antes da qualificação | não | — | — | — |
 

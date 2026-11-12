@@ -2046,7 +2046,7 @@ Origem: `quali/reuniao_2026-11-12/passe1_audio_original.txt` (horários do áudi
   ```
 - **O que foi alterado, passo a passo:**
   1. mantive a primeira oração, que o orientador aprovou, com as duas citações juntas;
-  2. removi tudo de "como a de probabilidades a posteriori calibradas" até "(Figura~\ref{fig:prev})", como ele indicou;
+  2. removi tudo de "como a de probabilidades a posteriori calibradas" até "(Figura~\ref{fig:prev})", como o orientador indicou;
   3. o detalhe da calibração já está na Seção 2.2 (EMQ-BCTS); o dos histogramas foi para a Seção 2.2 (mudança sobre o KDEy-ML, abaixo).
 - **Impacto em outras partes:** a Figura 4 deixa de ser citada na introdução e continua na Seção 4.1.
 - **Efeito no tamanho:** reduz (~3 linhas).
@@ -2072,9 +2072,9 @@ Origem: `quali/reuniao_2026-11-12/passe1_audio_original.txt` (horários do áudi
   1. abri com "Um dos caminhos para explorar essas características é o meta-aprendizado", a frase que o orientador elogiou, com a definição de metacaracterística encurtada e "aqui, cada tarefa é um batch";
   2. tirei Gomes et al. (2024) da introdução; o trabalho continua na Seção 2.3;
   3. MLQ: mantido, agora com "mas as usa para recomendar o quantificador mais adequado a ele, e não para estimar a prevalência";
-  4. HistNetQ: descrita como ele sugeriu (espaço latente e histogramas). Conferi no artigo (arXiv 2403.15123): "HistNetQ models histograms on the latent representations of the (potentially high-dimensional) data", numa abordagem "that eliminates the need for classification as an intermediary step";
+  4. HistNetQ: descrita como o orientador sugeriu (espaço latente e histogramas). Conferi no artigo (arXiv 2403.15123): "HistNetQ models histograms on the latent representations of the (potentially high-dimensional) data", numa abordagem "that eliminates the need for classification as an intermediary step";
   5. QuaNet: conferi no artigo (arXiv 1809.00836, Seção 2): a entrada é a lista de pares ⟨Pr(c|x), embedding do documento⟩, ordenada por Pr(c|x); a saída da LSTM é concatenada às estimativas do CC, ACC, PCC e PACC e às taxas tpr/fpr. Como ela não usa só as predições, ficou junto da HistNetQ, e não no stacking, como o orientador indicou para esse caso (você mesmo disse isso em [00:45:14–00:45:28]);
-  6. RQ: "segue uma estratégia de stacking" e deixa claro que as prevalências são estimadas em batches, como ele pediu; o stacking é explicado na Seção 2.3;
+  6. RQ: "segue uma estratégia de stacking" e deixa claro que as prevalências são estimadas em batches, como o orientador pediu; o stacking é explicado na Seção 2.3;
   7. lacuna: mantive "Nenhum desses trabalhos [...] de cada batch." e removi a explicação final.
 - **Impacto em outras partes:** Seção 2.3 explica o stacking (mudança abaixo); Seção 3.2 diz por que a HistNetQ não está na avaliação.
 - **Efeito no tamanho:** neutro.
@@ -2098,7 +2098,7 @@ Origem: `quali/reuniao_2026-11-12/passe1_audio_original.txt` (horários do áudi
   ```
 - **O que foi alterado, passo a passo:**
   1. acrescentei uma frase logo depois da lacuna e antes da hipótese, com o raciocínio do orientador: os quantificadores olham para os escores, mas os resumem (contagens, médias) segundo as suas hipóteses, e é disso que o erro depende (constatação iii);
-  2. não citei PCC nem ACC pelo nome porque a introdução não os define; "contagens ou médias" são os exemplos dele.
+  2. não citei PCC nem ACC pelo nome porque a introdução não os define; "contagens ou médias" são os exemplos do orientador.
 - **Impacto em outras partes:** nenhum.
 - **Efeito no tamanho:** aumenta (~2 linhas).
 - **Confiança:** média: a redação é minha, a partir do raciocínio do orientador; confira se diz o que você quer.
