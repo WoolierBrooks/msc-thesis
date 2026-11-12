@@ -122,3 +122,7 @@ cronograma em `cronograma.csv`.
 4. Decidir se corrige o SEN (nova rodada só com o SEN) antes da dissertação.
 5. Espaçamento 1,5: o texto usa \onehalfspacing (padrão LaTeX/abnTeX2); com o 1,5 do Word
    passaria de 15 páginas.
+
+## 12/11/2026 — 2ª rodada (pedidos do aluno)
+
+Fundamentação expandida e introdução reorganizada; 70 mudanças registradas em `mudancas_orientador.md`. Texto: 15 páginas sem a capa (última página quase cheia). Pendente: escolha do título (alternativas propostas), nome na capa e situação do artigo IBERAMIA no .bib.

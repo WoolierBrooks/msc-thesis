@@ -114,3 +114,4 @@ Também: trocar MOM por 4MF em tudo; distribuir as figuras (item 28).
 
 12/11/2026: citação do SMQ como "Riveros et al." (pedido do aluno); item 22 encerrado (média).
 12/11/2026: constatação (iv) removida; aluno aprovou o restante ("O resto está ok").
+12/11/2026 (2ª rodada, pedido do aluno): fundamentação expandida (tipos de mudança de distribuição, APP e UPP, medidas com fórmulas, taxonomia, nova 2.3 Meta-aprendizado e stacking, 2.4 Trabalhos relacionados) e introdução reorganizada na sequência contextualização → assertivas → lacuna → hipótese → objetivo; cortes para caber em 15 páginas documentados em mudancas_orientador.md. Título: alternativas propostas ao aluno (decisão dele).

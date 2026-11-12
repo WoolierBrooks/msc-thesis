@@ -1,27 +1,36 @@
 \section{Fundamentação teórica}
 \label{sec:fundamentacao}
 
-\subsection{Quantificação sob mudança na probabilidade a priori}
+\subsection{Quantificação e mudança de distribuição}
+\label{sec:quantificacao}
 
 Seja $\mathcal{Y}=\{1,\dots,c\}$ o conjunto de classes e $D=\{(\mathbf{x}_i,y_i)\}_{i=1}^{m}$ o conjunto de treinamento. Um \batch é um conjunto $S=\{\mathbf{x}_1,\dots,\mathbf{x}_n\}$ de exemplos não rotulados, cuja prevalência é o vetor $\mathbf{p}(S)=(p_1,\dots,p_c)$, em que $p_j$ é a fração de exemplos da classe $j$ em $S$. Um quantificador associa a cada \batch uma estimativa no simplex de probabilidades \cite{esuli2023}:
 \begin{equation}
 q: S \mapsto \hat{\mathbf{p}}(S) \in \Delta^{c-1}=\Big\{\mathbf{p}\in[0,1]^{c} : \textstyle\sum_{j=1}^{c} p_j = 1\Big\}.
 \label{eq:quantificador}
 \end{equation}
-Há mudança na probabilidade a priori quando a distribuição das classes difere entre treinamento e teste e a distribuição dos atributos condicionada à classe se mantém \cite{morenotorres2012}:
+A quantificação interessa quando há mudança de distribuição (\textit{dataset shift}), isto é, quando a distribuição conjunta $P(\mathbf{x},y)$ difere entre treinamento e teste. O tipo de mudança depende de quais fatores dessa distribuição se alteram \cite{morenotorres2012,gonzalez2024}. Na mudança na probabilidade a priori, muda a distribuição das classes e se mantém a dos atributos condicionada à classe:
 \begin{equation}
 P_{\mathrm{te}}(y) \neq P_{\mathrm{tr}}(y), \qquad P_{\mathrm{te}}(\mathbf{x}\mid y) = P_{\mathrm{tr}}(\mathbf{x}\mid y).
 \label{eq:priorshift}
 \end{equation}
-Há diversas medidas para o erro de uma estimativa de prevalência, como o erro absoluto (AE, do inglês \textit{absolute error}), o erro absoluto relativo, o erro quadrático e a divergência de Kullback-Leibler. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o erro absoluto relativo se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura; este trabalho adota o AE:
+Na mudança de covariáveis (\textit{covariate shift}), muda a distribuição dos atributos e se mantém $P(y\mid\mathbf{x})$; na mudança de conceito (\textit{concept shift}), muda a relação entre atributos e classes. Este trabalho considera a mudança na probabilidade a priori, que é a hipótese dos métodos descritos na Seção~\ref{sec:quantificadores}; métodos que funcionam bem sob ela podem falhar sob as outras \cite{gonzalez2024}.
+
+Para avaliar um quantificador, é preciso testá-lo em muitos \batches com prevalências diferentes. No protocolo de prevalência artificial (APP, \textit{artificial prevalence protocol}), que está na base da maioria das avaliações empíricas da área, os \batches são extraídos do conjunto de teste com a prevalência da classe positiva fixada em cada ponto de uma grade, como $0;\,0{,}05;\,\dots;\,1$ \cite{gonzalez2024}. Proposto para o caso binário, o APP foi estendido ao multiclasse com o sorteio dos vetores de prevalência \cite{gonzalez2024}, já que uma grade regular no simplex tem um número de pontos que cresce rapidamente com o número de classes. O protocolo de prevalência uniforme (UPP, \textit{uniform prevalence protocol}) sorteia esses vetores uniformemente no simplex \cite{mlquantify}.
+
+O erro de cada estimativa pode ser medido de várias formas, como o erro absoluto (AE, do inglês \textit{absolute error}), o erro absoluto relativo (RAE, \textit{relative absolute error}), o erro quadrático e a divergência de Kullback-Leibler (KLD), em que $\mathbf{p}$ é a prevalência real e $\hat{\mathbf{p}}$ a estimada:
 \begin{equation}
-\mathrm{AE}(\mathbf{p},\hat{\mathbf{p}}) = \frac{1}{c}\sum_{j=1}^{c}\big|\hat{p}_j - p_j\big|.
+\mathrm{AE} = \frac{1}{c}\sum_{j=1}^{c}\big|\hat{p}_j - p_j\big|, \qquad
+\mathrm{RAE} = \frac{1}{c}\sum_{j=1}^{c}\frac{\big|\hat{p}_j - p_j\big|}{p_j}, \qquad
+\mathrm{KLD} = \sum_{j=1}^{c} p_j \log\frac{p_j}{\hat{p}_j}.
 \label{eq:ae}
 \end{equation}
+O RAE dá mais peso aos erros nas classes raras e não é definido quando alguma prevalência real é nula; a KLD não é definida quando uma prevalência estimada é nula e a real não. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o RAE se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura. Este trabalho adota o AE, que também é definido nos \batches com prevalência 0 ou 1 do APP.
 
-\subsection{Quantificadores de referência}
+\subsection{Taxonomia e quantificadores de referência}
+\label{sec:quantificadores}
 
-Os quantificadores costumam ser divididos em agregativos, que estimam a prevalência a partir das predições de um classificador para cada exemplo, e não agregativos, que estimam a distribuição das classes no \batch sem classificar os exemplos individualmente \cite{esuli2023}. A maioria é agregativa, como todos os métodos usados neste trabalho, e parte de um classificador $h$ que fornece, para cada exemplo, escores $s_j(\mathbf{x})$ que estimam $P(y=j\mid\mathbf{x})$. O CC conta as classes preditas, e o \textit{Probabilistic Classify and Count} (PCC) calcula a média dos escores \cite{bella2010}:
+Os quantificadores costumam ser divididos em agregativos, que estimam a prevalência a partir das predições de um classificador para cada exemplo, e não agregativos, que estimam a distribuição das classes no \batch sem classificar os exemplos individualmente, como o HDx, que compara diretamente as distribuições dos atributos \cite{esuli2023,gonzalezcastro2013}. Entre os agregativos, há os que corrigem a contagem do classificador, os que estimam a prevalência por máxima verossimilhança, os que ajustam uma mistura das distribuições de escores das classes, chamados de métodos de correspondência de distribuições, e os que treinam modelos próprios para quantificar, como a QuaNet \cite{esuli2023}. Todos os métodos usados neste trabalho são agregativos e partem de um classificador $h$ que fornece, para cada exemplo, escores $s_j(\mathbf{x})$ que estimam $P(y=j\mid\mathbf{x})$. Entre os de contagem, o CC conta as classes preditas, e o \textit{Probabilistic Classify and Count} (PCC) calcula a média dos escores \cite{bella2010}:
 \begin{equation}
 \hat{p}^{\,\mathrm{CC}}_j = \frac{1}{n}\sum_{\mathbf{x}\in S}\mathbb{1}\big[h(\mathbf{x})=j\big],
 \qquad
@@ -33,7 +42,7 @@ O \textit{Adjusted Classify and Count} (ACC) corrige a contagem pelas taxas de v
 \hat{p}^{\,\mathrm{ACC}} = \frac{\hat{p}^{\,\mathrm{CC}} - \mathit{fpr}}{\mathit{tpr} - \mathit{fpr}};
 \label{eq:acc}
 \end{equation}
-no multiclasse, a correção resolve um sistema linear com a matriz de confusão \cite{esuli2023}. O \textit{Probabilistic Adjusted Classify and Count} (PACC) aplica a mesma correção ao PCC \cite{bella2010}. O EMQ (\textit{Expectation-Maximization for Quantification}) reajusta os escores à prevalência estimada, a partir das prevalências de treinamento $\pi_j$, até a convergência \cite{saerens2002}:
+no multiclasse, a correção resolve um sistema linear com a matriz de confusão \cite{esuli2023}. O \textit{Probabilistic Adjusted Classify and Count} (PACC) aplica a mesma correção ao PCC \cite{bella2010}. Entre os de máxima verossimilhança, o EMQ (\textit{Expectation-Maximization for Quantification}) reajusta os escores à prevalência estimada, a partir das prevalências de treinamento $\pi_j$, até a convergência \cite{saerens2002}:
 \begin{equation}
 s^{(t)}_j(\mathbf{x}) = \frac{\big(\hat{p}^{(t)}_j/\pi_j\big)\, s_j(\mathbf{x})}{\sum_{k=1}^{c}\big(\hat{p}^{(t)}_k/\pi_k\big)\, s_k(\mathbf{x})},
 \qquad
@@ -43,13 +52,16 @@ s^{(t)}_j(\mathbf{x}) = \frac{\big(\hat{p}^{(t)}_j/\pi_j\big)\, s_j(\mathbf{x})}
 \end{equation}
 O ACC e o EM são estimadores consistentes no sentido de Fisher sob mudança na probabilidade a priori \cite{tasche2017}. Como o EM supõe escores calibrados, \citeasnoun{alexandari2020} o combinaram a uma calibração com correção de viés (BCTS, \textit{bias-corrected temperature scaling}); aqui, essa combinação é chamada de EMQ-BCTS.
 
-Os métodos de correspondência de distribuições descrevem os escores do \batch como uma mistura das distribuições de cada classe, estimadas no treinamento, e escolhem as proporções da mistura que minimizam uma dissimilaridade. O HDy usa histogramas e a distância de Hellinger \cite{gonzalezcastro2013}; o DyS (\textit{Distribution y-Similarity}) generaliza essa família, e o trabalho que o propôs comparou dissimilaridades e números de intervalos \cite{maletzke2019}; o KDEy-ML troca os histogramas por densidades multivariadas estimadas por núcleos e obtém as proporções por máxima verossimilhança \cite{moreo2025}. Também são usados como referência o método de Friedman (FM), que esteve entre os melhores nos cenários binário e multiclasse da comparação de \citeasnoun{schumacher2025}, e o PWK, baseado em um classificador de $k$ vizinhos mais próximos ponderados \cite{barranquero2013}.
+Os métodos de correspondência de distribuições descrevem os escores do \batch como uma mistura das distribuições de cada classe, estimadas no treinamento, e escolhem as proporções da mistura que minimizam uma dissimilaridade. O HDy usa histogramas e a distância de Hellinger \cite{gonzalezcastro2013}; o DyS (\textit{Distribution y-Similarity}) generaliza essa família \cite{maletzke2019}; o KDEy-ML troca os histogramas por densidades multivariadas estimadas por núcleos e obtém as proporções por máxima verossimilhança \cite{moreo2025}. Também são usados como referência o método de Friedman (FM), que esteve entre os melhores nos cenários binário e multiclasse da comparação de \citeasnoun{schumacher2025}, e o PWK, baseado em um classificador de $k$ vizinhos mais próximos ponderados \cite{barranquero2013}.
+
+\subsection{Meta-aprendizado e \textit{stacking}}
+\label{sec:meta}
+
+No meta-aprendizado, o aprendizado ocorre em dois níveis: no nível base, algoritmos são aplicados a tarefas; no metanível, um metamodelo aprende com a experiência acumulada nessas aplicações \cite{brazdil2022}. Cada metaexemplo descreve uma tarefa por meio de metacaracterísticas, que podem ser simples, como o número de exemplos e de atributos, estatísticas, como médias, assimetria e curtose dos atributos, de teoria da informação, baseadas em modelos ou de \textit{landmarking}, isto é, o desempenho de algoritmos simples na tarefa \cite{rivolli2022}. A cada metaexemplo associa-se um meta-alvo, como o algoritmo de melhor desempenho, o desempenho de cada algoritmo ou uma ordenação deles, e o metamodelo treinado com esses metaexemplos recomenda algoritmos para tarefas novas \cite{brazdil2022}.
+
+No \textit{stacking}, as predições de um ou mais modelos de nível 0 são a entrada de um modelo de nível 1, treinado para prever a mesma variável \cite{wolpert1992}. Para que o modelo de nível 1 aprenda como os de nível 0 se comportam em dados novos, as predições usadas no seu treinamento vêm de exemplos que não participaram do treinamento dos modelos de nível 0, por exemplo por validação cruzada \cite{wolpert1992}. As duas ideias se cruzam: as predições de um modelo base podem ser tratadas como metacaracterísticas, e o meta-alvo pode ser a própria variável que o modelo base prevê.
 
 \subsection{Trabalhos relacionados}
 \label{sec:relacionados}
 
-No meta-aprendizado, cada metaexemplo descreve uma tarefa de aprendizado por meio de metacaracterísticas, como medidas estatísticas, de teoria da informação ou de complexidade dos dados, e associa a elas um meta-alvo, por exemplo o algoritmo de melhor desempenho na tarefa; um metamodelo treinado com esses metaexemplos recomenda algoritmos para tarefas novas \cite{brazdil2022,rivolli2022}. Na quantificação, \citeasnoun{gomes2024} seguiram esse esquema clássico, com \datasets como metaexemplos e o quantificador recomendado como meta-alvo.
-
-Outros trabalhos levam essa ideia ao nível do \batch. No MLQ \cite{maletzke2020}, \batches de tamanhos e prevalências variados são extraídos de uma parte do treinamento reservada para validação; cada um é descrito pelo seu tamanho, por estatísticas dos atributos, como coeficiente de variação, assimetria e curtose, e pela distância calculada pelo DyS, e um classificador aprende a recomendar o quantificador mais adequado a cada \batch. A QuaNet \cite{esuli2018} e a HistNetQ \cite{perezmon2024} aprendem com \batches de prevalência conhecida por meio de redes neurais, o que pode ser visto como uma regressão sobre distribuições, em que cada distribuição é observada apenas por uma amostra \cite{szabo2016}. O SMQ \cite{riveros2026} descreve distribuições de escores sintéticas pela média, variância, assimetria e curtose e treina um regressor que associa esses descritores à prevalência.
-
-No \textit{stacking}, as predições de um ou mais modelos base são a entrada de um segundo modelo, treinado para prever a mesma variável \cite{wolpert1992}. O RQ \cite{moreo2023} aplica essa ideia a \batches: um quantificador é aplicado a \batches extraídos de uma parte separada do treinamento, e um regressor multissaída aprende a levar as prevalências estimadas às prevalências reais, o que permite captar dependências entre as classes no cenário multirrótulo.
+Na quantificação, \citeasnoun{gomes2024} seguiram o esquema clássico do meta-aprendizado, com \datasets como metaexemplos e o quantificador recomendado como meta-alvo. Outros trabalhos levam essa ideia ao nível do \batch. No MLQ \cite{maletzke2020}, \batches de tamanhos e prevalências variados são extraídos de uma parte do treinamento reservada para validação; cada um é descrito pelo seu tamanho, por estatísticas dos atributos, como coeficiente de variação, assimetria e curtose, e pela distância calculada pelo DyS, e um classificador aprende a recomendar o quantificador mais adequado a cada \batch. A QuaNet \cite{esuli2018} e a HistNetQ \cite{perezmon2024} aprendem com \batches de prevalência conhecida por meio de redes neurais, o que pode ser visto como uma regressão sobre distribuições, em que cada distribuição é observada apenas por uma amostra \cite{szabo2016}. O SMQ \cite{riveros2026} descreve distribuições de escores sintéticas pela média, variância, assimetria e curtose e treina um regressor que associa esses descritores à prevalência. Por fim, o RQ \cite{moreo2023} aplica o \textit{stacking} a \batches: um quantificador é aplicado a \batches extraídos de uma parte separada do treinamento, e um regressor multissaída aprende a levar as prevalências estimadas às prevalências reais.

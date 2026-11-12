@@ -1274,3 +1274,415 @@ Numeração na ordem do texto, da introdução ao final, dentro de cada bloco.
 - **Impacto em outras partes:** nenhum.
 - **Efeito no tamanho:** reduz (~0,3 cm).
 - **Confiança:** alta.
+
+---
+
+# Rodada de 12/11/2026: pedidos do aluno
+
+Texto ANTES conferido na cópia salva no início desta rodada.
+
+## (r) Fundamentação expandida e introdução reorganizada
+
+
+### Mudança 55: Introdução: assertivas reunidas logo após a contextualização
+
+- **Onde:** Seção 1, 3º parágrafo; página 1.
+- **Origem:** pedido seu (12/11): "Contextualização -> Assertivas -> Lacuna -> Hipótese -> Objetivo esses itens precisam ter uma fluidez sequencial para que o leitor entenda claramente a motivação da sua proposta".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** as constatações estavam espalhadas: parte no 3º parágrafo e parte no 5º, depois do meta-aprendizado.
+- **Texto ANTES:**
+
+  ```latex
+  Nenhum desses métodos supera os demais em todos os \datasets. A comparação de \citeasnoun{schumacher2025}, com 24 métodos e mais de 40 \datasets, chegou a essa conclusão, e \citeasnoun{gonzalez2024} mostraram que métodos que funcionam bem sob mudança na probabilidade a priori podem falhar sob outros tipos de mudança de distribuição. Cada método depende de hipóteses próprias: o EM supõe probabilidades a posteriori calibradas \cite{alexandari2020}, e os métodos de correspondência usuais representam as distribuições por histogramas, o que limita o seu uso com muitas classes \cite{moreo2025}.
+
+  [...]
+
+  Esses trabalhos e os resultados empíricos da área permitem reunir algumas constatações: (i) o desempenho de um quantificador muda com o tamanho e a composição dos \batches de teste \cite{maletzke2020}; (ii) nenhum quantificador supera os demais em todos os \datasets e tipos de mudança de distribuição \cite{schumacher2025,gonzalez2024}; e (iii) o erro dos quantificadores depende da distribuição dos escores do classificador, como visto acima, e varia com a prevalência real do \batch (Figura~\ref{fig:prev}).
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O desempenho desses métodos, porém, depende de mais do que a prevalência a estimar, como mostram três constatações. (i) O desempenho de um quantificador muda com o tamanho e a composição dos \batches de teste \cite{maletzke2020}. (ii) Nenhum quantificador supera os demais em todos os \datasets: a comparação de \citeasnoun{schumacher2025}, com 24 métodos e mais de 40 \datasets, chegou a essa conclusão, e \citeasnoun{gonzalez2024} mostraram que métodos que funcionam bem sob mudança na probabilidade a priori podem falhar sob outros tipos de mudança de distribuição. (iii) O erro dos quantificadores depende da distribuição dos escores do classificador e das hipóteses de cada método sobre ela, como a de probabilidades a posteriori calibradas, no EM \cite{alexandari2020}, e a de distribuições representadas por histogramas, que limita o uso dos métodos de correspondência com muitas classes \cite{moreo2025}; além disso, varia com a prevalência real do \batch (Figura~\ref{fig:prev}). Em conjunto, essas constatações indicam que as características de cada \batch, e não só a sua prevalência, influenciam o resultado da quantificação.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. juntei o antigo 3º parágrafo (Schumacher, González, hipóteses do EM e dos histogramas) às constatações (i)–(iii), que antes vinham depois do meta-aprendizado;
+  2. abri o parágrafo com uma frase de ligação com o parágrafo anterior ("O desempenho desses métodos, porém, depende de mais do que a prevalência a estimar");
+  3. cada constatação virou uma frase própria, com o detalhe que antes estava no 3º parágrafo; o conteúdo aprovado não mudou.
+- **Impacto em outras partes:** o parágrafo de meta-aprendizado passa a vir depois das assertivas (mudança seguinte).
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 56: Introdução: meta-aprendizado como caminho e lacuna explícita
+
+- **Onde:** Seção 1, 4º parágrafo; páginas 1–2.
+- **Origem:** pedido seu (12/11): "Contextualização -> Assertivas -> Lacuna -> Hipótese -> Objetivo esses itens precisam ter uma fluidez sequencial para que o leitor entenda claramente a motivação da sua proposta".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** faltava dizer o que os trabalhos existentes não fazem; o parágrafo vinha antes das assertivas.
+- **Texto ANTES:**
+
+  ```latex
+  O meta-aprendizado oferece outra forma de lidar com essa variação.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O meta-aprendizado oferece um caminho para explorar essas características: nele, cada tarefa é descrita por metacaracterísticas, medidas extraídas dos dados, e um modelo aprende a relação entre essas medidas e o comportamento dos algoritmos \cite{brazdil2022,rivolli2022}. No grupo de pesquisa em que este trabalho se insere, o meta-aprendizado foi usado para recomendar quantificadores: \citeasnoun{gomes2024} recomendaram o quantificador mais adequado a cada \dataset, e o MLQ (\textit{Meta-Learning Quantification}) recomenda um quantificador para cada \batch a partir de metacaracterísticas extraídas dos atributos do próprio \batch \cite{maletzke2020}. Outros métodos aprendem diretamente com \batches de prevalência conhecida: a QuaNet combina as predições do classificador às estimativas de métodos de contagem \cite{esuli2018}, a HistNetQ trata o \batch como um conjunto, com camadas invariantes à permutação \cite{perezmon2024}, e o RQ ajusta um regressor que leva as prevalências estimadas por um quantificador às prevalências reais \cite{moreo2023}. Nenhum desses trabalhos, porém, estima a prevalência diretamente a partir de metacaracterísticas explícitas da distribuição dos escores de cada \batch: os dois primeiros escolhem entre quantificadores existentes, as redes neurais aprendem representações do \batch que não são explícitas, e o RQ parte apenas das prevalências já estimadas.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. movi o parágrafo para depois das assertivas e troquei a abertura por "O meta-aprendizado oferece um caminho para explorar essas características";
+  2. deixei claro que, no grupo, o meta-aprendizado foi usado para recomendar quantificadores (Gomes et al.; MLQ);
+  3. acrescentei a lacuna no fim: nenhum dos trabalhos citados estima a prevalência diretamente a partir de metacaracterísticas explícitas da distribuição dos escores de cada batch (os dois primeiros escolhem quantificadores, as redes aprendem representações não explícitas, e o RQ parte só das prevalências estimadas).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~3 linhas).
+- **Confiança:** alta.
+
+### Mudança 57: Introdução: hipótese e objetivo ligados à lacuna
+
+- **Onde:** Seção 1, 5º parágrafo, e Seção 1.1, 1º parágrafo; página 2.
+- **Origem:** pedido seu (12/11): "Contextualização -> Assertivas -> Lacuna -> Hipótese -> Objetivo esses itens precisam ter uma fluidez sequencial para que o leitor entenda claramente a motivação da sua proposta".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a hipótese e o objetivo não se ligavam ao parágrafo anterior.
+- **Texto ANTES:**
+
+  ```latex
+  A hipótese deste trabalho é que a distribuição dos escores  /  O objetivo geral é propor e avaliar o \NomeModelo{}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Diante dessa lacuna, a hipótese deste trabalho é que a distribuição dos escores  /  Para testar essa hipótese, o objetivo geral é propor e avaliar o \NomeModelo{}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei "Diante dessa lacuna," no início da hipótese;
+  2. acrescentei "Para testar essa hipótese," no início do objetivo geral; o texto aprovado não mudou.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 58: Fundamentação 2.1: tipos de mudança de distribuição
+
+- **Onde:** Seção 2.1, novo título e 2º e 3º parágrafos; página 2.
+- **Origem:** pedido seu (12/11): "Seria importante incluir mais sobre a fundamentação de quantificação, expandir a taxonomia dos quantificadores, abordar os tipos de shift, protocolos de avaliação (APP e UPP) e principais métricas de avaliação. Também daria para abordar mais sobre os conceitos de meta-aprendizado e stacking".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a seção só definia a mudança na probabilidade a priori.
+- **Texto ANTES:**
+
+  ```latex
+  \subsection{Quantificação sob mudança na probabilidade a priori}
+  [...]
+  Há mudança na probabilidade a priori quando a distribuição das classes difere entre treinamento e teste e a distribuição dos atributos condicionada à classe se mantém \cite{morenotorres2012}:
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \subsection{Quantificação e mudança de distribuição}
+  [...]
+  A quantificação interessa quando há mudança de distribuição (\textit{dataset shift}), isto é, quando a distribuição conjunta $P(\mathbf{x},y)$ difere entre treinamento e teste. O tipo de mudança depende de quais fatores dessa distribuição se alteram \cite{morenotorres2012,gonzalez2024}. Na mudança na probabilidade a priori, muda a distribuição das classes e se mantém a dos atributos condicionada à classe:
+  [Equação 2, sem mudança]
+  Na mudança de covariáveis (\textit{covariate shift}), muda a distribuição dos atributos e se mantém $P(y\mid\mathbf{x})$; na mudança de conceito (\textit{concept shift}), muda a relação entre atributos e classes. Este trabalho considera a mudança na probabilidade a priori, que é a hipótese dos métodos descritos na Seção~\ref{sec:quantificadores}; métodos que funcionam bem sob ela podem falhar sob as outras \cite{gonzalez2024}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. renomeei a subseção e acrescentei o rótulo sec:quantificacao;
+  2. defini dataset shift e os três tipos (probabilidade a priori, covariáveis, conceito), com Moreno-Torres et al. (2012) e González et al. (2024); conferi no artigo de González et al. as definições dos três tipos;
+  3. situei o trabalho na mudança na probabilidade a priori.
+- **Impacto em outras partes:** a introdução passa a remeter à 2.1 para a definição.
+- **Efeito no tamanho:** aumenta (~4 linhas).
+- **Confiança:** alta.
+
+### Mudança 59: Fundamentação 2.1: protocolos de avaliação (APP e UPP)
+
+- **Onde:** Seção 2.1, novo parágrafo; página 3.
+- **Origem:** pedido seu (12/11): "Seria importante incluir mais sobre a fundamentação de quantificação, expandir a taxonomia dos quantificadores, abordar os tipos de shift, protocolos de avaliação (APP e UPP) e principais métricas de avaliação. Também daria para abordar mais sobre os conceitos de meta-aprendizado e stacking".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** os protocolos só apareciam no método, sem explicação.
+- **Texto ANTES:**
+
+  ```latex
+  (não havia este parágrafo)
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Para avaliar um quantificador, é preciso testá-lo em muitos \batches com prevalências diferentes. No protocolo de prevalência artificial (APP, \textit{artificial prevalence protocol}), que está na base da maioria das avaliações empíricas da área, os \batches são extraídos do conjunto de teste com a prevalência da classe positiva fixada em cada ponto de uma grade, como $0;\,0{,}05;\,\dots;\,1$ \cite{gonzalez2024}. Proposto para o caso binário, o APP foi estendido ao multiclasse com o sorteio dos vetores de prevalência \cite{gonzalez2024}, já que uma grade regular no simplex tem um número de pontos que cresce rapidamente com o número de classes. O protocolo de prevalência uniforme (UPP, \textit{uniform prevalence protocol}) sorteia esses vetores uniformemente no simplex \cite{mlquantify}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. expliquei o APP (grade de prevalências, batches extraídos do teste) e que ele está na base da maioria das avaliações, conferido no texto de González et al. (2024);
+  2. expliquei a extensão ao multiclasse por sorteio dos vetores de prevalência (mesma fonte) e o porquê (grade no simplex cresce rapidamente com o número de classes);
+  3. o UPP é citado pela documentação da mlquantify, como já era no método: não confirmei que o livro de Esuli et al. defina o UPP.
+- **Impacto em outras partes:** Seção 3.2 passa a remeter à 2.1 (mudança adiante).
+- **Efeito no tamanho:** aumenta (~5 linhas).
+- **Confiança:** alta.
+
+### Mudança 60: Fundamentação 2.1: medidas de erro com fórmulas
+
+- **Onde:** Seção 2.1, último parágrafo e Equação 3; página 3.
+- **Origem:** pedido seu (12/11): "Seria importante incluir mais sobre a fundamentação de quantificação, expandir a taxonomia dos quantificadores, abordar os tipos de shift, protocolos de avaliação (APP e UPP) e principais métricas de avaliação. Também daria para abordar mais sobre os conceitos de meta-aprendizado e stacking".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** as medidas eram só nomeadas.
+- **Texto ANTES:**
+
+  ```latex
+  Há diversas medidas para o erro de uma estimativa de prevalência, como o erro absoluto (AE, do inglês \textit{absolute error}), o erro absoluto relativo, o erro quadrático e a divergência de Kullback-Leibler. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o erro absoluto relativo se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura; este trabalho adota o AE:
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O erro de cada estimativa pode ser medido de várias formas, como o erro absoluto (AE, do inglês \textit{absolute error}), o erro absoluto relativo (RAE, \textit{relative absolute error}), o erro quadrático e a divergência de Kullback-Leibler (KLD), em que $\mathbf{p}$ é a prevalência real e $\hat{\mathbf{p}}$ a estimada:
+\begin{equation}
+\mathrm{AE} = \frac{1}{c}\sum_{j=1}^{c}\big|\hat{p}_j - p_j\big|, \qquad
+\mathrm{RAE} = \frac{1}{c}\sum_{j=1}^{c}\frac{\big|\hat{p}_j - p_j\big|}{p_j}, \qquad
+\mathrm{KLD} = \sum_{j=1}^{c} p_j \log\frac{p_j}{\hat{p}_j}.
+\label{eq:ae}
+\end{equation}
+O RAE dá mais peso aos erros nas classes raras e não é definido quando alguma prevalência real é nula; a KLD não é definida quando uma prevalência estimada é nula e a real não. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o RAE se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura. Este trabalho adota o AE, que também é definido nos \batches com prevalência 0 ou 1 do APP.
+  O RAE dá mais peso aos erros nas classes raras e não é definido quando alguma prevalência real é nula; a KLD não é definida quando uma prevalência estimada é nula e a real não. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o RAE se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura. Este trabalho adota o AE, que também é definido nos \batches com prevalência 0 ou 1 do APP.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei as fórmulas do RAE e da KLD na Equação 3, ao lado do AE;
+  2. expliquei o que cada uma pondera e quando não são definidas (fato matemático, sem citação);
+  3. mantive a conclusão de Sebastiani (2020) e acrescentei por que o AE serve ao APP (definido com prevalências 0 e 1).
+- **Impacto em outras partes:** a Equação 3 continua sendo a do AE citada nos métodos.
+- **Efeito no tamanho:** aumenta (~4 linhas).
+- **Confiança:** alta.
+
+### Mudança 61: Fundamentação 2.2: taxonomia expandida
+
+- **Onde:** Seção 2.2, título e 1º parágrafo; página 3.
+- **Origem:** pedido seu (12/11): "Seria importante incluir mais sobre a fundamentação de quantificação, expandir a taxonomia dos quantificadores, abordar os tipos de shift, protocolos de avaliação (APP e UPP) e principais métricas de avaliação. Também daria para abordar mais sobre os conceitos de meta-aprendizado e stacking".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a taxonomia tinha só a divisão agregativos × não agregativos.
+- **Texto ANTES:**
+
+  ```latex
+  \subsection{Quantificadores de referência}
+  Os quantificadores costumam ser divididos em agregativos, que estimam a prevalência a partir das predições de um classificador para cada exemplo, e não agregativos, que estimam a distribuição das classes no \batch sem classificar os exemplos individualmente \cite{esuli2023}. A maioria é agregativa, como todos os métodos usados neste trabalho, e parte de um classificador $h$
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \subsection{Taxonomia e quantificadores de referência}
+  Os quantificadores costumam ser divididos em agregativos, que estimam a prevalência a partir das predições de um classificador para cada exemplo, e não agregativos, que estimam a distribuição das classes no \batch sem classificar os exemplos individualmente, como o HDx, que compara diretamente as distribuições dos atributos \cite{esuli2023,gonzalezcastro2013}. Entre os agregativos, há os que corrigem a contagem do classificador, os que estimam a prevalência por máxima verossimilhança, os que ajustam uma mistura das distribuições de escores das classes, chamados de métodos de correspondência de distribuições, e os que treinam modelos próprios para quantificar, como a QuaNet \cite{esuli2023}. Todos os métodos usados neste trabalho são agregativos e partem de um classificador $h$
+  ```
+- **O que foi alterado, passo a passo:**
+  1. renomeei a subseção e acrescentei o rótulo sec:quantificadores;
+  2. dei o HDx (González-Castro et al., 2013) como exemplo de não agregativo;
+  3. dividi os agregativos em quatro famílias (correção da contagem, máxima verossimilhança, correspondência de distribuições, modelos próprios), com Esuli et al. (2023);
+  4. acrescentei "Entre os de contagem" e "Entre os de máxima verossimilhança" antes da descrição dos métodos, para ligar a descrição à taxonomia.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~3 linhas).
+- **Confiança:** média: confira se as quatro famílias correspondem à organização do livro de Esuli et al. (2023).
+
+### Mudança 62: Fundamentação 2.3 (nova): meta-aprendizado e stacking
+
+- **Onde:** Seção 2.3, dois parágrafos novos; páginas 3–4.
+- **Origem:** pedido seu (12/11): "Seria importante incluir mais sobre a fundamentação de quantificação, expandir a taxonomia dos quantificadores, abordar os tipos de shift, protocolos de avaliação (APP e UPP) e principais métricas de avaliação. Também daria para abordar mais sobre os conceitos de meta-aprendizado e stacking".
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** os conceitos eram resumidos em uma frase cada, dentro dos trabalhos relacionados.
+- **Texto ANTES:**
+
+  ```latex
+  No meta-aprendizado, cada metaexemplo descreve uma tarefa de aprendizado por meio de metacaracterísticas, como medidas estatísticas, de teoria da informação ou de complexidade dos dados, e associa a elas um meta-alvo, por exemplo o algoritmo de melhor desempenho na tarefa; um metamodelo treinado com esses metaexemplos recomenda algoritmos para tarefas novas \cite{brazdil2022,rivolli2022}.
+  No \textit{stacking}, as predições de um ou mais modelos base são a entrada de um segundo modelo, treinado para prever a mesma variável \cite{wolpert1992}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  No meta-aprendizado, o aprendizado ocorre em dois níveis: no nível base, algoritmos são aplicados a tarefas; no metanível, um metamodelo aprende com a experiência acumulada nessas aplicações \cite{brazdil2022}. Cada metaexemplo descreve uma tarefa por meio de metacaracterísticas, que podem ser simples, como o número de exemplos e de atributos, estatísticas, como médias, assimetria e curtose dos atributos, de teoria da informação, baseadas em modelos ou de \textit{landmarking}, isto é, o desempenho de algoritmos simples na tarefa \cite{rivolli2022}. A cada metaexemplo associa-se um meta-alvo, como o algoritmo de melhor desempenho, o desempenho de cada algoritmo ou uma ordenação deles, e o metamodelo treinado com esses metaexemplos recomenda algoritmos para tarefas novas \cite{brazdil2022}.
+
+  No \textit{stacking}, as predições de um ou mais modelos de nível 0 são a entrada de um modelo de nível 1, treinado para prever a mesma variável \cite{wolpert1992}. Para que o modelo de nível 1 aprenda como os de nível 0 se comportam em dados novos, as predições usadas no seu treinamento vêm de exemplos que não participaram do treinamento dos modelos de nível 0, por exemplo por validação cruzada \cite{wolpert1992}. As duas ideias se cruzam: as predições de um modelo base podem ser tratadas como metacaracterísticas, e o meta-alvo pode ser a própria variável que o modelo base prevê.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. criei a subseção "Meta-aprendizado e stacking" (rótulo sec:meta);
+  2. meta-aprendizado: níveis base e meta, tipos de metacaracterísticas (simples, estatísticas, teoria da informação, baseadas em modelos, landmarking; Rivolli et al., 2022), tipos de meta-alvo e recomendação (Brazdil et al., 2022);
+  3. stacking: modelos de nível 0 e 1 e o uso de predições de exemplos não vistos (validação cruzada), como em Wolpert (1992);
+  4. fechei com a interseção entre as duas ideias, que o orientador apontou na reunião.
+- **Impacto em outras partes:** Seção 3.1 passa a remeter a esta subseção.
+- **Efeito no tamanho:** aumenta (~10 linhas).
+- **Confiança:** média: confira a lista de tipos de metacaracterísticas com Rivolli et al. (2022).
+
+### Mudança 63: Fundamentação 2.4: trabalhos relacionados sem os conceitos
+
+- **Onde:** Seção 2.4, parágrafo único; página 4.
+- **Origem:** pedido seu (12/11): "Seria importante incluir mais sobre a fundamentação de quantificação, expandir a taxonomia dos quantificadores, abordar os tipos de shift, protocolos de avaliação (APP e UPP) e principais métricas de avaliação. Também daria para abordar mais sobre os conceitos de meta-aprendizado e stacking". (consequência da 2.3 nova)
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** os conceitos passaram para a 2.3.
+- **Texto ANTES:**
+
+  ```latex
+  Na quantificação, \citeasnoun{gomes2024} seguiram esse esquema clássico, com \datasets como metaexemplos e o quantificador recomendado como meta-alvo.
+  O RQ \cite{moreo2023} aplica essa ideia a \batches:
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Na quantificação, \citeasnoun{gomes2024} seguiram o esquema clássico do meta-aprendizado, com \datasets como metaexemplos e o quantificador recomendado como meta-alvo.
+  Por fim, o RQ \cite{moreo2023} aplica o \textit{stacking} a \batches:
+  ```
+- **O que foi alterado, passo a passo:**
+  1. tirei as definições, que foram para a 2.3;
+  2. juntei os três parágrafos em um.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~3 linhas).
+- **Confiança:** alta.
+
+### Mudança 64: Métodos: remissões à fundamentação nova
+
+- **Onde:** Seção 3.1, 1º parágrafo, e Seção 3.2, 3º parágrafo; páginas 4–6.
+- **Origem:** pedido seu (12/11): "Seria importante incluir mais sobre a fundamentação de quantificação, expandir a taxonomia dos quantificadores, abordar os tipos de shift, protocolos de avaliação (APP e UPP) e principais métricas de avaliação. Também daria para abordar mais sobre os conceitos de meta-aprendizado e stacking". (consequência)
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** APP e UPP eram definidos no método; o MRQ remetia só aos trabalhos relacionados.
+- **Texto ANTES:**
+
+  ```latex
+  O \NomeModelo{} combina as duas linhas da Seção~\ref{sec:relacionados}: como o MLQ e o SMQ,
+  No binário, segue-se o protocolo de prevalência artificial (APP, \textit{artificial prevalence protocol}) \cite{esuli2023}:
+  No multiclasse, os \NLotesTesteMc{} \batches têm vetores de prevalência sorteados uniformemente no simplex (UPP, \textit{uniform prevalence protocol}), como implementado na biblioteca mlquantify \cite{mlquantify}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  O \NomeModelo{} combina as duas ideias da Seção~\ref{sec:meta}: como o MLQ e o SMQ (Seção~\ref{sec:relacionados}),
+  No binário, segue-se o APP (Seção~\ref{sec:quantificacao}):
+  No multiclasse, os \NLotesTesteMc{} \batches seguem o UPP, na implementação da biblioteca mlquantify \cite{mlquantify}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. a 3.1 passa a remeter à 2.3 (conceitos) e à 2.4 (MLQ e SMQ);
+  2. a 3.2 passa a remeter à 2.1 para APP e UPP, sem repetir as definições.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.
+
+## (s) Ajustes ao limite de páginas
+
+
+### Mudança 65: Introdução: definição da mudança na probabilidade a priori remetida à 2.1
+
+- **Onde:** Seção 1, 2º parágrafo; página 1.
+- **Origem:** ajuste ao limite de páginas: com a fundamentação expandida, as referências passaram 14 linhas para a página 17 do PDF (16 páginas sem a capa).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a definição repetia a da Seção 2.1.
+- **Texto ANTES:**
+
+  ```latex
+  Essa situação é a mudança na probabilidade a priori (\textit{prior probability shift}): a distribuição das classes muda e a distribuição dos atributos condicionada à classe permanece a mesma \cite{morenotorres2012}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Essa situação é a mudança na probabilidade a priori (\textit{prior probability shift}), definida na Seção~\ref{sec:quantificacao}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei a definição pela remissão à Seção 2.1, onde ela está com a Equação 2.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 66: 2.2: detalhe sobre o artigo do DyS removido
+
+- **Onde:** Seção 2.2, 2º parágrafo; página 3.
+- **Origem:** ajuste ao limite de páginas: com a fundamentação expandida, as referências passaram 14 linhas para a página 17 do PDF (16 páginas sem a capa).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** detalhe secundário.
+- **Texto ANTES:**
+
+  ```latex
+  o DyS (\textit{Distribution y-Similarity}) generaliza essa família, e o trabalho que o propôs comparou dissimilaridades e números de intervalos \cite{maletzke2019};
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  o DyS (\textit{Distribution y-Similarity}) generaliza essa família \cite{maletzke2019};
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi a comparação de dissimilaridades e intervalos feita no artigo do DyS.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 67: 2.4: detalhe sobre dependências entre classes no RQ removido
+
+- **Onde:** Seção 2.4; página 4.
+- **Origem:** ajuste ao limite de páginas: com a fundamentação expandida, as referências passaram 14 linhas para a página 17 do PDF (16 páginas sem a capa).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** detalhe secundário para este trabalho.
+- **Texto ANTES:**
+
+  ```latex
+  um regressor multissaída aprende a levar as prevalências estimadas às prevalências reais, o que permite captar dependências entre as classes no cenário multirrótulo.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  um regressor multissaída aprende a levar as prevalências estimadas às prevalências reais.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi a observação sobre o cenário multirrótulo.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 68: Figura 4 mais baixa
+
+- **Onde:** Seção 4.1, Figura 4; página 10.
+- **Origem:** ajuste ao limite de páginas: com a fundamentação expandida, as referências passaram 14 linhas para a página 17 do PDF (16 páginas sem a capa). O orientador disse que dava para reduzir esta figura se faltasse espaço ([01:26:33–01:26:47]).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** figura alta para o conteúdo.
+- **Texto ANTES:**
+
+  ```latex
+  altura de 3,1 polegadas (scripts/analise.py, figura_prevalencia)
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  altura de 2,6 polegadas; largura, cores e marcadores iguais
+  ```
+- **O que foi alterado, passo a passo:**
+  1. reduzi a altura em 0,5 polegada; conferi que as quatro curvas continuam distinguíveis.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~2 linhas).
+- **Confiança:** alta.
+
+### Mudança 69: Discussão: limitação do protocolo remetida à 2.1
+
+- **Onde:** Seção 4.5, 2º parágrafo; página 11.
+- **Origem:** ajuste ao limite de páginas: com a fundamentação expandida, as referências passaram 14 linhas para a página 17 do PDF (16 páginas sem a capa).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** a frase repetia a Seção 2.1.
+- **Texto ANTES:**
+
+  ```latex
+  Há limitações. O protocolo cobre apenas a mudança na probabilidade a priori, e métodos que funcionam bem nesse caso podem falhar em outros \cite{gonzalez2024}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Há limitações. O protocolo cobre apenas a mudança na probabilidade a priori (Seção~\ref{sec:quantificacao}).
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei a segunda metade da frase pela remissão à Seção 2.1.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 70: Seção 5: frase sobre reprodutibilidade removida
+
+- **Onde:** Seção 5, fim; página 12.
+- **Origem:** ajuste ao limite de páginas: com a fundamentação expandida, as referências passaram 14 linhas para a página 17 do PDF (16 páginas sem a capa). O orientador já tinha pedido para tirar a frase equivalente do método ([01:23:06]).
+- **Uso da quali da Isabella:** não se aplica.
+- **Problema:** frase parecida com a que saiu do método.
+- **Texto ANTES:**
+
+  ```latex
+  O código e os resultados ficam reprodutíveis, com tabelas e figuras geradas dos arquivos de resultados, e está prevista a submissão de ao menos um artigo.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Está prevista a submissão de ao menos um artigo.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi a parte sobre reprodutibilidade e mantive a previsão de artigo.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta.

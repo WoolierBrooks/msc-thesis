@@ -215,7 +215,7 @@ def figura_prevalencia(nome, metodos_sel, path):
     d = d[d["metodo"].isin(metodos_sel)]
     g = d.groupby(["metodo", "dataset", "prev"])[["sum", "count"]].sum()
     g = (g["sum"] / g["count"]).groupby(["metodo", "prev"]).mean().unstack(0)
-    fig, ax = plt.subplots(figsize=(6.3, 3.1))
+    fig, ax = plt.subplots(figsize=(6.3, 2.6))
     marcas = ["o", "s", "^", "D", "v", "x"]
     for n, m in enumerate(metodos_sel):
         prop = m.startswith(C.NOME_MODELO)
