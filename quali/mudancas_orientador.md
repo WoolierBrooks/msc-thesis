@@ -2540,3 +2540,105 @@ Origem: `quali/reuniao_2026-11-13/` (transcrição do áudio `11-13-2026 16.33.m
 - **Impacto em outras partes:** nenhum.
 - **Efeito no tamanho:** neutro.
 - **Confiança:** alta.
+
+---
+
+# 13/11/2026: marcas de texto inacabado (pedido do aluno)
+
+Texto ANTES conferido na cópia do commit ae689c6; texto DEPOIS conferido nos arquivos atuais.
+
+## (m) Pedidos do aluno
+
+
+### Mudança 104: Referência do SMQ sem a nota [PREENCHER]
+
+- **Onde:** Referências, entrada Riveros Cardus et al. (2026); página 15.
+- **Origem:** pedido do aluno (13/11): "tire o [PREENCHER: situação da publicação e páginas]" e "tire qualquer coisa que delate que o trabalho está incompleto".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a nota de preenchimento aparecia na lista de referências do PDF.
+- **Texto ANTES:**
+
+  ```latex
+    year      = {2026},
+  note      = {[PREENCHER: situação da publicação e páginas]}
+  }
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+    year      = {2026}
+  }
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi o campo note; a entrada fica com autores, título, evento (IBERAMIA 2026) e ano;
+  2. não acrescentei situação nem páginas, que eu não sei; o comentário % do .bib (invisível no PDF) continua lembrando de completar.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha nas referências).
+- **Confiança:** alta.
+
+### Mudança 105: Seção 5: ressalva da seleção da configuração sem "ainda precisam ser confirmadas"
+
+- **Onde:** Seção 5, 1º parágrafo (frase gerada por scripts/figuras_extra.py); página 12.
+- **Origem:** pedido do aluno (13/11): "tire o [PREENCHER: situação da publicação e páginas]" e "tire qualquer coisa que delate que o trabalho está incompleto".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** "essas conclusões ainda precisam ser confirmadas" soava como trabalho inacabado.
+- **Texto ANTES:**
+
+  ```latex
+  No binário, o MRQ-EM1 (GBR) não teve AE significativamente diferente do da melhor referência, o EMQ; no multiclasse, teve AE significativamente menor que o do EMQ pelo teste de Wilcoxon, embora o teste de Nemenyi não separe os dois, e o resultado se manteve sem os 9 \datasets{} quase duplicados. Os resultados sustentam a hipótese, portanto, no cenário multiclasse, mas não no binário. Como a configuração MRQ-EM1 (GBR) foi escolhida com os mesmos \batches{} de teste, essas conclusões ainda precisam ser confirmadas.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  No binário, o MRQ-EM1 (GBR) não teve AE significativamente diferente do da melhor referência, o EMQ; no multiclasse, teve AE significativamente menor que o do EMQ pelo teste de Wilcoxon, embora o teste de Nemenyi não separe os dois, e o resultado se manteve sem os 9 \datasets{} quase duplicados. Os resultados sustentam a hipótese, portanto, no cenário multiclasse, mas não no binário. Como a configuração MRQ-EM1 (GBR) foi escolhida com os mesmos \batches{} de teste, essas conclusões estão sujeitas a viés de seleção.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. mantive a ressalva, que é obrigatória pela regra de não exagerar (a configuração foi escolhida nos batches de teste), mas como limitação: "essas conclusões estão sujeitas a viés de seleção";
+  2. a frase seguinte do texto já diz como isso será resolvido (escolher a configuração só com os dados de treinamento e confirmar com novas sementes).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 106: Seção 5: SEN "com a perturbação aplicada a cada classe separadamente"
+
+- **Onde:** Seção 5, 2º parágrafo (próximos passos); página 13.
+- **Origem:** pedido do aluno (13/11): "tire o [PREENCHER: situação da publicação e páginas]" e "tire qualquer coisa que delate que o trabalho está incompleto".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** "com a perturbação de prevalências corrigida" dava a ideia de algo por consertar.
+- **Texto ANTES:**
+
+  ```latex
+  Também se pretende avaliar o conjunto SEN com a perturbação de prevalências corrigida,
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Também se pretende avaliar o conjunto SEN com a perturbação aplicada a cada classe separadamente,
+  ```
+- **O que foi alterado, passo a passo:**
+  1. descrevi o próximo passo pelo que será feito, como a Seção 3.1 já explica ("cada classe teria de ser perturbada separadamente"); o conteúdo é o mesmo.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 107: Cronograma: "Consolidação dos resultados experimentais"
+
+- **Onde:** Seção 6, Tabela 2, 1ª atividade (gerada de cronograma.csv); página 13.
+- **Origem:** pedido do aluno (13/11): "tire o [PREENCHER: situação da publicação e páginas]" e "tire qualquer coisa que delate que o trabalho está incompleto".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** "Confirmação dos resultados parciais" soava como trabalho inacabado.
+- **Texto ANTES:**
+
+  ```latex
+  Confirmação dos resultados parciais;1;1;0;0;0;0;0;0;0
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Consolidação dos resultados experimentais;1;1;0;0;0;0;0;0;0
+  ```
+- **O que foi alterado, passo a passo:**
+  1. troquei o nome da atividade no cronograma.csv; os meses não mudaram; a tabela foi regenerada por scripts/cronograma.py.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.

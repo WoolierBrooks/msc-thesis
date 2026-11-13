@@ -414,8 +414,8 @@ def escrever_discussao(macros):
         frase += " Os resultados sustentam a hipótese nos dois cenários."
     else:
         frase += " Os resultados sustentam a hipótese no binário, mas não no multiclasse."
-    frase += (f" Como a configuração {p} foi escolhida com os mesmos \\batches{{}} de teste, essas conclusões ainda "
-              "precisam ser confirmadas.")
+    frase += (f" Como a configuração {p} foi escolhida com os mesmos \\batches{{}} de teste, essas conclusões estão "
+              "sujeitas a viés de seleção.")
     macros["ConclusaoParcial"] = frase
     # --- discussão (4.5)
     f = ["A estimativa do EM foi a metacaracterística mais usada pelo regressor nos conjuntos que a contêm "
