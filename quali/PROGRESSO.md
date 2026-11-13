@@ -142,3 +142,5 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - `make tabelas` refeito: tabelas idênticas; só mudaram as três figuras que o aluno aumentou (Fig. 3, Fig. 4 e ablação).
 - Páginas: referências terminam na página 15 (sem a capa) com cerca de 20 linhas livres.
 - Pendências: título exato do formulário; QuaNet fora da avaliação; "quantificadores" × "quantificadores de referência"; "como no stacking" na 3.1 e na Discussão; Figura 4 (manter, boxplots ou remover); [PREENCHER] do IBERAMIA; % VERIFICAR.
+- Depois da reunião (pedidos do aluno): constatação (ii) com as citações de Schumacher et al. (2025) e González et al. (2024) e sem os números (corrige a Mudança 84); Figuras 1 e 2 com a largura do texto; capa sem o rótulo "TÍTULO:". Mudanças 94–97. Referências terminam na página 15 com cerca de 17 linhas livres.
+- Figura 4: recomendada ao aluno a diferença pareada AE(MRQ-EM1 (GBR)) − AE(EMQ) por dataset em cada prevalência (prévia fora do texto); decisão pendente.

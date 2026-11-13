@@ -2257,3 +2257,106 @@ Origem: `quali/reuniao_2026-11-12/passe1_audio_original.txt` (horários do áudi
 - **Impacto em outras partes:** nenhum.
 - **Efeito no tamanho:** neutro.
 - **Confiança:** média (segue a decisão sobre "Só quantificadores").
+
+---
+
+# Rodada de 12/11/2026 (4): pedidos do aluno depois da reunião
+
+Texto ANTES conferido na cópia do commit 6315a99; texto DEPOIS conferido nos arquivos atuais.
+
+## (x) Pedidos do aluno
+
+
+### Mudança 94: Constatação (ii) com as duas citações e sem os números (corrige a Mudança 84)
+
+- **Onde:** Seção 1, 3º parágrafo, constatação (ii); página 1.
+- **Origem:** pedido do aluno (12/11, depois da reunião): "No ponto (ii) não era para remover a citação de González, era para remover 'com 24 métodos e mais de 40 datasets, chegou a essa conclusão' e manter a citação". Confere com a reunião [00:09:04–00:09:24]: "logo depois do Schumacher, é a mesma coisa que o anterior, que não existe um quantificador que é o melhor em todos os datasets, e daí cita o Schumacher e o Gonzalez".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** na Mudança 84 eu retirei a citação de González junto com a oração; o pedido era encurtar a frase e manter as duas citações.
+- **Texto ANTES:**
+
+  ```latex
+  (ii) Nenhum quantificador supera os demais em todos os \datasets: a comparação de \citeasnoun{schumacher2025}, com 24 métodos e mais de 40 \datasets, chegou a essa conclusão.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  (ii) Nenhum quantificador supera os demais em todos os \datasets \cite{schumacher2025,gonzalez2024}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi "a comparação de Schumacher et al. (2025), com 24 métodos e mais de 40 datasets, chegou a essa conclusão";
+  2. as duas referências entram numa citação só, no fim da frase: (Schumacher et al., 2025; González et al., 2024);
+  3. observação: o resumo de González et al. (2024) (arXiv 2310.04565) conclui que nenhum método é robusto a todos os tipos de mudança de distribuição simulados; a afirmação sobre datasets vem de Schumacher et al. (2025).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** reduz (~1 linha).
+- **Confiança:** alta (pedido explícito).
+
+### Mudança 95: Figura 1 com a largura do texto
+
+- **Onde:** Seção 3.1, Figura 1; página 5.
+- **Origem:** pedido do aluno (12/11, depois da reunião): "Pode aumentar o tamanho das figuras 1 e 2?".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a figura tinha sido reduzida para 90% da largura como ajuste ao limite de páginas (12/11); agora há folga.
+- **Texto ANTES:**
+
+  ```latex
+  \includegraphics[width=0.9\textwidth]{figuras/fluxo_modelo.pdf}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \includegraphics[width=\textwidth]{figuras/fluxo_modelo.pdf}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. voltei à largura total do texto (17 cm), a largura original.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~1 linha).
+- **Confiança:** alta.
+
+### Mudança 96: Figura 2 (diagramas CD) com a largura do texto
+
+- **Onde:** Seção 4.1, Figura 2; página 9.
+- **Origem:** pedido do aluno (12/11, depois da reunião): "Pode aumentar o tamanho das figuras 1 e 2?".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** os dois painéis tinham sido reduzidos para 85% da largura como ajuste ao limite de páginas (12/11).
+- **Texto ANTES:**
+
+  ```latex
+  \includegraphics[width=0.85\textwidth]{figuras/cd_binario.pdf}\par
+  {\small (b) Multiclasse}\par
+  \includegraphics[width=0.85\textwidth]{figuras/cd_multiclasse.pdf}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \includegraphics[width=\textwidth]{figuras/cd_binario.pdf}\par
+  {\small (b) Multiclasse}\par
+  \includegraphics[width=\textwidth]{figuras/cd_multiclasse.pdf}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. os dois painéis passaram a ocupar a largura total do texto (antes de 12/11 estavam a 90%).
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~3 linhas).
+- **Confiança:** alta.
+
+### Mudança 97: Capa sem o rótulo "TÍTULO:"
+
+- **Onde:** Capa (formatacao.tex, comando da capa).
+- **Origem:** pedido do aluno (12/11, depois da reunião): "tira o 'TÍTULO:' da capa, deixa o título direto só".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** o rótulo vinha da descrição da capa em INSTRUCOES.md ("TÍTULO: [TÍTULO EM MAIÚSCULAS]", tirada do exemplo da normativa).
+- **Texto ANTES:**
+
+  ```latex
+  {\bfseries T\'ITULO: \MakeUppercase{\TituloTrabalho}\par}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  {\bfseries \MakeUppercase{\TituloTrabalho}\par}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. removi o rótulo; o título continua em maiúsculas e negrito, no mesmo lugar.
+- **Impacto em outras partes:** nenhum; INSTRUCOES.md não foi alterado.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
