@@ -201,8 +201,9 @@ CORES = {"EMQ": "#d95f02", "EMQ-BCTS": "#1b9e77", "KDEy-ML": "#7570b3", "DyS": "
          "FM": "#1f78b4"}
 
 
-def figura_prevalencia(nome, metodos_sel, path):
-    """AE médio por prevalência real da classe 1 (média nos datasets)."""
+def dados_prevalencia(nome, metodos_sel):
+    """Agregados por prevalência real da classe 1, só nas tarefas (dataset, repetição) completas para todos os
+    métodos, restritos aos métodos escolhidos."""
     cen = C.CENARIOS[nome]
     d = ler_agg(nome, prev=True)
     d["metodo"] = [C.rotulo(m, v) for m, v in zip(d["modelo"], d["variante"])]
@@ -212,7 +213,50 @@ def figura_prevalencia(nome, metodos_sel, path):
     n_met = d["metodo"].nunique()
     tarefas = set(cnt[cnt == n_met].index)
     d = d[[t in tarefas for t in zip(d["dataset"], d["repetition"])]]
-    d = d[d["metodo"].isin(metodos_sel)]
+    return d[d["metodo"].isin(metodos_sel)]
+
+
+def figura_prevalencia_pareada(nome, principal, ref, path):
+    """Diferença pareada AE(principal) − AE(ref) em cada dataset, por prevalência real da classe 1 (o AE de um
+    dataset numa prevalência é a média dos batches de teste das repetições). Devolve, por prevalência, a fração
+    de datasets em que o principal teve AE menor que a referência."""
+    d = dados_prevalencia(nome, [principal, ref])
+    g = d.groupby(["metodo", "dataset", "prev"])[["sum", "count"]].sum()
+    ae = (g["sum"] / g["count"]).unstack(0)
+    dif = (ae[principal] - ae[ref]).unstack("prev")          # linhas: datasets; colunas: prevalências
+    niveis = list(dif.columns)
+    dados = [dif[p].dropna().values for p in niveis]
+    venc = pd.Series([float((x < 0).mean()) for x in dados], index=niveis)
+    fig, ax = plt.subplots(figsize=(6.3, 3.1))
+    ax.axhline(0, color="0.35", lw=0.8, zorder=1)
+    bp = ax.boxplot(dados, positions=range(len(niveis)), widths=0.6, patch_artist=True, showmeans=True,
+                    medianprops=dict(color="k", lw=0.9),
+                    meanprops=dict(marker="D", ms=3, mfc="white", mec="k", mew=0.6),
+                    flierprops=dict(ms=2, mec=AZUL), whiskerprops=dict(lw=0.6, color=AZUL),
+                    capprops=dict(lw=0.6, color=AZUL), boxprops=dict(lw=0.6, color=AZUL))
+    for b in bp["boxes"]:
+        b.set_facecolor(AZUL)
+        b.set_alpha(0.45)
+    # porcentagem de datasets em que o principal teve AE menor, acima de cada caixa
+    for i, v in enumerate(venc):
+        ax.text(i, 1.015, f"{100 * v:.0f}", transform=ax.get_xaxis_transform(), ha="center", va="bottom",
+                fontsize=7)
+    ax.set_xticks(range(len(niveis)))
+    ax.set_xticklabels([f"{p:g}".replace(".", ",") if i % 2 == 0 else "" for i, p in enumerate(niveis)])
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
+        lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−")))
+    ax.set_xlabel("Prevalência real da classe positiva")
+    ax.set_ylabel(f"AE do {principal} − AE do {ref}")
+    ax.grid(axis="y", alpha=0.3, lw=0.4)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+    return venc
+
+
+def figura_prevalencia(nome, metodos_sel, path):
+    """AE médio por prevalência real da classe 1 (média nos datasets)."""
+    d = dados_prevalencia(nome, metodos_sel)
     g = d.groupby(["metodo", "dataset", "prev"])[["sum", "count"]].sum()
     g = (g["sum"] / g["count"]).groupby(["metodo", "prev"]).mean().unstack(0)
     fig, ax = plt.subplots(figsize=(6.3, 3.1))
@@ -417,6 +461,15 @@ def analisar(nome, Mfull, reps, n_tarefas, principal, pior, macros, P, Mmed=None
             ganho = 100 * (b - a) / b
             macros[f"{P}Dif{rot}"] = (f"{num(abs(ganho), 1)}\\% menor" if ganho >= 0
                                       else f"{num(abs(ganho), 1)}\\% maior")
+        # diferença pareada principal x melhor referência, por prevalência (Figura 4)
+        venc = figura_prevalencia_pareada(nome, principal, melhor_ref,
+                                          os.path.join(C.FIGURAS, f"ae_prevalencia_{nome}_pareada.pdf"))
+        prev_txt = lambda p: f"{p:g}".replace(".", "{,}")
+        macros.update({
+            f"{P}ParMin": f"{100 * venc.min():.0f}\\%", f"{P}ParMinP": prev_txt(venc.idxmin()),
+            f"{P}ParMax": f"{100 * venc.max():.0f}\\%", f"{P}ParMaxP": prev_txt(venc.idxmax()),
+            f"{P}ParAcima": str(int((venc > 0.5).sum())), f"{P}ParNiveis": str(len(venc)),
+        })
     # --- ablação: as nove configurações entre si
     Aab = Mfull[props]
     rmA, _, stA = friedman(Aab)

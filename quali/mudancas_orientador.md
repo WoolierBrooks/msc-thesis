@@ -2360,3 +2360,65 @@ Texto ANTES conferido na cópia do commit 6315a99; texto DEPOIS conferido nos ar
 - **Impacto em outras partes:** nenhum; INSTRUCOES.md não foi alterado.
 - **Efeito no tamanho:** neutro.
 - **Confiança:** alta.
+
+---
+
+# Rodada de 12/11/2026 (5): Figura 4 com a diferença pareada, para avaliação do aluno
+
+Texto ANTES conferido na cópia do commit a68ef39; texto DEPOIS conferido nos arquivos atuais.
+
+## (y) Figura 4
+
+
+### Mudança 98: Figura 4: diferença pareada entre o MRQ e o EMQ em cada dataset
+
+- **Onde:** Seção 4.1, Figura 4; página 10.
+- **Origem:** pedido do aluno (12/11): "Gere a figura e bote na quali para eu avaliar", depois da recomendação; reunião [00:49:34–00:51:17]: "aquele gráfico de linhas pode estar levando a gente a entender uma coisa que talvez não seja. Porque lá é uma média, então pode ser que o negócio tenha alguns outliers [...] eu talvez tiraria ou colocaria outro".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a curva de médias esconde a dispersão entre datasets, e os boxplots separados por método (prévia que o orientador viu) enganam no sentido oposto: pela mediana, o MRQ fica abaixo do EMQ em 19 das 21 prevalências, mas, dataset a dataset, o EMQ tem AE menor em 57% a 73% dos datasets entre 0,20 e 0,45.
+- **Texto ANTES:**
+
+  ```latex
+  \includegraphics[width=0.92\textwidth]{figuras/ae_prevalencia_binario.pdf}
+  [...]
+  \caption{AE médio por prevalência real da classe positiva no cenário binário\SufBin: \Principal{} e os três quantificadores de referência de melhor rank médio.}
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \includegraphics[width=0.92\textwidth]{figuras/ae_prevalencia_binario_pareada.pdf}
+  [...]
+  \caption{Diferença entre o AE do \Principal{} e o do \BinMelhorBase{}, a referência de menor rank médio, em cada \dataset{} binário, por prevalência real da classe positiva\SufBin. Valores negativos indicam AE menor do \Principal{}. Cada caixa resume os \BinN{} \datasets; a linha na caixa é a mediana, o losango é a média, e o número acima da caixa é a porcentagem de \datasets{} em que o \Principal{} teve AE menor.}
+  ```
+- **O que foi alterado, passo a passo:**
+  1. nova função figura_prevalencia_pareada em scripts/analise.py: para cada dataset e prevalência, AE do MRQ-EM1 (GBR) menos AE do EMQ (a referência de menor rank médio, escolhida pelo script), em boxplots por prevalência, com linha no zero, média (losango) e, acima de cada caixa, a porcentagem de datasets em que o MRQ teve AE menor;
+  2. o filtro de dados das figuras por prevalência passou para uma função comum (dados_prevalencia); a curva de médias e os boxplots por método continuam sendo gerados e ficaram idênticos pixel a pixel, e as tabelas não mudaram, salvo as seis macros novas;
+  3. o texto passou a incluir figuras/ae_prevalencia_binario_pareada.pdf, na mesma largura (92%);
+  4. para voltar à curva de médias: trocar o arquivo no \includegraphics, a legenda e a frase da Seção 4.1 (mudança seguinte).
+- **Impacto em outras partes:** Seção 4.1, parágrafo da Figura 4 (mudança seguinte); macros \BinPar* em tabelas/numeros.tex.
+- **Efeito no tamanho:** aumenta (~3 linhas, legenda mais longa).
+- **Confiança:** alta; a escolha entre as versões é sua.
+
+### Mudança 99: Seção 4.1: porcentagem de datasets em que o MRQ teve AE menor
+
+- **Onde:** Seção 4.1, parágrafo da Figura 4; página 9.
+- **Origem:** pedido do aluno (12/11): "Gere a figura e bote na quali para eu avaliar", depois da recomendação; reunião [00:49:34–00:51:17]: "aquele gráfico de linhas pode estar levando a gente a entender uma coisa que talvez não seja. Porque lá é uma média, então pode ser que o negócio tenha alguns outliers [...] eu talvez tiraria ou colocaria outro".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a frase só trazia as médias por faixa de prevalência; a figura nova mostra a comparação dataset a dataset.
+- **Texto ANTES:**
+
+  ```latex
+  Por prevalência real (Figura~\ref{fig:prev}), o AE médio do \Principal{} nas prevalências extremas ($p\le0{,}1$ ou $p\ge0{,}9$) foi \BinAEExtProp, contra \BinAEExtBase{} do \BinMelhorBase{} (\BinDifExt); na faixa central ($0{,}3\le p\le0{,}7$), foi \BinAEMeioProp, contra \BinAEMeioBase{} (\BinDifMeio). Essas diferenças são descritivas: não foi aplicado teste estatístico por faixa de prevalência.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Por prevalência real, o AE médio do \Principal{} nas prevalências extremas ($p\le0{,}1$ ou $p\ge0{,}9$) foi \BinAEExtProp, contra \BinAEExtBase{} do \BinMelhorBase{} (\BinDifExt); na faixa central ($0{,}3\le p\le0{,}7$), foi \BinAEMeioProp, contra \BinAEMeioBase{} (\BinDifMeio). Na comparação em cada \dataset{} (Figura~\ref{fig:prev}), a porcentagem de \datasets{} em que o \Principal{} teve AE menor que o do \BinMelhorBase{} variou de \BinParMin{} ($p=\BinParMinP$) a \BinParMax{} ($p=\BinParMaxP$) e passou de 50\% em \BinParAcima{} das \BinParNiveis{} prevalências. Essas diferenças são descritivas: não foi aplicado teste estatístico por faixa de prevalência.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. mantive as médias por faixa (continuam corretas e aparecem como losangos);
+  2. acrescentei uma frase com números gerados por script (\BinParMin, \BinParMax, \BinParAcima e \BinParNiveis): a porcentagem de datasets em que o MRQ teve AE menor que o do EMQ variou de 17% (p = 0) a 80% (p = 0,05) e passou de 50% em 11 das 21 prevalências;
+  3. a remissão à Figura 4 passou para essa frase; o fecho ("Essas diferenças são descritivas [...]") não mudou.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~3 linhas).
+- **Confiança:** alta.

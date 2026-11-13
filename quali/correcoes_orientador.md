@@ -139,7 +139,7 @@ mencionada no item 38 (consultada a p. 4; nada aproveitado, porque a mudança é
 | 46 | 00:41:42–00:42:49 | Taxonomia: o orientador queria expandida, mas não há espaço; os tipos de mudança já estão na 2.1 | não | 2.2 | nada | — |
 | 47 | 00:43:06–00:48:37; 00:51:49–00:52:04 | 2.3 "perdida" e 2.4 com um parágrafo: juntar, focar no meta-aprendizado e apresentar o RQ como meta-aprendizado com estrutura de stacking; "pensar se junta" | não | 2.3–2.4; 3.1 | unidas em "Meta-aprendizado e trabalhos relacionados" | ✅ (reversível: commit 91c435e) |
 | 48 | 00:45:14–00:47:03 | Você: stacking não se aplica à QuaNet nem ao MRQ, que usam outras features; o orientador: "questão interpretativa, mas é mais que não do que sim"; "eu colocaria tudo em meta-learning" | não | 3.1 ("como no stacking"); 4.5 (frase gerada: "funciona como um stacking no nível do batch") | não alterado | ❓ |
-| 49 | 00:48:45–00:51:44 | Fig. 4: a curva de médias pode esconder outliers; os boxplots "contam mais história"; "talvez tiraria ou colocaria outro"; "se deixar, vai ter que responder perguntas"; "você que decide" | não | 4.1, Fig. 4 | não alterado | ❓ |
+| 49 | 00:48:45–00:51:44 | Fig. 4: a curva de médias pode esconder outliers; os boxplots "contam mais história"; "talvez tiraria ou colocaria outro"; "se deixar, vai ter que responder perguntas"; "você que decide" | não | 4.1, Fig. 4 | trocada, para sua avaliação, pela diferença pareada MRQ × EMQ em cada dataset (Mudanças 98–99); a curva de médias continua gerada | 🔄 em avaliação |
 | 50 | 00:52:04–00:52:28 | Envio à banca amanhã (13/11), 15 dias antes da qualificação | não | — | — | — |
 
 ## Decisões pendentes (suas)
@@ -157,7 +157,7 @@ mencionada no item 38 (consultada a p. 4; nada aproveitado, porque a mudança é
    o MRQ não é stacking; o orientador achou interpretativo e prefere tudo como meta-aprendizado.
    Decida se mantém, troca por "meta-aprendizado com a saída de um quantificador como
    metacaracterística" ou remove.
-5. **Figura 4 (49).** (a) manter a curva de médias e estar pronto para as perguntas; (b) trocar
+5. **Figura 4 (49).** Em 12/11 (noite), a seu pedido, o texto passou a usar a diferença pareada (Mudanças 98–99); as opções abaixo continuam valendo se preferir outra. (a) manter a curva de médias e estar pronto para as perguntas; (b) trocar
    pelos boxplots já gerados (`figuras/ae_prevalencia_binario_box.pdf`, mesmo script), ajustando a
    legenda e a frase da 4.1; (c) remover a figura e a frase, o que libera cerca de meia página.
    Há folga para qualquer das três: as referências terminam na página 15 com cerca de 20 linhas
