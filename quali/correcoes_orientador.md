@@ -162,3 +162,20 @@ mencionada no item 38 (consultada a p. 4; nada aproveitado, porque a mudança é
    legenda e a frase da 4.1; (c) remover a figura e a frase, o que libera cerca de meia página.
    Há folga para qualquer das três: as referências terminam na página 15 com cerca de 20 linhas
    livres.
+
+---
+
+# Reunião de 13/11/2026 (16h33)
+
+Fonte: `reuniao_2026-11-13/` (transcrição do áudio `11-13-2026 16.33.m4a`, Whisper large-v3, duas
+passagens). Mudanças 101 a 103 em `mudancas_orientador.md`.
+
+| # | Horário | Comentário | Onde | Ação | Status |
+|---|---|---|---|---|---|
+| 51 | 00:00:35–00:08:05 | Figura 4 nova: "Ficou bem intuitivo"; "é legal, mas vai te levar a outras perguntas": por que o MRQ erra mais em algumas prevalências e como são as curvas de escores dos batches nessas faixas (lembra as figuras da quali da Isabella); "não estou falando para você colocar, mas para você já ter uma ideia disso" | Fig. 4 | nada no texto; preparar a resposta para a arguição | — |
+| 52 | 00:08:19–00:10:44 | Frase do RQ na introdução "parece um bolo"; dizer que o regressor é ajustado com base nas prevalências estimadas em vários batches | Intro §4 | reescrita (Mudança 101) | ✅ |
+| 53 | 00:10:46–00:11:08 | O RQ é para multi-label; vale mencionar, mais abaixo | 2.3 | "proposto para a quantificação multirrótulo" (Mudança 102) | ✅ |
+| 54 | 00:11:32–00:13:33 | 2.3: "aprende a levar as prevalências estimadas às prevalências reais" confunde; "ajustar"; "ele tenta ajustar [...] não existe aprendizado perfeito" | 2.3 | "tenta ajustar" (Mudança 103) | ✅ |
+| 55 | 00:13:59–00:14:16 | "Tá, mas nada disso para [André?] agora. Para [André?] mesmo só tem que adentrar[?] as referências e é isso" (trecho pouco claro) | — | nada aplicado | ❓ |
+| 56 | 00:14:38–00:14:43 | União das Seções 2.3 e 2.4: "Tá ok, tá bom" | 2.3 | mantida | ✅ |
+| 57 | 00:16:12–00:16:30 | Os e-mails dos professores André e Marcelo estão no documento assinado; ao enviar, avisar o Prof. Marcelo que o modelo do programa é de 15 páginas | — | e-mail redigido para o aluno enviar | ⏳ (envio pelo aluno) |

@@ -146,3 +146,11 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - Figura 4: recomendada ao aluno a diferença pareada AE(MRQ-EM1 (GBR)) − AE(EMQ) por dataset em cada prevalência (prévia fora do texto); decisão pendente.
 - Figura 4 no texto, para avaliação do aluno: diferença pareada AE(MRQ-EM1 (GBR)) − AE(EMQ) por dataset em cada prevalência (`scripts/analise.py`, figura_prevalencia_pareada; arquivo ae_prevalencia_binario_pareada.pdf), com frase gerada na 4.1 (macros \BinPar*). A curva de médias continua gerada. Mudanças 98–99. Referências terminam na página 15 com cerca de 11 linhas livres.
 - Figura 4 maior (pedido do aluno): largura total e 3,4 polegadas de altura (`scripts/analise.py`, figura_prevalencia_pareada); +1,5 cm no PDF. Figuras 3 e 4 juntas na página 10. Referências terminam na página 15 com cerca de 3 cm livres no PDF local. Mudança 100.
+
+## 13/11/2026 — reunião com o orientador (16h33)
+
+- Áudio transcrito em `reuniao_2026-11-13/` (faster-whisper large-v3 num ambiente temporário do job; duas passagens).
+- Frases do RQ reescritas na introdução e na 2.3 ("tenta ajustar"; estimativas de vários batches; RQ proposto para a quantificação multirrótulo). Mudanças 101–103.
+- Ajuste ao limite de páginas: a explicação de "multirrótulo" ficou fora (a última referência passava para a página 16). Referências terminam na página 15, como antes (cerca de 4 linhas de referência livres).
+- Figura 4 (diferença pareada) aprovada como está; o orientador avisou que ela vai gerar perguntas na arguição.
+- Pendente do aluno: enviar o texto à banca (avisar o Prof. Marcelo do limite de 15 páginas da normativa); [PREENCHER] do IBERAMIA no .bib; % VERIFICAR.

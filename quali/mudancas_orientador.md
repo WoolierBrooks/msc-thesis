@@ -1,4 +1,4 @@
-# Registro das mudanças (reuniões de 11/11 e 12/11/2026)
+# Registro das mudanças (reuniões de 11/11, 12/11 e 13/11/2026)
 
 Gerado por `gerar_registro.py`: cada texto ANTES foi conferido na cópia salva antes das edições e cada texto DEPOIS no arquivo atual. Trechos gerados por script (macros) aparecem já expandidos.
 Numeração na ordem do texto, da introdução ao final, dentro de cada bloco.
@@ -2459,4 +2459,84 @@ Texto ANTES conferido na cópia do commit 61e650b; texto DEPOIS conferido nos ar
   4. as Figuras 3 e 4 passaram a ocupar juntas a página 10, sem texto; o texto que estava nela foi para a página 11.
 - **Impacto em outras partes:** nenhum.
 - **Efeito no tamanho:** aumenta (~1,5 cm; as referências continuam terminando na página 15).
+- **Confiança:** alta.
+
+---
+
+# Reunião de 13/11/2026 (16h33)
+
+Origem: `quali/reuniao_2026-11-13/` (transcrição do áudio `11-13-2026 16.33.m4a`, Whisper large-v3, duas passagens). Texto ANTES conferido na cópia do commit 3ca29ce; texto DEPOIS conferido nos arquivos atuais.
+
+## (k) Pedidas pelo orientador
+
+
+### Mudança 101: Introdução: frase do RQ reescrita
+
+- **Onde:** Seção 1, 4º parágrafo; página 1.
+- **Origem:** reunião de 13/11 (`reuniao_2026-11-13/passe1_audio_original.txt`) [00:08:19–00:10:12]: "eu ainda acho estranho essa frase do RQ: 'Já o RQ segue uma estratégia de stacking, ajusta um regressor que leva as prevalências estimadas por um quantificador em batches de prevalência conhecida às prevalências reais desses batches' [...] a frase mesmo é esquisita [...] Eu entendi, mas parece um bolo"; [00:10:24–00:10:44]: "alguma coisa do tipo: ajusta um regressor com base nas prevalências. Alguma coisa que você tem que dar sinal que ele combina, né? Vários batches, a prevalência de vários batches"; [00:12:28–00:12:37]: "Ele tenta ajustar essas prevalências estimadas às prevalências reais". Pedido do aluno: "talvez fique melhor algo do tipo o regressor tenta ajustar as prevalências estimadas às prevalências reais".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** "ajusta um regressor que leva [...] às prevalências reais desses batches" ficava confuso e não deixava claro que o regressor usa as estimativas de vários batches.
+- **Texto ANTES:**
+
+  ```latex
+  Já o RQ segue uma estratégia de \textit{stacking}: ajusta um regressor que leva as prevalências estimadas por um quantificador em \batches de prevalência conhecida às prevalências reais desses \batches \cite{moreo2023}.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Já o RQ segue uma estratégia de \textit{stacking}: com base nas prevalências que um quantificador estima em vários \batches de prevalência conhecida, um regressor tenta ajustar essas estimativas às prevalências reais \cite{moreo2023}.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. a frase começa pelo que o regressor recebe ("com base nas prevalências que um quantificador estima em vários batches"), como sugerido em [00:10:24–00:10:44];
+  2. "leva [...] às prevalências reais" virou "tenta ajustar essas estimativas às prevalências reais", a forma combinada em [00:12:17–00:12:37] e a sua sugestão;
+  3. conferido no artigo (arXiv 2211.08063, Seção 5.2.1): o regressor é treinado com os pares (prevalências estimadas pelo quantificador, prevalências reais) de amostras extraídas de uma parte separada do treinamento.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
+- **Confiança:** alta.
+
+### Mudança 102: Seção 2.3: o RQ foi proposto para a quantificação multirrótulo
+
+- **Onde:** Seção 2.3, 2º parágrafo, frase do RQ; página 5.
+- **Origem:** reunião de 13/11 (`reuniao_2026-11-13/passe1_audio_original.txt`) [00:10:46–00:11:08]: "Só que especificamente o RQ é pra multi-label, né? Eu acho que vale mencionar também isso. Talvez não aqui [na introdução], acho que você comenta mais pra baixo".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** o texto não dizia que o RQ vem da quantificação multirrótulo.
+- **Texto ANTES:**
+
+  ```latex
+  Por fim, o RQ \cite{moreo2023} também pode ser visto como meta-aprendizado no nível do \batch,
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  Por fim, o RQ \cite{moreo2023}, proposto para a quantificação multirrótulo, também pode ser visto como meta-aprendizado no nível do \batch,
+  ```
+- **O que foi alterado, passo a passo:**
+  1. acrescentei "proposto para a quantificação multirrótulo" na Seção 2.3, não na introdução, como o orientador sugeriu;
+  2. conferido no artigo ("Multi-Label Quantification", arXiv 2211.08063): RQ e LPQ são os dois métodos propostos para quantificação multirrótulo, e o regressor multissaída capta as correlações entre as classes;
+  3. ajuste ao limite de páginas: a versão com a explicação "em que cada exemplo pode pertencer a mais de uma classe" passava a última referência para a página 16; a explicação saiu antes do commit.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~0,5 linha).
+- **Confiança:** alta.
+
+### Mudança 103: Seção 2.3: "tenta ajustar" no lugar de "aprende a levar"
+
+- **Onde:** Seção 2.3, 2º parágrafo, última frase; página 5.
+- **Origem:** reunião de 13/11 (`reuniao_2026-11-13/passe1_audio_original.txt`) [00:11:32–00:12:49]: "O que a gente está achando estranho é que aprende a levar as prevalências estimadas às prevalências reais. [...] Eu acho que a questão mais é a palavra levar [...] Melhorar? Ajustar? Pode ser ajustar. [...] Ele tenta ajustar essas prevalências estimadas às prevalências reais. Não que ele vá conseguir. É que dá a sensação que ele vai e consegue e resolve o problema, 100% [...] a questão do aprende, não existe aprendizado perfeito"; [00:13:14–00:13:33]: "é tanto essa frase do RQ na introdução quanto essa outra lá embaixo".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** "aprende a levar as prevalências estimadas às prevalências reais" dava a impressão de uma correção perfeita.
+- **Texto ANTES:**
+
+  ```latex
+  No RQ, um quantificador é aplicado a \batches extraídos de uma parte separada do treinamento, e um regressor multissaída aprende a levar as prevalências estimadas às prevalências reais.
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  No RQ, um quantificador é aplicado a \batches extraídos de uma parte separada do treinamento, e um regressor multissaída tenta ajustar as prevalências estimadas nesses \batches às prevalências reais.
+  ```
+- **O que foi alterado, passo a passo:**
+  1. "aprende a levar" → "tenta ajustar", a forma combinada na reunião;
+  2. "nesses batches" deixa claro que as estimativas vêm dos batches extraídos do treinamento.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** neutro.
 - **Confiança:** alta.
