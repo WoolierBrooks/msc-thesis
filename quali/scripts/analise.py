@@ -227,7 +227,7 @@ def figura_prevalencia_pareada(nome, principal, ref, path):
     niveis = list(dif.columns)
     dados = [dif[p].dropna().values for p in niveis]
     venc = pd.Series([float((x < 0).mean()) for x in dados], index=niveis)
-    fig, ax = plt.subplots(figsize=(6.3, 3.1))
+    fig, ax = plt.subplots(figsize=(6.3, 3.4))
     ax.axhline(0, color="0.35", lw=0.8, zorder=1)
     bp = ax.boxplot(dados, positions=range(len(niveis)), widths=0.6, patch_artist=True, showmeans=True,
                     medianprops=dict(color="k", lw=0.9),

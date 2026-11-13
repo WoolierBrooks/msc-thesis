@@ -2422,3 +2422,41 @@ Texto ANTES conferido na cópia do commit a68ef39; texto DEPOIS conferido nos ar
 - **Impacto em outras partes:** nenhum.
 - **Efeito no tamanho:** aumenta (~3 linhas).
 - **Confiança:** alta.
+
+---
+
+# Rodada de 12/11/2026 (6): Figura 4 maior
+
+Texto ANTES conferido na cópia do commit 61e650b; texto DEPOIS conferido nos arquivos atuais.
+
+## (z) Figura 4
+
+
+### Mudança 100: Figura 4 maior
+
+- **Onde:** Seção 4.1, Figura 4; página 10.
+- **Origem:** pedido do aluno (12/11): "Pode deixar a figura 4 maior acho que tenho umas 3 linhas de espaço antes de encher todas as paginas".
+- **Uso da quali da Isabella:** não se aplica (o orientador não mencionou a quali da Isabella neste ponto).
+- **Problema:** a figura estava a 92% da largura do texto e com 3,1 polegadas de altura.
+- **Texto ANTES:**
+
+  ```latex
+  \includegraphics[width=0.92\textwidth]{figuras/ae_prevalencia_binario_pareada.pdf}
+      venc = pd.Series([float((x < 0).mean()) for x in dados], index=niveis)
+    fig, ax = plt.subplots(figsize=(6.3, 3.1))
+  ```
+- **Texto DEPOIS:**
+
+  ```latex
+  \includegraphics[width=\textwidth]{figuras/ae_prevalencia_binario_pareada.pdf}
+      venc = pd.Series([float((x < 0).mean()) for x in dados], index=niveis)
+    fig, ax = plt.subplots(figsize=(6.3, 3.4))
+  ```
+- **O que foi alterado, passo a passo:**
+  1. largura total do texto (17 cm), o que aumenta também as letras da figura em cerca de 9%;
+  2. altura de 3,1 para 3,4 polegadas em scripts/analise.py (figura_prevalencia_pareada), para separar melhor as caixas;
+  3. no PDF, a figura passou de cerca de 7,7 cm para 9,2 cm de altura (cerca de 1,5 cm, perto de 2,5 linhas de texto);
+  4. as Figuras 3 e 4 passaram a ocupar juntas a página 10, sem texto; o texto que estava nela foi para a página 11.
+- **Impacto em outras partes:** nenhum.
+- **Efeito no tamanho:** aumenta (~1,5 cm; as referências continuam terminando na página 15).
+- **Confiança:** alta.
