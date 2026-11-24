@@ -1,12 +1,12 @@
 # Roteiro da qualificação: MRQ
 
-30 slides principais, 2980 palavras, cerca de 26 min 47 s em ritmo calmo (cerca de 120 palavras por minuto). A normativa pede de 20 a 30 minutos. Os números vêm das macros geradas pelos scripts da quali.
+30 slides principais, 2981 palavras, cerca de 26 min 48 s em ritmo calmo (cerca de 120 palavras por minuto). A normativa pede de 20 a 30 minutos. Os números vêm das macros geradas pelos scripts da quali.
 
 ## Roteiro, slide a slide
 
-### 1. Capa  ·  47 s
+### 1. Capa  ·  48 s
 
-Olá a todos. Obrigado por estarem aqui, e obrigado à banca pela leitura do texto. Meu nome é Julio Cesar Riveros Cardus, sou mestrando do PGEEC, na Unioeste, e o meu orientador é o professor Willian Zalewski. Hoje vou apresentar o nosso projeto de pesquisa, o MRQ, que é um quantificador por regressão sobre metacaracterísticas da distribuição de escores. A figura à direita resume a ideia, porque mostra que, quando a proporção de positivos de um batch muda, a forma da distribuição dos escores muda junto.
+Boa tarde a todos. Obrigado por estarem aqui, e obrigado à banca pela leitura do texto. Meu nome é Julio Cesar Riveros Cardus, sou mestrando do PGEEC, na Unioeste, e o meu orientador é o professor Willian Zalewski. Hoje vou apresentar o nosso projeto de pesquisa, o MRQ, que é um quantificador por regressão sobre metacaracterísticas da distribuição de escores. A figura à direita resume a ideia, porque mostra que, quando a proporção de positivos de um batch muda, a forma da distribuição dos escores muda junto.
 
 ### 2. A apresentação segue as seções do projeto  ·  27 s
 

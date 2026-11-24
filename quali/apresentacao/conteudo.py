@@ -176,7 +176,7 @@ assert _ord_mc[0] == T("McAblMelhor") == "MRQ-SEN (GBR)", "o roteiro diz 'atrás
 
 SLIDES = [
     dict(id="capa", sec=None, titulo="Capa", seg=35, fala=[
-        "Olá a todos. Obrigado por estarem aqui, e obrigado à banca pela leitura do texto.",
+        "Boa tarde a todos. Obrigado por estarem aqui, e obrigado à banca pela leitura do texto.",
         "Meu nome é Julio Cesar Riveros Cardus, sou mestrando do PGEEC, na Unioeste, e o meu orientador é o professor Willian Zalewski.",
         "Hoje vou apresentar o nosso projeto de pesquisa, o MRQ, que é um quantificador por regressão sobre metacaracterísticas da distribuição de escores.",
         "A figura à direita resume a ideia, porque mostra que, quando a proporção de positivos de um batch muda, a forma da distribuição dos escores muda junto.",

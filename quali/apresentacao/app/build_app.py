@@ -27,7 +27,7 @@ def e(s):
 SEC_APP = {"intro": "intro", "fund": "intro", "met": "method", "res": "results", "cons": "intro", "crono": "intro", None: "intro"}
 
 DICAS = {
-    "capa": "Abertura: olhe para a banca, não para a tela. Se preferir, troque o Olá por Bom dia ou Boa tarde.",
+    "capa": "Abertura: olhe para a banca, não para a tela.",
     "roteiro": "Aponte rapidamente para as seis partes.",
     "quantificacao": "Aponte para o batch sem rótulos e para a barra de prevalências.",
     "cc": "Aponte para as barras de 5% e 14%.",

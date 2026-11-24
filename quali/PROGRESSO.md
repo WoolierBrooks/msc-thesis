@@ -185,4 +185,4 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - Números que estavam por extenso à mão passaram a vir das macros: "trinta datasets" em dois slides, "cinco por cento" e "terceiro" na ablação (com conferência), e "quinhentos", "dezesseis", "sete" e "vinte e quatro" nas perguntas.
 - Slide 9: pontos do simplex com a cor da mistura das três classes, vértices rotulados e folga mínima até as arestas garantida no script.
 - App: instruções por slide atualizadas para o layout novo; tirados textos herdados do app do IBERAMIA ("Plano até quinta", "reserva 14 a 18", "prova em 4 dias").
-- Deck e app republicados nos mesmos links.
+- Deck e app republicados nos mesmos links. Depois, a pedido do aluno, a abertura passou de "Olá a todos" para "Boa tarde a todos" (a qualificação será à tarde).
