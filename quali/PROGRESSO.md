@@ -163,3 +163,10 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - App de estudo (FSRS, roteiro, 27 perguntas, números e conceitos; voz e resposta falada em pt-BR): https://claude.ai/artifact/SNGxbGFMWQC9eacFgQEP5z
 - Conferido: o exp_055/056 codifica treino e teste juntos (sem o problema de rótulos encontrado no exp_040 do IBERAMIA).
 - Pendências do aluno: data da qualificação (campo em Ajustes do app); revisar o roteiro e as respostas sugeridas (as que propõem trabalho futuro são propostas, não decisões); decidir com o orientador o que dizer sobre o SMQ diante do problema de codificação do exp_040.
+
+## 24/11/2026 — Fase 5: slides refeitos sem cara de IA
+
+- Pedido do aluno: os slides tinham grandes espaços em branco e cara de feitos por IA. Não havia guia visual, só o `guia-de-escrita.md`; as regras agora estão em `quali/guia-de-slides.md`, tiradas do PDF do IBERAMIA.
+- `apresentacao/gerar_slides.py` reescrito: fundo branco, faixa com título e "n / 30", corpo centrado na altura útil, um elemento dominante por slide. Saíram as grades de cartões, os rótulos em caixa alta, as pílulas, as caixas creme e o slide vinho da hipótese.
+- Novos elementos, todos gerados dos dados: barras do APP (21 prevalências), mapa de calor da ablação (conjunto × regressor, com as médias conferidas contra as macros `\BinAblRank*` e `\McAblRank*`) e fluxo curto na hipótese.
+- Conteúdo, títulos, números e roteiro sem mudança; o app de estudo não precisou ser refeito. Deck publicado no mesmo link (versão 6).

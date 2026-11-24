@@ -1,7 +1,8 @@
-<section id="hipotese" class="enunciado" data-transition="fade">
-<p class="pag-claro">Introdução · 7 / 30</p>
-<p class="en-rot">Hipótese</p>
-<p class="en-texto">Sob mudança na probabilidade a priori, a distribuição dos escores de um batch traz informação sobre a sua prevalência além da que os quantificadores aproveitam.</p>
-<p class="en-sub">Se for assim, essa informação pode ser extraída por um regressor que aprende, com batches amostrados do conjunto de treinamento, a relação entre metacaracterísticas dessa distribuição e a prevalência de cada batch.</p>
+<section id="hipotese" class="cont" data-transition="fade">
+<div class="faixa f-vinho"></div>
+<h2 class="titulo">Hipótese</h2>
+<p class="pag">7 / 30</p>
+<p class="hip">Sob mudança na probabilidade a priori, a distribuição dos escores de um batch traz <span class="vinho">informação sobre a sua prevalência</span> além da que os quantificadores aproveitam.</p>
+<div class="col g24"><p class="corpo" style="width:1500px; color:var(--apagado)">Se for assim, essa informação pode ser extraída por um regressor que aprende, com batches amostrados do conjunto de treinamento, a relação entre metacaracterísticas dessa distribuição e a prevalência de cada batch.</p><div class="linha" style="align-items:center; gap:0"><div class="elo"><p class="cx-t">Batches de treinamento</p><p class="cx-s">prevalência conhecida</p></div><x-connector style="width:72px"></x-connector><div class="elo"><p class="cx-t">Escores out-of-fold</p><p class="cx-s">do classificador base</p></div><x-connector style="width:72px"></x-connector><div class="elo"><p class="cx-t">Metacaracterísticas</p><p class="cx-s">da distribuição dos escores</p></div><x-connector style="width:72px"></x-connector><div class="elo"><p class="cx-t">Regressor</p><p class="cx-s">estima a prevalência do batch</p></div></div></div>
 <aside>Daí vem a hipótese deste trabalho: sob mudança na probabilidade a priori, a distribuição dos escores de um batch traz informação sobre a sua prevalência além da que os quantificadores aproveitam. Se for assim, essa informação pode ser extraída por um regressor que aprende, com batches amostrados do conjunto de treinamento, a relação entre metacaracterísticas dessa distribuição e a prevalência.</aside>
 </section>
