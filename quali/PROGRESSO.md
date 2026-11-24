@@ -186,3 +186,4 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - Slide 9: pontos do simplex com a cor da mistura das três classes, vértices rotulados e folga mínima até as arestas garantida no script.
 - App: instruções por slide atualizadas para o layout novo; tirados textos herdados do app do IBERAMIA ("Plano até quinta", "reserva 14 a 18", "prova em 4 dias").
 - Deck e app republicados nos mesmos links. Depois, a pedido do aluno, a abertura passou de "Olá a todos" para "Boa tarde a todos" (a qualificação será à tarde).
+- App: cada cartão do roteiro mostra a miniatura do slide ao lado da pergunta (toque amplia). As miniaturas saem de `app/miniaturas.py` e são publicadas junto com o app em `slides/<id>.webp`.

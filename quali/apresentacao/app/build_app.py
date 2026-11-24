@@ -81,7 +81,7 @@ def montar_data():
         base = 100 if s["n"] <= 10 else 300 if s["n"] <= 20 else 500
         for j, ch in enumerate(s["chunks"]):
             cards.append(dict(id=f"r-{s['id']}-{j + 1}", deck="script", prio=base + s["n"] * 10 + j, slide=s["n"],
-                              part=j + 1, parts=len(s["chunks"]), title=s["title"],
+                              part=j + 1, parts=len(s["chunks"]), title=s["title"], img=f"slides/{s['id']}.webp",
                               ctx=s["chunks"][j - 1] if j > 0 else "", back=ch))
     base_qa = {"A": 200, "B": 600, "C": 800}
     for k, q in enumerate(K.QA):
@@ -93,6 +93,9 @@ def montar_data():
         cards.append(dict(id=f"c{k + 1:02d}", deck="concept", prio=700 + k, front=e(f), back=e(b)))
     ids = [c["id"] for c in cards]
     assert len(ids) == len(set(ids))
+    for c in cards:
+        if c["deck"] == "script":
+            assert os.path.exists(os.path.join(AQUI, c["img"])), f"falta {c['img']}: rode python app/miniaturas.py"
     qa = [dict(id=q["id"], tier=q["nivel"], q=q["q"], qpt="", a=q["a"], pt=q["nota"]) for q in K.QA]
     backup = [dict(n=f"A{i}", title=a["titulo"], use=a["uso"]) for i, a in enumerate(K.APENDICE, start=1)]
     total_min = sum(s["secs"] for s in slides) / 60
@@ -185,6 +188,7 @@ const PW={};
 function keyOf(word){return normTokens(word).join(" ")}
 function renderPron(){}
 let sampleNs=null, pronReady=false;
+let slideBig=false;  /* slide ampliado no cartão do roteiro; vale até recarregar a página */
 function planHoje(label){ const ex=state.settings.exam; if(!ex) return false; const t=new Date(ex+"T00:00:00"); const now=new Date();
   const d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()); const dd=Math.round((t-d0)/DAY);
   return (label==="Véspera"&&dd===1)||(label==="Dia da qualificação"&&dd===0) }
@@ -258,6 +262,25 @@ def aplicar(t, n_slides, n_cards):
     rep("    const isToday=d.day.indexOf(today)>=0;", "    const isToday=planHoje(d.day);")
     rep('<span class="muted small">\'+esc(d.label)+(isToday?" · hoje":"")+\'</span>',
         '<span class="muted small">\'+esc(d.label)+(isToday?"hoje":"")+\'</span>')
+    # slide ao lado da pergunta nos cartões do roteiro
+    rep(""".hint{font-family:var(--f-mono);font-size:14px;color:var(--muted);letter-spacing:.02em}""",
+        """.hint{font-family:var(--f-mono);font-size:14px;color:var(--muted);letter-spacing:.02em}
+.slideq{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media (min-width:600px){.slideq{grid-template-columns:minmax(0,46%) minmax(0,1fr)}}
+.slideq.big{grid-template-columns:minmax(0,1fr)}
+.slidethumb{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in}
+.slideq.big .slidethumb{cursor:zoom-out}
+.slidethumb img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.slideq-txt{display:flex;flex-direction:column;gap:12px;min-width:0}""")
+    rep("""    front='<div class="ctx">'+(c.ctx?esc(c.ctx):'<span class="small">'+esc(c.title)+'</span>')+'</div>'+
+          '<div class="front">'+(c.part===1?'Primeiras palavras deste slide?':'Continue:')+'<span class="pt">'+esc(c.title)+'</span></div>'+""",
+        """    front='<div class="slideq'+(slideBig?' big':'')+'" id="slideq"><button type="button" class="slidethumb" id="slideThumb" title="Toque para ampliar ou reduzir" aria-label="Ampliar ou reduzir o slide">'+
+          '<img src="'+esc(c.img)+'" alt="'+esc("Slide "+c.slide+": "+c.title)+'" width="960" height="540"></button>'+
+          '<div class="slideq-txt"><div class="ctx">'+(c.ctx?esc(c.ctx):'<span class="small">'+esc(c.title)+'</span>')+'</div>'+
+          '<div class="front">'+(c.part===1?'Primeiras palavras deste slide?':'Continue:')+'<span class="pt">'+esc(c.title)+'</span></div></div></div>'+""")
+    rep("""  const hb=$("#hintBtn"); if(hb) hb.onclick=()=>{$("#hint").hidden=false;hb.hidden=true;hintOn=true};""",
+        """  const hb=$("#hintBtn"); if(hb) hb.onclick=()=>{$("#hint").hidden=false;hb.hidden=true;hintOn=true};
+  const st=$("#slideThumb"); if(st) st.onclick=()=>{slideBig=!slideBig; $("#slideq").classList.toggle("big",slideBig); st.blur()};""")
     assert "sotaque" not in t.replace("/* sotaque */", ""), "restou referência à aba Sotaque"
     assert "IBERAMIA" not in t
     return t
