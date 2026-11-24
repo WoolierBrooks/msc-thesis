@@ -170,3 +170,19 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - `apresentacao/gerar_slides.py` reescrito: fundo branco, faixa com título e "n / 30", corpo centrado na altura útil, um elemento dominante por slide. Saíram as grades de cartões, os rótulos em caixa alta, as pílulas, as caixas creme e o slide vinho da hipótese.
 - Novos elementos, todos gerados dos dados: barras do APP (21 prevalências), mapa de calor da ablação (conjunto × regressor, com as médias conferidas contra as macros `\BinAblRank*` e `\McAblRank*`) e fluxo curto na hipótese.
 - Conteúdo, títulos, números e roteiro sem mudança; o app de estudo não precisou ser refeito. Deck publicado no mesmo link (versão 6).
+
+## 24/11/2026 — Fase 5: roteiro falado mais natural
+
+- Pedidos do aluno, todos aplicados em `apresentacao/conteudo.py`:
+  - roteiro sem ":" e ";", com conectores no lugar;
+  - primeira pessoa do plural ("usamos", "esperamos consolidar");
+  - abertura menos formal ("Olá a todos...");
+  - exemplo do CC com verdadeiros positivos, falsos negativos e falsos positivos, e a frase da mudança na probabilidade a priori traduzida do roteiro do SMQ;
+  - "Vamos aos resultados" no lugar de "Passo aos resultados".
+- As 27 respostas das perguntas seguiram a mesma regra.
+- Cada slide manteve o número de trechos, de modo que os cartões do app conservam o progresso. O roteiro tem 2.974 palavras, cerca de 25 minutos.
+- Stacking: alinhado ao texto da quali (Seção 3, "usa a saída de um quantificador como entrada do regressor, como no stacking"), nas falas e nos slides 12 e 23.
+- Números que estavam por extenso à mão passaram a vir das macros: "trinta datasets" em dois slides, "cinco por cento" e "terceiro" na ablação (com conferência), e "quinhentos", "dezesseis", "sete" e "vinte e quatro" nas perguntas.
+- Slide 9: pontos do simplex com a cor da mistura das três classes, vértices rotulados e folga mínima até as arestas garantida no script.
+- App: instruções por slide atualizadas para o layout novo; tirados textos herdados do app do IBERAMIA ("Plano até quinta", "reserva 14 a 18", "prova em 4 dias").
+- Deck e app republicados nos mesmos links.

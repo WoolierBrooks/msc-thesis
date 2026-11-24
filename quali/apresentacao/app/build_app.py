@@ -27,7 +27,7 @@ def e(s):
 SEC_APP = {"intro": "intro", "fund": "intro", "met": "method", "res": "results", "cons": "intro", "crono": "intro", None: "intro"}
 
 DICAS = {
-    "capa": "Abertura: olhe para a banca, não para a tela.",
+    "capa": "Abertura: olhe para a banca, não para a tela. Se preferir, troque o Olá por Bom dia ou Boa tarde.",
     "roteiro": "Aponte rapidamente para as seis partes.",
     "quantificacao": "Aponte para o batch sem rótulos e para a barra de prevalências.",
     "cc": "Aponte para as barras de 5% e 14%.",
@@ -35,26 +35,26 @@ DICAS = {
     "lacuna": "Percorra a tabela de cima para baixo e pare na linha do MRQ.",
     "hipotese": "Fale devagar: é a frase mais importante da apresentação.",
     "objetivos": "Objetivo geral primeiro; depois os três específicos.",
-    "avaliacao": "APP à esquerda, UPP à direita, AE embaixo.",
-    "referencias": "Percorra os quatro cartões da esquerda para a direita.",
-    "em": "Aponte para a equação só de passagem; o importante é a última caixa.",
+    "avaliacao": "APP à esquerda, UPP à direita (aponte um ponto perto de um vértice), AE embaixo.",
+    "referencias": "Percorra a tabela de cima para baixo, uma família por linha.",
+    "em": "Aponte para a equação só de passagem; o importante é a frase de baixo.",
     "meta": "Leia a tabela pela coluna do MRQ.",
     "mrq": "Percorra o diagrama: linha de cima (treino), linha de baixo (teste).",
-    "metacaracteristicas": "Um cartão por conjunto; termine nos regressores.",
+    "metacaracteristicas": "Uma linha da tabela por conjunto; termine nos regressores.",
     "protocolo": "Diga a última frase com ênfase: o gerador é independente.",
     "analise": "Fluxo à esquerda; comparação principal e ablação à direita.",
     "res-binario": "Aponte para a barra que une MRQ-EM1 (GBR) e EMQ no diagrama.",
     "res-multiclasse": "Mesma leitura do binário; destaque o resultado sem duplicatas.",
     "res-ranks": "Aponte para as caixas do MRQ-EM1 (GBR) nos dois painéis.",
     "res-prevalencia": "Explique os eixos antes dos números: abaixo de zero, o MRQ erra menos.",
-    "res-ablacao": "Leia as duas tabelas; termine na caixa creme.",
+    "res-ablacao": "No mapa, quanto mais escura a célula, menor o rank; compare as linhas EM1 e SEN com a do 4MF.",
     "res-features": "Uma coluna por dataset; uma linha por metacaracterística.",
     "res-stacking": "Barras à esquerda; importância à direita; frase do stacking embaixo.",
     "limitacoes": "Fale com calma: admitir limitações conta a seu favor.",
     "conclusao-hipotese": "Binário à esquerda, multiclasse à direita; termine no viés de seleção.",
     "objetivos-status": "Leia a coluna do que falta.",
     "proximos": "O primeiro passo é o mais importante.",
-    "contribuicoes": "Três cartões; feche com o artigo.",
+    "contribuicoes": "Três itens; feche com o artigo.",
     "cronograma": "Percorra as barras de cima para baixo.",
     "final": "Fale devagar e espere as perguntas em silêncio.",
 }
@@ -241,6 +241,10 @@ def aplicar(t, n_slides, n_cards):
     rep("""'<div class="q">'+esc(q.q)+'</div><div class="qpt">'+esc(q.qpt)+'</div>'""",
         """'<div class="q">'+esc(q.q)+'</div>'+(q.qpt?'<div class="qpt">'+esc(q.qpt)+'</div>':'')""")
     rep(" Para separar memória de pronúncia, use a aba Sotaque → Ler o roteiro.", "")
+    rep("Slides de reserva (14 a 18): quando abrir", f"Slides de reserva (A1 a A{len(K.APENDICE)}): quando abrir")
+    rep("Plano até quinta", "Plano até a qualificação")
+    rep("Para uma prova em 4 dias, 0,92 a 0,95.", "Para uma prova em poucos dias, 0,92 a 0,95.")
+    rep("Em 4 dias ele serve para mostrar primeiro", "Em poucos dias, ele serve para mostrar primeiro")
     rep("(110 a 115 palavras por minuto)", "(cerca de 120 palavras por minuto)")
     rep("""'<div class="hd"><span class="no">'+s.n+'/13</span>""", """'<div class="hd"><span class="no">'+s.n+'/'+DATA.slides.length+'</span>""")
     rep('tts.speak(text,{language:"en",rate:', 'tts.speak(text,{language:"pt-BR",rate:')

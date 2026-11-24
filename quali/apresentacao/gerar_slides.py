@@ -319,7 +319,7 @@ def s_cc(s):
     c += (f'<div class="col g24">{barras}'
           f'{P(e(f"Em vermelho, a fração rotulada como positiva: {K.ROT_POS} = {K.VP} verdadeiros positivos + {K.FP} falsos positivos."), "leg")}</div>\n')
     c += eq("eq_cc.png", "Estimativa do CC: TPR vezes p mais FPR vezes um menos p, igual a 0,14", 0.8) + "\n"
-    c += (f'<div class="col g16">{P("O classificador é o mesmo; só mudou a distribuição das classes. É a mudança na probabilidade a priori:")}'
+    c += (f'<div class="col g16">{P("O classificador é o mesmo e só as proporções das classes mudaram. É a mudança na probabilidade a priori:")}'
           f'{eq("eq_shift.png", "P de y no teste diferente de P de y no treino; P de x dado y igual nos dois", 0.8)}</div>\n')
     c += fonte("Forman (2005, 2008). Exemplo ilustrativo.")
     return secao(s["id"], c + notas(s))
@@ -397,18 +397,42 @@ def svg_app(n, w=760, h=200):
             f'width="{w}" height="{h}" viewBox="0 0 {w} {h}">{rects}</svg>')
 
 
-def svg_simplex(n=150, semente=5, w=320, h=270):
+CORES_CLASSES = [(0xB3, 0x40, 0x57), (0xC9, 0x9A, 0x4B), (0x3F, 0x6A, 0x9E)]  # vinho, ocre, azul (como no slide 3)
+
+
+def svg_simplex(n=150, semente=5, w=290, h=246, raio=5, traco=3):
+    """Vetores sorteados uniformemente no simplex. Cada ponto tem a cor da mistura das três classes,
+    pesada pela prevalência; os pontos são puxados levemente para o centro para não tocar as arestas."""
     import numpy as np
     rng = np.random.default_rng(semente)
     P_ = rng.dirichlet([1, 1, 1], n)
-    A, B, C = (12, h - 12), (w - 12, h - 12), (w / 2, 12)
+    m = 12  # margem do desenho
+    A, B, C = (m, h - m), (w - m, h - m), (w / 2, m)
+    altura = (h - m) - m
+    folga = raio + traco / 2 + 2.5  # distância mínima do centro do ponto até cada aresta
+    eps = 3 * folga / altura
+    P_ = (1 - eps) * P_ + eps / 3
+    assert (P_.min() * altura) >= folga - 1e-9
     pts = ""
-    for a, b, c in P_:
-        x = a * A[0] + b * B[0] + c * C[0]
-        y = a * A[1] + b * B[1] + c * C[1]
-        pts += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="5" fill="{AZUL}"/>'
-    return (f'<svg aria-label="Vetores de prevalência sorteados uniformemente no simplex de três classes" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
-            f'<polygon points="{A[0]},{A[1]} {B[0]},{B[1]} {C[0]},{C[1]:.0f}" fill="#FFFFFF" stroke="#1E2430" stroke-width="3"/>{pts}</svg>')
+    for p in P_:
+        x = p[0] * A[0] + p[1] * B[0] + p[2] * C[0]
+        y = p[0] * A[1] + p[1] * B[1] + p[2] * C[1]
+        rgb = tuple(round(sum(p[k] * CORES_CLASSES[k][i] for k in range(3))) for i in range(3))
+        pts += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{raio}" fill="#%02X%02X%02X"/>' % rgb
+    return (f'<svg aria-label="Vetores de prevalência de três classes sorteados uniformemente no simplex; a cor de cada ponto mistura as cores das classes conforme as prevalências" '
+            f'width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+            f'<polygon points="{A[0]},{A[1]} {B[0]},{B[1]} {C[0]:.0f},{C[1]}" fill="#FFFFFF" stroke="#1E2430" stroke-width="{traco}"/>{pts}</svg>')
+
+
+def simplex_rotulado():
+    """Triângulo com o nome de cada classe no vértice correspondente (rótulos em texto, fora do SVG)."""
+    w, h, topo = 290, 246, 38
+    host = f'<div style="position:relative; width:{w + 60}px; height:{topo + h + 42}px; padding-top:{topo}px; box-sizing:border-box">'
+    host += svg_simplex(w=w, h=h)
+    host += f'<p class="leg2" style="position:absolute; left:{w / 2 - 60:.0f}px; top:0; width:120px; text-align:center; color:var(--azul)">classe 3</p>'
+    host += f'<p class="leg2" style="position:absolute; left:0; top:{topo + h + 4}px; width:120px; color:var(--vinho)">classe 1</p>'
+    host += f'<p class="leg2" style="position:absolute; left:{w - 120 + 12}px; top:{topo + h + 4}px; width:120px; text-align:right; color:var(--ocre-texto)">classe 2</p>'
+    return host + "</div>"
 
 
 def s_avaliacao(s):
@@ -421,12 +445,12 @@ def s_avaliacao(s):
            f'{P("Cada barra é um grupo de batches de teste; em vinho, a proporção de positivos.", "leg")}</div></div>')
     upp = (f'<div class="col g24 f1"><h3>UPP, no multiclasse</h3>'
            f'{P("Os vetores de prevalência são sorteados uniformemente no simplex.")}'
-           f'<div class="linha" style="align-items:flex-end; gap:24px">{svg_simplex()}{P("exemplo com três classes", "leg")}</div></div>')
+           f'<div class="linha" style="align-items:center; gap:24px">{simplex_rotulado()}{P("Cada ponto é um batch. Quanto mais perto de um vértice, maior a prevalência daquela classe.", "leg", "flex:1")}</div></div>')
     c = cabecalho(s["id"], s["titulo"], "fund")
     c += f'<div class="linha" style="gap:96px; align-items:flex-start">{app}{upp}</div>\n'
     c += '<hr class="sep">\n'
     c += (f'<div class="linha" style="align-items:center; gap:56px">'
-          f'{eq("eq_ae.png", "Erro absoluto: média sobre as classes da diferença absoluta entre a prevalência estimada e a real", 0.68)}'
+          f'{eq("eq_ae.png", "Erro absoluto: média sobre as classes da diferença absoluta entre a prevalência estimada e a real", 0.6)}'
           f'{P("Erro absoluto (AE): definido mesmo quando alguma prevalência é 0 ou 1; está entre as medidas mais adequadas na análise axiomática de Sebastiani (2020).", "corpo f1")}</div>\n')
     c += fonte("González et al. (2024); Luth Junior (2026); Sebastiani (2020).")
     return secao(s["id"], c + notas(s))
@@ -464,7 +488,7 @@ def s_meta(s):
     c += P("Um metamodelo aprende com a experiência acumulada na aplicação de algoritmos a várias tarefas (Brazdil et al., 2022).") + "\n"
     c += tabela(("Elemento", "Esquema clássico (Gomes et al., 2024)", "MRQ"), linhas, (22, 42, 36), cls="tab p32", cor_col={2: VINHO}) + "\n"
     c += P("Stacking (Wolpert, 1992): as predições de modelos de nível 0, feitas em exemplos que eles não viram, são a entrada de um modelo de nível 1. "
-           "Com a estimativa do EM entre as metacaracterísticas, o MRQ também é um stacking.") + "\n"
+           "Com a estimativa do EM entre as metacaracterísticas, o MRQ usa a saída de um quantificador como entrada do regressor, como no stacking.") + "\n"
     c += fonte("Brazdil et al. (2022); Rivolli et al. (2022); Gomes et al. (2024); Wolpert (1992).")
     return secao(s["id"], c + notas(s))
 
@@ -690,7 +714,7 @@ def s_res_stacking(s):
                + lista([f'{cj}: {e(nome)} <span class="verde"><b>({e(v)})</b></span>' for cj, nome, v in imp]) + '</div>')
     c = cabecalho(s["id"], s["titulo"], "res")
     c += f'<div class="linha" style="gap:72px; align-items:flex-start">{esquerda}{direita}</div>\n'
-    c += P(f"Nas configurações com a estimativa do EM, o regressor parte dessa estimativa e a combina às demais metacaracterísticas: {V('um stacking no nível do batch')} (Wolpert, 1992; Moreo et al., 2023).", "lead") + "\n"
+    c += P(f"Nas configurações com a estimativa do EM, o regressor parte dessa estimativa e a combina com as demais metacaracterísticas, {V('como num stacking no nível do batch')} (Wolpert, 1992; Moreo et al., 2023).", "lead") + "\n"
     c += fonte("Fonte: elaboração própria (2026). Importância por redução de impureza no RF ajustado nos batches de treinamento.")
     return secao(s["id"], c + notas(s))
 
