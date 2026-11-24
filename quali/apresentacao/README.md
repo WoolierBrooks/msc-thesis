@@ -1,0 +1,27 @@
+# Apresentação da qualificação
+
+Slides (tipo Slides do Claude) e app de estudo do roteiro, gerados a partir dos mesmos dados da quali.
+Todos os números saem de `quali/tabelas/numeros*.tex`, `quali/tabelas/protocolo.tex`, `quali/dados/resumo_*.json`
+e `quali/cronograma.csv`; nada é digitado à mão.
+
+| Arquivo | O que faz |
+|---|---|
+| `figuras.py` | Refaz as figuras no estilo dos slides (Archivo Narrow, paleta do IBERAMIA) e grava `figuras/derivados.json`. Confere os ranks com o resumo da quali. |
+| `conteudo.py` | Títulos, roteiro falado (números por extenso, gerados das macros), perguntas, cartões e plano. |
+| `gerar_slides.py` | Gera `project/` (deck.json, deck.css e um HTML por slide), com o roteiro nas notas do apresentador. |
+| `app/build_app.py` | Monta o app de estudo (FSRS, roteiro, perguntas, voz em português) a partir do template do app do IBERAMIA. |
+| `exportar_roteiro.py` | Gera `roteiro_qualificacao.md` (roteiro, perguntas, números e conceitos). |
+| `assets.json` | Endereços das imagens já enviadas ao deck. |
+
+Regenerar tudo:
+
+```
+python figuras.py            # se os dados mudarem; depois reenviar as imagens e atualizar assets.json
+python gerar_slides.py
+python exportar_roteiro.py
+python app/build_app.py <saida.html>
+```
+
+Links (privados):
+- Slides: https://claude.ai/artifact/VfnekXhvBPzjjBuuZg15SB
+- App de estudo: https://claude.ai/artifact/SNGxbGFMWQC9eacFgQEP5z

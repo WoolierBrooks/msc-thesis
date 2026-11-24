@@ -155,3 +155,11 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - Figura 4 (diferença pareada) aprovada como está; o orientador avisou que ela vai gerar perguntas na arguição.
 - Pendente do aluno: enviar o texto à banca (avisar o Prof. Marcelo do limite de 15 páginas da normativa); [PREENCHER] do IBERAMIA no .bib; % VERIFICAR.
 - Pedido do aluno (13/11): tiradas as marcas de texto inacabado: nota [PREENCHER] da referência do SMQ; "ainda precisam ser confirmadas" → "estão sujeitas a viés de seleção" (frase gerada); SEN "com a perturbação aplicada a cada classe separadamente"; cronograma "Consolidação dos resultados experimentais". Mantidos de propósito: título da Seção 5 ("Considerações parciais...", pedido do orientador em 11/11), a descrição da perturbação sem efeito no SEN (3.1 e Apêndice D) e as limitações da Discussão. Mudanças 104–107.
+
+## 23/11/2026 — Fase 5: apresentação da qualificação
+
+- Pasta nova `quali/apresentacao/` (ver README): figuras refeitas no estilo do IBERAMIA (`figuras.py`, com conferência dos ranks contra `resumo_*.json`), roteiro e perguntas em `conteudo.py` (números por extenso gerados das macros), deck em `project/` (`gerar_slides.py`), app de estudo (`app/build_app.py`) e `roteiro_qualificacao.md`.
+- Deck: 30 slides principais (Introdução, Fundamentação, Métodos, Resultados, Considerações e contribuições, Cronograma) + 8 de reserva; roteiro de 2.749 palavras (~25 min, dentro dos 20–30 da normativa) nas notas do apresentador. https://claude.ai/artifact/VfnekXhvBPzjjBuuZg15SB
+- App de estudo (FSRS, roteiro, 27 perguntas, números e conceitos; voz e resposta falada em pt-BR): https://claude.ai/artifact/SNGxbGFMWQC9eacFgQEP5z
+- Conferido: o exp_055/056 codifica treino e teste juntos (sem o problema de rótulos encontrado no exp_040 do IBERAMIA).
+- Pendências do aluno: data da qualificação (campo em Ajustes do app); revisar o roteiro e as respostas sugeridas (as que propõem trabalho futuro são propostas, não decisões); decidir com o orientador o que dizer sobre o SMQ diante do problema de codificação do exp_040.

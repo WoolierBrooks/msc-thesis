@@ -1,0 +1,23 @@
+{
+  "_nota": "Endereços das imagens enviadas ao deck (asset store do artifact). Reenvie e atualize se uma figura mudar.",
+  "deck": "https://claude.ai/artifact/VfnekXhvBPzjjBuuZg15SB",
+  "boxplot_ranks.png": "/_blob/ad86d69591e289451bc0be78f9775318",
+  "capa_escores.png": "/_blob/f75ae20fd18df54bbc586742d3c8e07c",
+  "cd_binario.png": "/_blob/4fa5747cd7e6198f4e5c1d033a93e6e3",
+  "cd_multiclasse.png": "/_blob/55f7a1b06a4c36bb1923e44c5d734af0",
+  "eq_acc.png": "/_blob/d95a4ea44be12e8cf452fc401fd3c351",
+  "eq_ae.png": "/_blob/7ae9b3874d9c2520b4f1158f7c332540",
+  "eq_ccpcc.png": "/_blob/f8bf411b84005bfe395a26a4294c16ea",
+  "eq_cc.png": "/_blob/7ee10fd2244afd67ffd6a89feeb57b35",
+  "eq_em.png": "/_blob/25de00fc22b058270515955a20137a59",
+  "eq_norm.png": "/_blob/63ef742d34d0bf48fcb1f29064305b01",
+  "eq_shift.png": "/_blob/a846c7a84a8370e2c8425d6147aa648d",
+  "eq_simplex.png": "/_blob/318327e2b0703d97503ab9af21f16647",
+  "features_prevalencia.png": "/_blob/e9f09690d3952b3b4bcdb5edf780238e",
+  "logo_pgeec.png": "/_blob/2f25735126f92c6429700bc2f4f16845",
+  "logo_unioeste.png": "/_blob/b24dd23fe0a075e04f156d9130c43d7a",
+  "prevalencia_pareada.png": "/_blob/a8cd7c0375a242e967162aa250c0b78f",
+  "texto_dificuldade.png": "/_blob/8f63ca758a6f8368fae552e23e746421",
+  "texto_features_desajuste.png": "/_blob/7d6d311df266b6c8ba7c02a74581240f",
+  "texto_rank_por_classes_todos.png": "/_blob/e402d25a1989eaa38e362793a37b75a1"
+}

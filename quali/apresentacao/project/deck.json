@@ -1,0 +1,97 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-24T02:22:30Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Qualificação MRQ",
+ "cover": "capa",
+ "order": [
+  "capa",
+  "roteiro",
+  "quantificacao",
+  "cc",
+  "constatacoes",
+  "lacuna",
+  "hipotese",
+  "objetivos",
+  "avaliacao",
+  "referencias",
+  "em",
+  "meta",
+  "mrq",
+  "metacaracteristicas",
+  "protocolo",
+  "analise",
+  "res-binario",
+  "res-multiclasse",
+  "res-ranks",
+  "res-prevalencia",
+  "res-ablacao",
+  "res-features",
+  "res-stacking",
+  "limitacoes",
+  "conclusao-hipotese",
+  "objetivos-status",
+  "proximos",
+  "contribuicoes",
+  "cronograma",
+  "final",
+  "a-tabela1",
+  "a-wilcoxon",
+  "a-ablacao",
+  "a-classes",
+  "a-sen",
+  "a-desajuste",
+  "a-equacoes",
+  "a-ambiente"
+ ],
+ "sections": {
+  "s0": {
+   "description": "Capa e roteiro da apresentação",
+   "start": "capa"
+  },
+  "s1": {
+   "description": "Introdução: o problema, a lacuna, a hipótese e os objetivos",
+   "start": "quantificacao"
+  },
+  "s2": {
+   "description": "Fundamentação teórica: avaliação, quantificadores de referência e meta-aprendizado",
+   "start": "avaliacao"
+  },
+  "s3": {
+   "description": "Materiais e métodos: o MRQ, as metacaracterísticas e o protocolo",
+   "start": "mrq"
+  },
+  "s4": {
+   "description": "Resultados alcançados e discussão",
+   "start": "res-binario"
+  },
+  "s5": {
+   "description": "Considerações parciais, próximos passos e contribuições esperadas",
+   "start": "conclusao-hipotese"
+  },
+  "s6": {
+   "description": "Cronograma e considerações finais",
+   "start": "cronograma"
+  },
+  "s7": {
+   "description": "Apêndice para a arguição",
+   "start": "a-tabela1"
+  }
+ },
+ "faces": {
+  "archivo-narrow": {
+   "family": "Archivo Narrow",
+   "href": "https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap"
+  }
+ },
+ "designSystems": []
+}
