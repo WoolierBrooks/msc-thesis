@@ -7,6 +7,7 @@ e `quali/cronograma.csv`; nada é digitado à mão.
 | Arquivo | O que faz |
 |---|---|
 | `figuras.py` | Refaz as figuras no estilo dos slides (Archivo Narrow, paleta do IBERAMIA) e grava `figuras/derivados.json`. Confere os ranks com o resumo da quali. |
+| `extremos.py` | Lê os resultados por batch (exp_055 e exp_056) e grava `figuras/extremos.json`: estimativas do MRQ principal e do EMQ nas prevalências extremas e fração de datasets em que o MRQ erra menos, por prevalência (respostas sobre o slide 20). |
 | `conteudo.py` | Títulos, roteiro falado (números por extenso, gerados das macros), perguntas, cartões e plano. |
 | `gerar_slides.py` | Gera `project/` (deck.json, deck.css e um HTML por slide), com o roteiro nas notas do apresentador. Segue o [guia visual](../guia-de-slides.md). |
 | `app/miniaturas.py` | Renderiza os 30 slides principais (Firefox sem janela) e grava `app/slides/<id>.webp`, mostrados ao lado de cada cartão do roteiro no app. |
@@ -18,6 +19,7 @@ Regenerar tudo:
 
 ```
 python figuras.py            # se os dados mudarem; depois reenviar as imagens e atualizar assets.json
+python extremos.py           # se os resultados mudarem
 python gerar_slides.py
 python exportar_roteiro.py
 python app/miniaturas.py     # se os slides mudarem

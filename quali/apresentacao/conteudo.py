@@ -29,6 +29,7 @@ def _ler_macros():
 MACROS = _ler_macros()
 RESUMO = {n: json.load(open(os.path.join(QUALI, "dados", f"resumo_{n}.json"))) for n in ("binario", "multiclasse")}
 DERIV = json.load(open(os.path.join(AQUI, "figuras", "derivados.json")))
+EXT = json.load(open(os.path.join(AQUI, "figuras", "extremos.json")))  # gerado por extremos.py
 
 
 def limpa(s):
@@ -367,6 +368,33 @@ APENDICE = [
 # ------------------------------------------------------------------
 # perguntas prováveis (A: muito prováveis; B: prováveis; C: difíceis)
 # ------------------------------------------------------------------
+# ------------------------------------------------------------------
+# valores das respostas sobre os slides 20 a 23 (extremos.py, macros e derivados)
+# ------------------------------------------------------------------
+_e0, _m0, _e1, _m1 = EXT["EMQ"]["0"], EXT["MRQ"]["0"], EXT["EMQ"]["1"], EXT["MRQ"]["1"]
+assert EXT["principal"] == PRINCIPAL
+assert _e0["frac_na_borda"] > 0.5 > _m0["frac_na_borda"], "a resposta diz que o EM chega a zero e o MRQ quase nunca"
+assert round(_m0["estimativa_mediana"], 2) == 0.01, "a resposta diz 'mediana perto de um centésimo'"
+EXT_EM0_PCT = round(100 * _e0["frac_na_borda"])
+_VENC = EXT["frac_datasets_principal_melhor"]
+_CENTRO = [k for k in _VENC if 0.2 <= float(k) <= 0.5]
+assert len(_CENTRO) == 7 and all(_VENC[k] < 0.5 for k in _CENTRO), "a pergunta diz que, entre 0,2 e 0,5, o EMQ erra menos na maioria"
+assert f"{round(100 * _VENC['0'])}%" == T("BinParMin") and f"{round(100 * _VENC['0.05'])}%" == T("BinParMax")
+_num = lambda x, nd=4: f"{x:.{nd}f}".replace(".", ",")
+_pct = lambda x: f"{round(100 * x)}%"
+_AE_EX = DERIV["features"]["ae_emq"]
+_rk = lambda m: float(T(m).replace(",", "."))
+assert _rk("BinAblRankMom") == max(_rk(m) for m in ("BinAblRankMom", "BinAblRankEmq", "BinAblRankSen"))
+assert _rk("BinAblRankSen") == min(_rk(m) for m in ("BinAblRankMom", "BinAblRankEmq", "BinAblRankSen"))
+assert _rk("BinAblRankEt") == max(_rk(m) for m in ("BinAblRankRf", "BinAblRankEt", "BinAblRankGbr"))
+assert _rk("BinAblRankGbr") == min(_rk(m) for m in ("BinAblRankRf", "BinAblRankEt", "BinAblRankGbr"))
+assert _rk("McAblRankMom") == max(_rk(m) for m in ("McAblRankMom", "McAblRankEmq", "McAblRankSen"))
+assert _rk("McAblRankEmq") == min(_rk(m) for m in ("McAblRankMom", "McAblRankEmq", "McAblRankSen"))
+assert _rk("McAblRankRf") == max(_rk(m) for m in ("McAblRankRf", "McAblRankEt", "McAblRankGbr"))
+assert _rk("McAblRankGbr") == min(_rk(m) for m in ("McAblRankRf", "McAblRankEt", "McAblRankGbr"))
+assert T("McAblMelhor") == "MRQ-SEN (GBR)" and PRINCIPAL == "MRQ-EM1 (GBR)"
+assert MACROS["ImpEmqTop"] == MACROS["ImpSenTop"] == "estimativa do EM"
+
 QA = [
     dict(id="grade", nivel="A",
          q="O regressor não acaba aprendendo as prevalências exatas usadas no teste?",
@@ -412,6 +440,42 @@ QA = [
          q="O que quer dizer que o erro depende das hipóteses que cada método faz sobre a distribuição dos escores?",
          a="Cada quantificador agregativo transforma os escores em prevalência de um jeito, e cada jeito supõe alguma coisa sobre esses escores. O ACC e o PACC supõem que as taxas de acerto do classificador, estimadas no treinamento por validação cruzada, continuam valendo no batch de teste. O EM supõe que os escores são probabilidades calibradas, e foi por isso que Alexandari e colegas o combinaram com uma calibração. Já o DyS e o KDEy supõem que os escores do batch são uma mistura das distribuições de cada classe vistas no treinamento, e dependem de como essas distribuições são representadas, por histogramas ou por densidades. Então, com os mesmos escores, um método pode errar pouco e outro errar muito, conforme as suposições dele valham ou não para aqueles escores.",
          nota="Slide 5, constatação (iii), e Seção 2.2 do texto. Exemplos para dar se pedirem: a correção do ACC divide por tpr − fpr (Equação 2), então um classificador fraco amplifica o erro; o EM com escores mal calibrados (Alexandari et al., 2020); histogramas que, no multiclasse, perdem a informação conjunta entre as classes, o que levou o KDEy-ML a usar densidades (Moreo et al., 2025). Se perguntarem qual é a hipótese do MRQ: que os batches de treinamento, com escores out-of-fold, se parecem com os de teste (o desajuste está no slide A6)."),
+    dict(id="sintetico", nivel="A",
+         q="Por que você abandonou a ideia do sintético?",
+         a="Não abandonamos a ideia de aprender com batches de prevalência conhecida, mudamos a fonte desses batches. No SMQ, os escores sintéticos não se pareciam com os escores reais do classificador, e as estimativas brutas saíam deslocadas, por isso o SMQ já precisava de uma calibração com dados reais rotulados. Se já usamos dados reais do treinamento para calibrar, faz sentido aprender direto com eles. No MRQ, os batches vêm do próprio conjunto de treinamento, com escores out-of-fold, então se parecem com os batches de teste, e não precisamos de um simulador. Além disso, o simulador do SMQ foi pensado para o caso binário e pode não reproduzir a estrutura dos escores com muitas classes.",
+         nota="Proposta de resposta: confira se é essa a sua motivação. Base: o próprio artigo do SMQ, que corrige a distância entre escores sintéticos e reais com uma calibração isotônica ajustada em dados reais, e o MoSS, pensado para o binário. Não cite números do SMQ enquanto a questão da codificação dos rótulos do exp_040 não estiver resolvida. Complemento: o 4MF usa os mesmos descritores do SMQ, o que permite comparar as duas ideias."),
+    dict(id="mesmos-escores", nivel="A",
+         q="Pode-se afirmar que todos os métodos compartilham os mesmos escores?",
+         a=f"Nos batches de teste, sim, com exceção do PWK. Todos usam a mesma regressão logística, com a mesma configuração e os mesmos dados de treinamento, e no multiclasse o código reaproveita literalmente o mesmo modelo ajustado. O que muda é o que cada método estima no treinamento. O ACC estima as taxas de acerto, o EMQ-BCTS ajusta uma calibração, o DyS e o KDEy estimam as distribuições das classes, e o MRQ gera os escores out-of-fold dos batches de treinamento. Tudo isso vem de validação cruzada estratificada, com até {F('KFolds', True)} partições. O PWK é a exceção, porque se baseia em vizinhos mais próximos e não usa a regressão logística.",
+         nota=f"Conferido no código do exp_055. Binário: cada método da QuaPy recebe uma regressão logística igual (max_iter=1000, mesma semente); com validação cruzada, a QuaPy usa cross_val_predict com as mesmas partições do MRQ (estratificadas, sem embaralhar) e depois reajusta o classificador em todo o treinamento. Multiclasse: um cache (CachedLR) devolve o mesmo modelo ajustado a todos os métodos; a mlquantify faz validação cruzada estratificada de {T('KFolds')} partições, sem embaralhar. O EMQ sem calibração não usa validação cruzada."),
+    dict(id="prev-zero", nivel="A",
+         q=f"No slide 20, exatamente na prevalência zero, o MRQ erra menos em só {F('BinParMin')} dos datasets. Como isso combina com o título, que diz que nos extremos ele erra menos?",
+         a=f"O título fala da faixa extrema, até dez e a partir de noventa por cento, e a vantagem vem das prevalências próximas dos extremos, como cinco e noventa e cinco por cento. Exatamente em zero, quem ganha é o EMQ, e os dados mostram por quê. Quando o batch não tem positivos, as iterações do EM empurram a estimativa para zero, e o zero é um ponto fixo do algoritmo, então o EM estima praticamente zero em {falar_texto(str(EXT_EM0_PCT))} por cento dos batches. O MRQ aprendeu com batches de prevalência sorteada entre zero e um, quase nenhum exatamente zero, e fica um pouco acima, com mediana perto de um centésimo. Já em cinco por cento isso se inverte, e o MRQ erra menos em {F('BinParMax')} dos datasets.",
+         nota=f"Dados (extremos.py, todos os batches de teste do binário). Prevalência 0: o EMQ estima menos de 0,001 em {_pct(_e0['frac_na_borda'])} dos batches (mediana {_num(_e0['estimativa_mediana'])}); o MRQ-EM1 (GBR), em {_pct(_m0['frac_na_borda'])} (mediana {_num(_m0['estimativa_mediana'])}). Prevalência 1: mediana {_num(_e1['estimativa_mediana'])} no EMQ e {_num(_m1['estimativa_mediana'])} no MRQ, e o MRQ erra menos em {_pct(_VENC['1'])} dos datasets. Nos batches de treinamento do exp_056, cada prevalência é sorteada em U(0, 1), com {T('TamLote')} exemplos."),
+    dict(id="faixa-central", nivel="A",
+         q="Entre vinte e cinquenta por cento de prevalência, o EMQ erra menos que o MRQ na maioria dos datasets. Por quê?",
+         a="Ainda não sabemos explicar, e preferimos não inventar uma razão. A figura é descritiva, sem teste por faixa, e entender em que condições o MRQ reduz ou aumenta o erro, começando pela prevalência real, é justamente um dos próximos passos. O que dá para dizer é que, somando todas as prevalências, o MRQ empata com o EMQ no binário.",
+         nota="Fração de datasets em que o MRQ-EM1 (GBR) erra menos: " + "; ".join(f"{k.replace('.', ',')}: {_pct(_VENC[k])}" for k in _CENTRO) + ". Se insistirem por uma hipótese, diga que é especulação e não a apresente como resultado."),
+    dict(id="ablacao-em", nivel="A",
+         q="Por que os conjuntos com a estimativa do EM foram melhores que o 4MF?",
+         a="Porque a estimativa do EM já resume o batch numa prevalência, e, sob mudança na probabilidade a priori, ela é consistente. Com o 4MF, o regressor precisa aprender sozinho a relação entre os momentos e a prevalência, e essa relação muda de dataset para dataset, porque depende de quanto o classificador separa as classes. Com a estimativa do EM, ele parte de um valor próximo do certo e só precisa corrigi-lo. A importância no RF confirma isso, porque a estimativa do EM foi a metacaracterística mais importante nos dois conjuntos que a contêm.",
+         nota=f"Rank médio por conjunto, binário: 4MF {T('BinAblRankMom')}, EM1 {T('BinAblRankEmq')}, SEN {T('BinAblRankSen')}; multiclasse: 4MF {T('McAblRankMom')}, EM1 {T('McAblRankEmq')}, SEN {T('McAblRankSen')}. Importância no RF: estimativa do EM {T('ImpEmqTopVal')} no EM1 e {T('ImpSenTopVal')} no SEN; no 4MF, a mais importante foi a {MACROS['ImpMomTop']} ({T('ImpMomTopVal')})."),
+    dict(id="sen-melhor", nivel="A",
+         q="Se a perturbação do SEN não funcionou, por que a MRQ-SEN com gradient boosting foi a melhor no multiclasse?",
+         a=f"Porque, na prática, o SEN tem a estimativa do EM e a variação entre as metades do batch, então a informação principal, a estimativa do EM, é a mesma do EM1. E a diferença entre a MRQ-SEN e a MRQ-EM1, as duas com gradient boosting, não é significativa, {F('McAblMelhorRank')} contra {F('McAblPrincipalRank')} de rank médio, com diferença crítica de {F('McAblCD')}. Por isso não afirmamos que o SEN seja melhor, e a configuração principal foi escolhida pela média dos dois cenários.",
+         nota=f"Ablação multiclasse: {T('McAblMelhor')} {T('McAblMelhorRank')}, {PRINCIPAL} {T('McAblPrincipalRank')} (terceira), CD = {T('McAblCD')}. No binário, a {T('BinAblMelhor')} foi a melhor ({T('BinAblMelhorRank')})."),
+    dict(id="variancia-centro", nivel="A",
+         q="Por que a variância dos escores tem máximo no meio?",
+         a="Porque os escores de um batch são uma mistura das duas classes, na proporção da prevalência. A variância de uma mistura é a média ponderada das variâncias de cada classe mais um termo que vale p vezes um menos p vezes a distância entre as médias das classes ao quadrado, e esse termo tem máximo quando p é meio. Quanto mais o classificador separa as classes, mais forte fica esse efeito. Então a variância sobe até o meio e desce depois, uma relação que um regressor baseado em árvores capta e uma correção linear não.",
+         nota="Var = p·σ1² + (1 − p)·σ0² + p(1 − p)(μ1 − μ0)², em que μ e σ² são a média e a variância dos escores de cada classe. Os dois primeiros termos são lineares em p; o último é uma parábola com máximo em p = 0,5."),
+    dict(id="haberman", nivel="A",
+         q="Por que, no haberman, as curvas dos batches de treinamento e de teste se separam?",
+         a=f"O haberman é o dataset difícil, em que o EMQ tem erro médio de {falar_texto(f'{_AE_EX['haberman']:.3f}'.replace('.', ','))}, porque o classificador quase não separa as classes. Os batches de treinamento usam escores out-of-fold, de modelos treinados com parte do treinamento, e os de teste usam o modelo treinado com tudo. Quando o classificador é fraco, esses dois conjuntos de escores tendem a ficar diferentes, e a relação que o regressor aprende no treinamento não vale do mesmo jeito no teste. É o desajuste do slide A6, que cresce junto com o erro do EMQ.",
+         nota=f"Correlação de Spearman entre o desajuste e o AE do EMQ: {T('DesajRhoEMQ')} (p < 0,001), slide A6. Que os modelos de cada partição variem mais quando o classificador é fraco é hipótese, não foi medido."),
+    dict(id="eta2", nivel="A",
+         q="O que é a fração da variância explicada pela prevalência, no slide 23?",
+         a=f"É a razão de correlação, o eta ao quadrado. Para cada metacaracterística e cada dataset, agrupamos os batches de treinamento em faixas de prevalência e medimos quanto da variância dela é explicada pelas médias dessas faixas. Um quer dizer que a metacaracterística é praticamente uma função da prevalência, e zero quer dizer que ela não muda com a prevalência. O gráfico mostra a mediana nos {F('BinBases')} datasets binários.",
+         nota=f"Faixas de 0,05; batches de treinamento da repetição 1 (scripts/features_prevalencia.py). Medianas: estimativa do EM {T('EtaMedEm')}, média {T('EtaMedMedia')}, variância {T('EtaMedVar')}, diferença entre metades {T('EtaMedSenMetades')}."),
     dict(id="lr", nivel="B",
          q="Por que a regressão logística como classificador base?",
          a="Para que as diferenças venham do método de quantificação. Todos os métodos, com exceção do PWK, usam o mesmo classificador e os mesmos escores. A regressão logística é um classificador de uso corrente e produz probabilidades, que os métodos probabilísticos e o EM usam. Avaliar outros classificadores base está nos próximos passos, na análise de sensibilidade.",
@@ -436,10 +500,10 @@ QA = [
          q=f"Por que batches de {F('TamLote')} exemplos? E se o tamanho do batch mudar?",
          a=f"{F('TamLote').capitalize()} é o tamanho dos batches de teste, e os batches de treinamento do MRQ seguem o mesmo tamanho. A literatura mostra que o tamanho do batch afeta o desempenho dos quantificadores, então a sensibilidade do MRQ ao tamanho do batch e ao número de batches de treinamento está nos próximos passos.",
          nota="Maletzke et al. (2020) mostram a importância do tamanho do batch de teste."),
-    dict(id="regressor", nivel="B",
+    dict(id="regressor", nivel="A",
          q="Por que o gradient boosting foi melhor que as florestas no multiclasse?",
-         a="O resultado da ablação mostra que, no multiclasse, a escolha do regressor pesou mais que a do conjunto de metacaracterísticas, com vantagem do gradient boosting, que é ajustado separadamente para cada classe. Ainda não temos uma explicação testada, e estudar quais regressores determinam o desempenho, incluindo outras famílias, é um dos próximos passos.",
-         nota=f"Rank médio por regressor no multiclasse: RF {T('McAblRankRf')}, ET {T('McAblRankEt')}, GBR {T('McAblRankGbr')}."),
+         a=f"Ainda não testamos, mas temos uma hipótese. Do jeito que usamos, as florestas são multissaída, ou seja, cada árvore escolhe as mesmas divisões para todas as classes ao mesmo tempo, e com até {F('McCMax', True)} classes cada divisão precisa servir a todas elas. Já o gradient boosting foi ajustado com um modelo por classe, então cada classe pode ter divisões próprias, por exemplo na sua própria estimativa do EM. Além disso, o boosting corrige os resíduos estágio por estágio, enquanto a média das folhas de uma floresta puxa as previsões para o centro. No binário, as duas saídas são complementares, então essa diferença some, e lá o regressor pesou menos, o que combina com a hipótese. Para testar, dá para comparar com florestas ajustadas uma por classe.",
+         nota=f"Rank médio por regressor no multiclasse: RF {T('McAblRankRf')}, ET {T('McAblRankEt')}, GBR {T('McAblRankGbr')}; no binário: RF {T('BinAblRankRf')}, ET {T('BinAblRankEt')}, GBR {T('BinAblRankGbr')}. No código: RF e ET multissaída do scikit-learn ({T('NArvores')} árvores, mínimo de {T('MinFolha')} exemplos por folha); GBR dentro de um MultiOutputRegressor ({T('NEstGBR')} estágios). É hipótese: não diga que foi testado, e proponha o teste ao orientador antes de prometê-lo."),
     dict(id="soma", nivel="B",
          q="Como o MRQ garante que as prevalências somem um?",
          a="A saída do regressor é cortada no intervalo de zero a um e normalizada pela soma, como na Equação 7. Se todas as saídas forem zero, usamos a distribuição uniforme. Assim, a estimativa fica sempre no simplex.",
@@ -456,6 +520,26 @@ QA = [
          q="E se a mudança não for na probabilidade a priori?",
          a="Não avaliamos esse caso. O protocolo cobre apenas a mudança na probabilidade a priori, que é a hipótese dos métodos de referência. Sob mudança de covariáveis ou de conceito, esses métodos podem falhar, e o MRQ também. Isso está declarado como limitação.",
          nota="Seção 2.1 e limitações."),
+    dict(id="conjunto-regressor", nivel="B",
+         q="O que quer dizer que a escolha do conjunto pesou mais no binário e a do regressor no multiclasse?",
+         a=f"Quer dizer que, no binário, o rank médio varia muito mais entre os conjuntos, de {F('BinAblRankMom')} no 4MF a {F('BinAblRankSen')} no SEN, do que entre os regressores, de {F('BinAblRankEt')} a {F('BinAblRankGbr')}. No multiclasse é o contrário, os conjuntos ficam entre {F('McAblRankEmq')} e {F('McAblRankMom')}, e os regressores vão de {F('McAblRankRf')} nas florestas aleatórias a {F('McAblRankGbr')} no gradient boosting.",
+         nota="Ranks calculados só entre as nove configurações; cada valor é a média de três configurações (slide 21, colunas e linhas de média do mapa)."),
+    dict(id="media-linear", nivel="B",
+         q="Por que a média dos escores e a estimativa do EM crescem em linha reta com a prevalência?",
+         a="A média dos escores de um batch é p vezes a média dos escores dos positivos mais um menos p vezes a dos negativos, então é uma reta em p, com inclinação igual à distância entre essas duas médias. Já a estimativa do EM, quando os escores são bem calibrados, fica perto da própria prevalência, então segue uma reta próxima da diagonal.",
+         nota="Média = μ0 + p(μ1 − μ0). No dataset difícil, μ1 − μ0 é pequeno, e a reta fica quase deitada."),
+    dict(id="tres-datasets", nivel="B",
+         q="Por que esses três datasets no slide 22?",
+         a=f"São exemplos de dificuldade crescente, medida pelo erro do EMQ, para mostrar as metacaracterísticas num caso fácil, num intermediário e num difícil. As frações de variância explicada do slide seguinte usam todos os {F('BinBases')} datasets binários.",
+         nota="AE do EMQ: " + "; ".join(f"{ds} {_num(v, 3)}" for ds, v in _AE_EX.items()) + "."),
+    dict(id="diferenca-metades", nivel="B",
+         q="Por que a diferença entre as metades do batch quase não depende da prevalência?",
+         a="Porque ela mede o ruído da estimativa, e não o nível da prevalência. É a diferença, em valor absoluto, entre as estimativas do EM nas duas metades do batch. Ela até cresce um pouco no meio, porque a estimativa de uma proporção é mais instável perto de meio, mas varia muito de batch para batch dentro da mesma prevalência, e por isso a prevalência explica pouco da variância dela. No regressor, a importância dela foi praticamente nula.",
+         nota=f"Eta ao quadrado mediano: {T('EtaMedSenMetades')}. Definição em metafeats.py (g_sens): média, entre as classes, de |EM(1ª metade) − EM(2ª metade)|."),
+    dict(id="importancia-impureza", nivel="B",
+         q="A importância por redução de impureza é confiável?",
+         a="Ela serve como indicação, não como prova. Essa medida pode favorecer certas variáveis e se dividir de forma estranha entre variáveis correlacionadas, como a média dos escores e a estimativa do EM. Por isso olhamos também a fração da variância explicada, que aponta na mesma direção. Uma importância por permutação seria um bom complemento, e cabe no próximo passo de estudar quais metacaracterísticas determinam o desempenho.",
+         nota="Importância do RF ajustado nos batches de treinamento da repetição 1 de cada dataset binário; mediana entre os datasets, somando os pares espelhados das duas classes (scripts/figuras_features.py)."),
     dict(id="custo", nivel="C",
          q="Qual é o custo computacional do MRQ?",
          a="Ainda não medimos de forma sistemática. O treinamento exige gerar escores out-of-fold, sortear cerca de mil batches, extrair as metacaracterísticas, o que inclui rodar o EM em cada batch, e ajustar o regressor. Na aplicação, o custo é o de uma rodada do EM mais uma predição do regressor. Medir o custo está nos próximos passos.",

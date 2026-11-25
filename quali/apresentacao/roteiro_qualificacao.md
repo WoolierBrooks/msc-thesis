@@ -214,6 +214,66 @@ Nota: Seção 2.3 do texto. Descreva o método do SMQ, mas evite citar os númer
 
 Nota: Slide 5, constatação (iii), e Seção 2.2 do texto. Exemplos para dar se pedirem: a correção do ACC divide por tpr − fpr (Equação 2), então um classificador fraco amplifica o erro; o EM com escores mal calibrados (Alexandari et al., 2020); histogramas que, no multiclasse, perdem a informação conjunta entre as classes, o que levou o KDEy-ML a usar densidades (Moreo et al., 2025). Se perguntarem qual é a hipótese do MRQ: que os batches de treinamento, com escores out-of-fold, se parecem com os de teste (o desajuste está no slide A6).
 
+**Por que você abandonou a ideia do sintético?**
+
+> Não abandonamos a ideia de aprender com batches de prevalência conhecida, mudamos a fonte desses batches. No SMQ, os escores sintéticos não se pareciam com os escores reais do classificador, e as estimativas brutas saíam deslocadas, por isso o SMQ já precisava de uma calibração com dados reais rotulados. Se já usamos dados reais do treinamento para calibrar, faz sentido aprender direto com eles. No MRQ, os batches vêm do próprio conjunto de treinamento, com escores out-of-fold, então se parecem com os batches de teste, e não precisamos de um simulador. Além disso, o simulador do SMQ foi pensado para o caso binário e pode não reproduzir a estrutura dos escores com muitas classes.
+
+Nota: Proposta de resposta: confira se é essa a sua motivação. Base: o próprio artigo do SMQ, que corrige a distância entre escores sintéticos e reais com uma calibração isotônica ajustada em dados reais, e o MoSS, pensado para o binário. Não cite números do SMQ enquanto a questão da codificação dos rótulos do exp_040 não estiver resolvida. Complemento: o 4MF usa os mesmos descritores do SMQ, o que permite comparar as duas ideias.
+
+**Pode-se afirmar que todos os métodos compartilham os mesmos escores?**
+
+> Nos batches de teste, sim, com exceção do PWK. Todos usam a mesma regressão logística, com a mesma configuração e os mesmos dados de treinamento, e no multiclasse o código reaproveita literalmente o mesmo modelo ajustado. O que muda é o que cada método estima no treinamento. O ACC estima as taxas de acerto, o EMQ-BCTS ajusta uma calibração, o DyS e o KDEy estimam as distribuições das classes, e o MRQ gera os escores out-of-fold dos batches de treinamento. Tudo isso vem de validação cruzada estratificada, com até cinco partições. O PWK é a exceção, porque se baseia em vizinhos mais próximos e não usa a regressão logística.
+
+Nota: Conferido no código do exp_055. Binário: cada método da QuaPy recebe uma regressão logística igual (max_iter=1000, mesma semente); com validação cruzada, a QuaPy usa cross_val_predict com as mesmas partições do MRQ (estratificadas, sem embaralhar) e depois reajusta o classificador em todo o treinamento. Multiclasse: um cache (CachedLR) devolve o mesmo modelo ajustado a todos os métodos; a mlquantify faz validação cruzada estratificada de 5 partições, sem embaralhar. O EMQ sem calibração não usa validação cruzada.
+
+**No slide 20, exatamente na prevalência zero, o MRQ erra menos em só dezessete por cento dos datasets. Como isso combina com o título, que diz que nos extremos ele erra menos?**
+
+> O título fala da faixa extrema, até dez e a partir de noventa por cento, e a vantagem vem das prevalências próximas dos extremos, como cinco e noventa e cinco por cento. Exatamente em zero, quem ganha é o EMQ, e os dados mostram por quê. Quando o batch não tem positivos, as iterações do EM empurram a estimativa para zero, e o zero é um ponto fixo do algoritmo, então o EM estima praticamente zero em cinquenta e sete por cento dos batches. O MRQ aprendeu com batches de prevalência sorteada entre zero e um, quase nenhum exatamente zero, e fica um pouco acima, com mediana perto de um centésimo. Já em cinco por cento isso se inverte, e o MRQ erra menos em oitenta por cento dos datasets.
+
+Nota: Dados (extremos.py, todos os batches de teste do binário). Prevalência 0: o EMQ estima menos de 0,001 em 57% dos batches (mediana 0,0004); o MRQ-EM1 (GBR), em 9% (mediana 0,0096). Prevalência 1: mediana 0,9995 no EMQ e 0,9879 no MRQ, e o MRQ erra menos em 33% dos datasets. Nos batches de treinamento do exp_056, cada prevalência é sorteada em U(0, 1), com 500 exemplos.
+
+**Entre vinte e cinquenta por cento de prevalência, o EMQ erra menos que o MRQ na maioria dos datasets. Por quê?**
+
+> Ainda não sabemos explicar, e preferimos não inventar uma razão. A figura é descritiva, sem teste por faixa, e entender em que condições o MRQ reduz ou aumenta o erro, começando pela prevalência real, é justamente um dos próximos passos. O que dá para dizer é que, somando todas as prevalências, o MRQ empata com o EMQ no binário.
+
+Nota: Fração de datasets em que o MRQ-EM1 (GBR) erra menos: 0,2: 43%; 0,25: 43%; 0,3: 40%; 0,35: 27%; 0,4: 33%; 0,45: 43%; 0,5: 47%. Se insistirem por uma hipótese, diga que é especulação e não a apresente como resultado.
+
+**Por que os conjuntos com a estimativa do EM foram melhores que o 4MF?**
+
+> Porque a estimativa do EM já resume o batch numa prevalência, e, sob mudança na probabilidade a priori, ela é consistente. Com o 4MF, o regressor precisa aprender sozinho a relação entre os momentos e a prevalência, e essa relação muda de dataset para dataset, porque depende de quanto o classificador separa as classes. Com a estimativa do EM, ele parte de um valor próximo do certo e só precisa corrigi-lo. A importância no RF confirma isso, porque a estimativa do EM foi a metacaracterística mais importante nos dois conjuntos que a contêm.
+
+Nota: Rank médio por conjunto, binário: 4MF 7,53, EM1 3,90, SEN 3,57; multiclasse: 4MF 5,48, EM1 4,49, SEN 5,03. Importância no RF: estimativa do EM 0,93 no EM1 e 1,00 no SEN; no 4MF, a mais importante foi a média dos escores (0,61).
+
+**Se a perturbação do SEN não funcionou, por que a MRQ-SEN com gradient boosting foi a melhor no multiclasse?**
+
+> Porque, na prática, o SEN tem a estimativa do EM e a variação entre as metades do batch, então a informação principal, a estimativa do EM, é a mesma do EM1. E a diferença entre a MRQ-SEN e a MRQ-EM1, as duas com gradient boosting, não é significativa, três vírgula quarenta e oito contra três vírgula sessenta e cinco de rank médio, com diferença crítica de um vírgula nove. Por isso não afirmamos que o SEN seja melhor, e a configuração principal foi escolhida pela média dos dois cenários.
+
+Nota: Ablação multiclasse: MRQ-SEN (GBR) 3,48, MRQ-EM1 (GBR) 3,65 (terceira), CD = 1,90. No binário, a MRQ-EM1 (GBR) foi a melhor (2,37).
+
+**Por que a variância dos escores tem máximo no meio?**
+
+> Porque os escores de um batch são uma mistura das duas classes, na proporção da prevalência. A variância de uma mistura é a média ponderada das variâncias de cada classe mais um termo que vale p vezes um menos p vezes a distância entre as médias das classes ao quadrado, e esse termo tem máximo quando p é meio. Quanto mais o classificador separa as classes, mais forte fica esse efeito. Então a variância sobe até o meio e desce depois, uma relação que um regressor baseado em árvores capta e uma correção linear não.
+
+Nota: Var = p·σ1² + (1 − p)·σ0² + p(1 − p)(μ1 − μ0)², em que μ e σ² são a média e a variância dos escores de cada classe. Os dois primeiros termos são lineares em p; o último é uma parábola com máximo em p = 0,5.
+
+**Por que, no haberman, as curvas dos batches de treinamento e de teste se separam?**
+
+> O haberman é o dataset difícil, em que o EMQ tem erro médio de zero vírgula cento e oitenta e quatro, porque o classificador quase não separa as classes. Os batches de treinamento usam escores out-of-fold, de modelos treinados com parte do treinamento, e os de teste usam o modelo treinado com tudo. Quando o classificador é fraco, esses dois conjuntos de escores tendem a ficar diferentes, e a relação que o regressor aprende no treinamento não vale do mesmo jeito no teste. É o desajuste do slide A6, que cresce junto com o erro do EMQ.
+
+Nota: Correlação de Spearman entre o desajuste e o AE do EMQ: 0,81 (p < 0,001), slide A6. Que os modelos de cada partição variem mais quando o classificador é fraco é hipótese, não foi medido.
+
+**O que é a fração da variância explicada pela prevalência, no slide 23?**
+
+> É a razão de correlação, o eta ao quadrado. Para cada metacaracterística e cada dataset, agrupamos os batches de treinamento em faixas de prevalência e medimos quanto da variância dela é explicada pelas médias dessas faixas. Um quer dizer que a metacaracterística é praticamente uma função da prevalência, e zero quer dizer que ela não muda com a prevalência. O gráfico mostra a mediana nos trinta datasets binários.
+
+Nota: Faixas de 0,05; batches de treinamento da repetição 1 (scripts/features_prevalencia.py). Medianas: estimativa do EM 1,00, média 0,99, variância 0,97, diferença entre metades 0,12.
+
+**Por que o gradient boosting foi melhor que as florestas no multiclasse?**
+
+> Ainda não testamos, mas temos uma hipótese. Do jeito que usamos, as florestas são multissaída, ou seja, cada árvore escolhe as mesmas divisões para todas as classes ao mesmo tempo, e com até cinquenta classes cada divisão precisa servir a todas elas. Já o gradient boosting foi ajustado com um modelo por classe, então cada classe pode ter divisões próprias, por exemplo na sua própria estimativa do EM. Além disso, o boosting corrige os resíduos estágio por estágio, enquanto a média das folhas de uma floresta puxa as previsões para o centro. No binário, as duas saídas são complementares, então essa diferença some, e lá o regressor pesou menos, o que combina com a hipótese. Para testar, dá para comparar com florestas ajustadas uma por classe.
+
+Nota: Rank médio por regressor no multiclasse: RF 6,75, ET 4,26, GBR 3,99; no binário: RF 5,12, ET 5,47, GBR 4,41. No código: RF e ET multissaída do scikit-learn (300 árvores, mínimo de 2 exemplos por folha); GBR dentro de um MultiOutputRegressor (200 estágios). É hipótese: não diga que foi testado, e proponha o teste ao orientador antes de prometê-lo.
+
 ### Prováveis
 
 **Por que a regressão logística como classificador base?**
@@ -252,12 +312,6 @@ Nota: Seção 4.5 (limitações).
 
 Nota: Maletzke et al. (2020) mostram a importância do tamanho do batch de teste.
 
-**Por que o gradient boosting foi melhor que as florestas no multiclasse?**
-
-> O resultado da ablação mostra que, no multiclasse, a escolha do regressor pesou mais que a do conjunto de metacaracterísticas, com vantagem do gradient boosting, que é ajustado separadamente para cada classe. Ainda não temos uma explicação testada, e estudar quais regressores determinam o desempenho, incluindo outras famílias, é um dos próximos passos.
-
-Nota: Rank médio por regressor no multiclasse: RF 6,75, ET 4,26, GBR 3,99.
-
 **Como o MRQ garante que as prevalências somem um?**
 
 > A saída do regressor é cortada no intervalo de zero a um e normalizada pela soma, como na Equação 7. Se todas as saídas forem zero, usamos a distribuição uniforme. Assim, a estimativa fica sempre no simplex.
@@ -281,6 +335,36 @@ Nota: Tasche (2017); Alexandari et al. (2020).
 > Não avaliamos esse caso. O protocolo cobre apenas a mudança na probabilidade a priori, que é a hipótese dos métodos de referência. Sob mudança de covariáveis ou de conceito, esses métodos podem falhar, e o MRQ também. Isso está declarado como limitação.
 
 Nota: Seção 2.1 e limitações.
+
+**O que quer dizer que a escolha do conjunto pesou mais no binário e a do regressor no multiclasse?**
+
+> Quer dizer que, no binário, o rank médio varia muito mais entre os conjuntos, de sete vírgula cinquenta e três no 4MF a três vírgula cinquenta e sete no SEN, do que entre os regressores, de cinco vírgula quarenta e sete a quatro vírgula quarenta e um. No multiclasse é o contrário, os conjuntos ficam entre quatro vírgula quarenta e nove e cinco vírgula quarenta e oito, e os regressores vão de seis vírgula setenta e cinco nas florestas aleatórias a três vírgula noventa e nove no gradient boosting.
+
+Nota: Ranks calculados só entre as nove configurações; cada valor é a média de três configurações (slide 21, colunas e linhas de média do mapa).
+
+**Por que a média dos escores e a estimativa do EM crescem em linha reta com a prevalência?**
+
+> A média dos escores de um batch é p vezes a média dos escores dos positivos mais um menos p vezes a dos negativos, então é uma reta em p, com inclinação igual à distância entre essas duas médias. Já a estimativa do EM, quando os escores são bem calibrados, fica perto da própria prevalência, então segue uma reta próxima da diagonal.
+
+Nota: Média = μ0 + p(μ1 − μ0). No dataset difícil, μ1 − μ0 é pequeno, e a reta fica quase deitada.
+
+**Por que esses três datasets no slide 22?**
+
+> São exemplos de dificuldade crescente, medida pelo erro do EMQ, para mostrar as metacaracterísticas num caso fácil, num intermediário e num difícil. As frações de variância explicada do slide seguinte usam todos os trinta datasets binários.
+
+Nota: AE do EMQ: spambase 0,012; wine-q-white 0,035; haberman 0,184.
+
+**Por que a diferença entre as metades do batch quase não depende da prevalência?**
+
+> Porque ela mede o ruído da estimativa, e não o nível da prevalência. É a diferença, em valor absoluto, entre as estimativas do EM nas duas metades do batch. Ela até cresce um pouco no meio, porque a estimativa de uma proporção é mais instável perto de meio, mas varia muito de batch para batch dentro da mesma prevalência, e por isso a prevalência explica pouco da variância dela. No regressor, a importância dela foi praticamente nula.
+
+Nota: Eta ao quadrado mediano: 0,12. Definição em metafeats.py (g_sens): média, entre as classes, de |EM(1ª metade) − EM(2ª metade)|.
+
+**A importância por redução de impureza é confiável?**
+
+> Ela serve como indicação, não como prova. Essa medida pode favorecer certas variáveis e se dividir de forma estranha entre variáveis correlacionadas, como a média dos escores e a estimativa do EM. Por isso olhamos também a fração da variância explicada, que aponta na mesma direção. Uma importância por permutação seria um bom complemento, e cabe no próximo passo de estudar quais metacaracterísticas determinam o desempenho.
+
+Nota: Importância do RF ajustado nos batches de treinamento da repetição 1 de cada dataset binário; mediana entre os datasets, somando os pares espelhados das duas classes (scripts/figuras_features.py).
 
 ### Difíceis
 

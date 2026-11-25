@@ -197,3 +197,17 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - App: na resposta falada, "score" e "scores" (pronúncia em inglês) valem como "escore" e "escores" (`NEUTRO` em `app/build_app.py`).
 - Slide 4, a pedido do aluno: a fala do exemplo do CC ficou só com os verdadeiros e os falsos positivos (sem os falsos negativos e sem "bem maior").
 - Nova pergunta A no app ("hipoteses"): o que significa o erro depender das hipóteses que cada método faz sobre a distribuição dos escores (ACC: taxas de acerto do treinamento; EM: calibração; DyS e KDEy: mistura das distribuições das classes), com base na Seção 2.2.
+
+## 25/11/2026 — Fase 5: preparação para as perguntas (slides 20 a 23)
+
+- O orientador garantiu ao aluno que vão perguntar sobre os slides 20 a 23. Foram para o app 14 perguntas novas e uma resposta reescrita (agora são 42):
+  - escores sintéticos;
+  - se todos os métodos usam os mesmos escores (conferido no código do exp_055);
+  - prevalência zero e faixa central (slide 20);
+  - ablação (slide 21);
+  - variância, média, haberman e escolha dos datasets (slide 22);
+  - eta ao quadrado, diferença entre metades e importância por impureza (slide 23);
+  - hipótese para o gradient boosting no multiclasse.
+- Novo `apresentacao/extremos.py` → `figuras/extremos.json`, a partir dos resultados por batch. Na prevalência 0, o EMQ estima menos de 0,001 em 57% dos batches, contra 9% do MRQ-EM1 (GBR). Isso explica por que o MRQ só erra menos em 17% dos datasets em p = 0 e em 80% em p = 0,05.
+- Corrigida no caminho uma suposição: a diferença entre metades do SEN é um valor absoluto (sempre positivo, maior perto de 0,5), e não algo centrado em zero.
+- Respostas que dependem de decisão do aluno estão marcadas na nota do cartão: a motivação para deixar os escores sintéticos e o teste com florestas uma por classe.
