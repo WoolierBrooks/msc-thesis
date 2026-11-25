@@ -52,6 +52,17 @@ def main():
             L.append("")
             L.append(f"Nota: {q['nota']}")
             L.append("")
+    L.append("## Banca simulada (ordem sugerida)")
+    L.append("")
+    idq = {q["id"]: q for q in K.QA}
+    n = 0
+    for bloco, ids in K.BANCA:
+        L.append(f"**{bloco}**")
+        L.append("")
+        for i in ids:
+            n += 1
+            L.append(f"{n}. {idq[i]['q']}")
+        L.append("")
     L.append("## Números para saber de cor")
     L.append("")
     for f, b in K.NUMEROS:

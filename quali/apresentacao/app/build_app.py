@@ -146,6 +146,19 @@ def montar_data():
             "Descreva o método se perguntarem, mas evite citar os números do artigo enquanto a questão da codificação dos rótulos "
             "do exp_040 não estiver resolvida com o orientador.</p>")),
     ]
+    idq = {q["id"]: q for q in K.QA}
+    banca, n = "", 0
+    for bloco, ids in K.BANCA:
+        banca += f'<p style="margin-top:8px"><b>{e(bloco)}</b></p>'
+        for i in ids:
+            n += 1
+            q = idq[i]
+            banca += (f'<details><summary style="color:var(--ink)">{n}. {e(q["q"])}</summary>'
+                      f'<div class="stack" style="gap:6px;margin:8px 0 12px 18px"><p>{e(q["a"])}</p>'
+                      f'<p class="small muted">Nota: {e(q["nota"])}</p></div></details>')
+    study.append(dict(id="m7", title=f"7. Banca simulada: {n} perguntas em ordem", html=(
+        "<p>Faça como na arguição: leia a pergunta, responda em voz alta e só depois abra a resposta. "
+        "As mesmas perguntas estão nos cartões do FSRS e na aba Perguntas.</p>" + banca)))
     plan = [dict(day=d, label="", items=[list(x) for x in its]) for d, its in K.PLANO]
     return dict(slides=slides, backup=backup, pron=PRON, phrases=K.FRASES, qa=qa, study=study, plan=plan,
                 cards=cards, readStop=K.IGNORAR, pronCats=[], keyPhrases=[])

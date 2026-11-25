@@ -268,6 +268,30 @@ Nota: Correlação de Spearman entre o desajuste e o AE do EMQ: 0,81 (p < 0,001)
 
 Nota: Faixas de 0,05; batches de treinamento da repetição 1 (scripts/features_prevalencia.py). Medianas: estimativa do EM 1,00, média 0,99, variância 0,97, diferença entre metades 0,12.
 
+**Os escores out-of-fold são obtidos como, e só o MRQ usa esse tipo de escore?**
+
+> São obtidos por validação cruzada estratificada em cinco partições. Cada exemplo do treinamento recebe o escore de um modelo treinado com as outras partições, que não o viu. E não é só o MRQ que usa. Os métodos que precisam estimar alguma coisa no treinamento também partem de predições out-of-fold, como o ACC, o PACC e o FM, para as taxas de acerto do classificador, o DyS e o KDEy, para as distribuições das classes, e o EMQ-BCTS, para a calibração. A diferença está no uso. Esses métodos tiram uma estimativa fixa dessas predições, enquanto o MRQ sorteia batches com elas e treina um regressor. O CC, o PCC e o EMQ sem calibração não precisam disso.
+
+Nota: Conferido no código. Binário (QuaPy): ACC, PACC, DyS, KDEy-ML e EMQ-BCTS com val_split = k, em que k é o menor valor entre 5 e o tamanho da menor classe no treinamento; deu 5 em todos os datasets. Multiclasse: AC, FM e KDEy-ML da mlquantify com cv = 5, estratificado e sem embaralhar, e EMQ-BCTS com val_split = 5. O MRQ usa cross_val_predict com as mesmas partições. CC, PCC e EMQ não usam validação cruzada; o PWK usa vizinhos mais próximos.
+
+**Como se lê o gráfico do slide 20?**
+
+> Cada caixa resume os trinta datasets binários numa prevalência real. O valor de cada dataset é o erro do MRQ menos o erro do EMQ, na média dos batches daquela prevalência, então abaixo de zero quer dizer que o MRQ errou menos. A linha dentro da caixa é a mediana, o losango é a média, e o número acima de cada caixa é a porcentagem de datasets em que o MRQ errou menos.
+
+Nota: Figura 4 do texto (scripts/analise.py, figura_prevalencia_pareada). O orientador avisou que essa figura vai gerar perguntas.
+
+**Por que vocês não aplicaram teste estatístico por faixa de prevalência?**
+
+> Porque a pergunta do trabalho é qual método erra menos em cada dataset, considerando todas as prevalências, e é isso que o Friedman, o Nemenyi e o Wilcoxon testam. Testar cada uma das vinte e uma prevalências separadamente exigiria corrigir para vinte e uma comparações, e o objetivo da figura é só mostrar onde está a diferença. Se a banca achar importante, dá para fazer um Wilcoxon em cada prevalência, com correção de Holm.
+
+Nota: Seção 4.1 do texto: as diferenças por prevalência são descritivas. O teste por faixa seria simples de rodar com os resultados que já existem; proponha ao orientador antes de prometer.
+
+**Se a estimativa do EM tem importância perto de um, para que servem as outras metacaracterísticas?**
+
+> A ideia é que elas ajudem o regressor a corrigir a estimativa do EM onde ela erra. E o regressor acrescenta alguma coisa, porque, no multiclasse, o MRQ teve erro significativamente menor que o do EMQ. Ainda não separamos quanto do ganho vem do regressor e quanto vem das outras metacaracterísticas, e isso é um dos próximos passos. Vale lembrar também que a importância foi medida nas florestas aleatórias, e não no gradient boosting da configuração principal.
+
+Nota: Importância no RF: estimativa do EM 0,93 no EM1 e 1,00 no SEN (scripts/features_prevalencia.py, RF ajustado nos batches de treinamento da repetição 1). Multiclasse: MRQ-EM1 (GBR) contra o EMQ, 28 vitórias e 12 derrotas, Wilcoxon-Holm p < 0,001.
+
 **Por que o gradient boosting foi melhor que as florestas no multiclasse?**
 
 > Ainda não testamos, mas temos uma hipótese. Do jeito que usamos, as florestas são multissaída, ou seja, cada árvore escolhe as mesmas divisões para todas as classes ao mesmo tempo, e com até cinquenta classes cada divisão precisa servir a todas elas. Já o gradient boosting foi ajustado com um modelo por classe, então cada classe pode ter divisões próprias, por exemplo na sua própria estimativa do EM. Além disso, o boosting corrige os resíduos estágio por estágio, enquanto a média das folhas de uma floresta puxa as previsões para o centro. No binário, as duas saídas são complementares, então essa diferença some, e lá o regressor pesou menos, o que combina com a hipótese. Para testar, dá para comparar com florestas ajustadas uma por classe.
@@ -403,6 +427,59 @@ Nota: Seção 6, Tabela 2.
 > Porque mesmo um bom classificador produz contagens enviesadas quando a proporção das classes muda, como no exemplo do slide, em que a contagem quase triplica a prevalência real. Em muitas aplicações, o que interessa é só o total, como em pesquisas de opinião, epidemiologia e ecologia, e não o rótulo de cada exemplo.
 
 Nota: Seção 1 e o exemplo do slide 4.
+
+## Banca simulada (ordem sugerida)
+
+**Abertura**
+
+1. Qual é a contribuição original do trabalho?
+2. Por que você abandonou a ideia do sintético?
+3. Onde está o meta-aprendizado? Se a estimativa do EM tem importância perto de um, o MRQ não é só uma recalibração do EM?
+
+**Método**
+
+4. Os escores out-of-fold são obtidos como, e só o MRQ usa esse tipo de escore?
+5. Pode-se afirmar que todos os métodos compartilham os mesmos escores?
+6. O regressor não acaba aprendendo as prevalências exatas usadas no teste?
+7. Como a configuração principal foi escolhida? Isso não favorece o MRQ?
+8. Por que comparar só duas das nove configurações com as referências?
+
+**Slide 20: erro por prevalência**
+
+9. Como se lê o gráfico do slide 20?
+10. No slide 20, exatamente na prevalência zero, o MRQ erra menos em só dezessete por cento dos datasets. Como isso combina com o título, que diz que nos extremos ele erra menos?
+11. Entre vinte e cinquenta por cento de prevalência, o EMQ erra menos que o MRQ na maioria dos datasets. Por quê?
+12. Por que vocês não aplicaram teste estatístico por faixa de prevalência?
+
+**Slide 21: ablação**
+
+13. Por que os conjuntos com a estimativa do EM foram melhores que o 4MF?
+14. Se a perturbação do SEN não funcionou, por que a MRQ-SEN com gradient boosting foi a melhor no multiclasse?
+15. Por que a perturbação do SEN não teve efeito?
+16. Por que o gradient boosting foi melhor que as florestas no multiclasse?
+17. O que quer dizer que a escolha do conjunto pesou mais no binário e a do regressor no multiclasse?
+
+**Slide 22: metacaracterísticas e prevalência**
+
+18. Por que a variância dos escores tem máximo no meio?
+19. Por que a média dos escores e a estimativa do EM crescem em linha reta com a prevalência?
+20. Por que, no haberman, as curvas dos batches de treinamento e de teste se separam?
+21. Por que esses três datasets no slide 22?
+
+**Slide 23: stacking**
+
+22. O que é a fração da variância explicada pela prevalência, no slide 23?
+23. Se a estimativa do EM tem importância perto de um, para que servem as outras metacaracterísticas?
+24. Por que a diferença entre as metades do batch quase não depende da prevalência?
+25. A importância por redução de impureza é confiável?
+
+**Fechamento**
+
+26. Por que o EMQ é uma referência tão difícil de superar?
+27. O que quer dizer que o erro depende das hipóteses que cada método faz sobre a distribuição dos escores?
+28. E se a mudança não for na probabilidade a priori?
+29. Por que não comparou com métodos não agregativos, como a HistNetQ?
+30. O cronograma é realista até julho de 2027?
 
 ## Números para saber de cor
 

@@ -476,6 +476,22 @@ QA = [
          q="O que é a fração da variância explicada pela prevalência, no slide 23?",
          a=f"É a razão de correlação, o eta ao quadrado. Para cada metacaracterística e cada dataset, agrupamos os batches de treinamento em faixas de prevalência e medimos quanto da variância dela é explicada pelas médias dessas faixas. Um quer dizer que a metacaracterística é praticamente uma função da prevalência, e zero quer dizer que ela não muda com a prevalência. O gráfico mostra a mediana nos {F('BinBases')} datasets binários.",
          nota=f"Faixas de 0,05; batches de treinamento da repetição 1 (scripts/features_prevalencia.py). Medianas: estimativa do EM {T('EtaMedEm')}, média {T('EtaMedMedia')}, variância {T('EtaMedVar')}, diferença entre metades {T('EtaMedSenMetades')}."),
+    dict(id="oof-quem", nivel="A",
+         q="Os escores out-of-fold são obtidos como, e só o MRQ usa esse tipo de escore?",
+         a=f"São obtidos por validação cruzada estratificada em {F('KFolds', True)} partições. Cada exemplo do treinamento recebe o escore de um modelo treinado com as outras partições, que não o viu. E não é só o MRQ que usa. Os métodos que precisam estimar alguma coisa no treinamento também partem de predições out-of-fold, como o ACC, o PACC e o FM, para as taxas de acerto do classificador, o DyS e o KDEy, para as distribuições das classes, e o EMQ-BCTS, para a calibração. A diferença está no uso. Esses métodos tiram uma estimativa fixa dessas predições, enquanto o MRQ sorteia batches com elas e treina um regressor. O CC, o PCC e o EMQ sem calibração não precisam disso.",
+         nota=f"Conferido no código. Binário (QuaPy): ACC, PACC, DyS, KDEy-ML e EMQ-BCTS com val_split = k, em que k é o menor valor entre {T('KFolds')} e o tamanho da menor classe no treinamento; deu {T('KFolds')} em todos os datasets. Multiclasse: AC, FM e KDEy-ML da mlquantify com cv = {T('KFolds')}, estratificado e sem embaralhar, e EMQ-BCTS com val_split = {T('KFolds')}. O MRQ usa cross_val_predict com as mesmas partições. CC, PCC e EMQ não usam validação cruzada; o PWK usa vizinhos mais próximos."),
+    dict(id="leitura-slide20", nivel="A",
+         q="Como se lê o gráfico do slide 20?",
+         a=f"Cada caixa resume os {F('BinBases')} datasets binários numa prevalência real. O valor de cada dataset é o erro do MRQ menos o erro do EMQ, na média dos batches daquela prevalência, então abaixo de zero quer dizer que o MRQ errou menos. A linha dentro da caixa é a mediana, o losango é a média, e o número acima de cada caixa é a porcentagem de datasets em que o MRQ errou menos.",
+         nota="Figura 4 do texto (scripts/analise.py, figura_prevalencia_pareada). O orientador avisou que essa figura vai gerar perguntas."),
+    dict(id="teste-faixa", nivel="A",
+         q="Por que vocês não aplicaram teste estatístico por faixa de prevalência?",
+         a=f"Porque a pergunta do trabalho é qual método erra menos em cada dataset, considerando todas as prevalências, e é isso que o Friedman, o Nemenyi e o Wilcoxon testam. Testar cada uma das {F('NPrevAPP', True)} prevalências separadamente exigiria corrigir para {F('NPrevAPP', True)} comparações, e o objetivo da figura é só mostrar onde está a diferença. Se a banca achar importante, dá para fazer um Wilcoxon em cada prevalência, com correção de Holm.",
+         nota="Seção 4.1 do texto: as diferenças por prevalência são descritivas. O teste por faixa seria simples de rodar com os resultados que já existem; proponha ao orientador antes de prometer."),
+    dict(id="outras-metacaracteristicas", nivel="A",
+         q="Se a estimativa do EM tem importância perto de um, para que servem as outras metacaracterísticas?",
+         a="A ideia é que elas ajudem o regressor a corrigir a estimativa do EM onde ela erra. E o regressor acrescenta alguma coisa, porque, no multiclasse, o MRQ teve erro significativamente menor que o do EMQ. Ainda não separamos quanto do ganho vem do regressor e quanto vem das outras metacaracterísticas, e isso é um dos próximos passos. Vale lembrar também que a importância foi medida nas florestas aleatórias, e não no gradient boosting da configuração principal.",
+         nota=f"Importância no RF: estimativa do EM {T('ImpEmqTopVal')} no EM1 e {T('ImpSenTopVal')} no SEN (scripts/features_prevalencia.py, RF ajustado nos batches de treinamento da repetição 1). Multiclasse: MRQ-EM1 (GBR) contra o EMQ, {T('McPrincipalVit')} vitórias e {T('McPrincipalDer')} derrotas, Wilcoxon-Holm {p_txt(WM['EMQ']['p_holm'])}."),
     dict(id="lr", nivel="B",
          q="Por que a regressão logística como classificador base?",
          a="Para que as diferenças venham do método de quantificação. Todos os métodos, com exceção do PWK, usam o mesmo classificador e os mesmos escores. A regressão logística é um classificador de uso corrente e produz probabilidades, que os métodos probabilísticos e o EM usam. Avaliar outros classificadores base está nos próximos passos, na análise de sensibilidade.",
@@ -565,6 +581,20 @@ QA = [
          a="Porque mesmo um bom classificador produz contagens enviesadas quando a proporção das classes muda, como no exemplo do slide, em que a contagem quase triplica a prevalência real. Em muitas aplicações, o que interessa é só o total, como em pesquisas de opinião, epidemiologia e ecologia, e não o rótulo de cada exemplo.",
          nota="Seção 1 e o exemplo do slide 4."),
 ]
+
+# banca simulada: as perguntas na ordem de uma arguição (todas têm cartão em QA)
+BANCA = [
+    ("Abertura", ["contribuicao", "sintetico", "meta"]),
+    ("Método", ["oof-quem", "mesmos-escores", "grade", "selecao", "duas-config"]),
+    ("Slide 20: erro por prevalência", ["leitura-slide20", "prev-zero", "faixa-central", "teste-faixa"]),
+    ("Slide 21: ablação", ["ablacao-em", "sen-melhor", "sen", "regressor", "conjunto-regressor"]),
+    ("Slide 22: metacaracterísticas e prevalência", ["variancia-centro", "media-linear", "haberman", "tres-datasets"]),
+    ("Slide 23: stacking", ["eta2", "outras-metacaracteristicas", "diferenca-metades", "importancia-impureza"]),
+    ("Fechamento", ["em-forte", "hipoteses", "shift", "naoagreg", "cronograma"]),
+]
+_ids_qa = {q["id"] for q in QA}
+_ids_banca = [i for _, ids in BANCA for i in ids]
+assert set(_ids_banca) <= _ids_qa and len(_ids_banca) == len(set(_ids_banca)), set(_ids_banca) - _ids_qa
 
 FRASES = [
     ("Obrigado pela pergunta.", "Ganha dois segundos e acalma."),
