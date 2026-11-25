@@ -179,6 +179,7 @@ function dec2w(a,b){ b=b.replace(/0+$/,""); const w=int2w(parseInt(a,10)); if(!b
 const ORD={"1º":"primeiro","2º":"segundo","3º":"terceiro","4º":"quarto","5º":"quinto","1ª":"primeira","2ª":"segunda","3ª":"terceira","4ª":"quarta","5ª":"quinta"};
 /* formas equivalentes na fala: a pronúncia em inglês (score) vale como escore; uma/um, duas/dois etc. */
 const NEUTRO={score:"escore",scores:"escores",uma:"um",duas:"dois",quatorze:"catorze",duzentas:"duzentos",trezentas:"trezentos",quatrocentas:"quatrocentos",quinhentas:"quinhentos",seiscentas:"seiscentos",setecentas:"setecentos",oitocentas:"oitocentos",novecentas:"novecentos"};
+let SEM_ACENTO=false;  /* ligado só durante a conferência de uma resposta digitada */
 function normTokens(text){
   let t=String(text).toLowerCase().replace(/[’`]/g,"'");
   t=t.replace(/(\d)\.(\d{3})(?!\d)/g,"$1$2");
@@ -192,7 +193,8 @@ function normTokens(text){
     if(solta(raw[i])&&i+1<raw.length&&solta(raw[i+1])){ let j=i,w=""; while(j<raw.length&&solta(raw[j])){w+=raw[j];j++} out.push(w); i=j-1; }
     else out.push(raw[i]);
   }
-  return out.map(x=>NEUTRO[x]||x);
+  const res=out.map(x=>NEUTRO[x]||x);
+  return SEM_ACENTO?res.map(x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"")):res;
 }
 '''
 
@@ -295,6 +297,63 @@ def aplicar(t, n_slides, n_cards):
     rep("""  const hb=$("#hintBtn"); if(hb) hb.onclick=()=>{$("#hint").hidden=false;hb.hidden=true;hintOn=true};""",
         """  const hb=$("#hintBtn"); if(hb) hb.onclick=()=>{$("#hint").hidden=false;hb.hidden=true;hintOn=true};
   const st=$("#slideThumb"); if(st) st.onclick=()=>{slideBig=!slideBig; $("#slideq").classList.toggle("big",slideBig); st.blur()};""")
+    # resposta digitada: mesma conta (speechScore) e mesmos limiares (RIGOR) da resposta falada
+    rep(""".slideq-txt{display:flex;flex-direction:column;gap:12px;min-width:0}""",
+        """.slideq-txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.typebox{width:100%;min-height:104px;font-family:var(--f-read);font-size:17px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}""")
+    rep("""  const grades='<div class="grades" id="grades" hidden>'""",
+        """  if(c.deck==="script"||c.deck==="qa") ctl+='<div class="stack" id="typeRow" style="gap:8px">'+
+      '<div id="typeOpen"><button type="button" class="btn ghost" id="typeBtn">Digitar a resposta</button></div>'+
+      '<div class="stack" id="typeArea" style="gap:8px" hidden><textarea id="typeBox" class="typebox" rows="4" aria-label="Resposta digitada" placeholder="Digite '+(c.deck==="qa"?'a resposta inteira':'o trecho inteiro')+'. Enter confere; Shift+Enter quebra a linha."></textarea>'+
+      '<div class="toolbar"><button type="button" class="btn primary" id="typeCheck">Conferir</button><button type="button" class="btn ghost" id="typeCancel">Cancelar</button></div>'+
+      '<p class="small muted">A nota sai da mesma conta da resposta falada: a porcentagem de palavras do texto que aparecem no que você digitou. Acentos, maiúsculas e pontuação não contam.</p></div></div>';
+  const grades='<div class="grades" id="grades" hidden>'""")
+    rep("""  const st=$("#slideThumb"); if(st) st.onclick=()=>{slideBig=!slideBig; $("#slideq").classList.toggle("big",slideBig); st.blur()};""",
+        """  const st=$("#slideThumb"); if(st) st.onclick=()=>{slideBig=!slideBig; $("#slideq").classList.toggle("big",slideBig); st.blur()};
+  const mostra=(id,on)=>{const x=$(id); if(x) x.hidden=!on};
+  const tb=$("#typeBtn"); if(tb) tb.onclick=()=>{ if(sess&&sess.id==="card"){ sess.aborted=true; micStop() }
+    mostra("#typeOpen",false); mostra("#typeArea",true); mostra("#sayRow",false); mostra("#showRow",false); $("#typeBox").focus() };
+  const tx=$("#typeCancel"); if(tx) tx.onclick=()=>{ mostra("#typeArea",false); mostra("#typeOpen",true); mostra("#sayRow",true); mostra("#showRow",true) };
+  const tc=$("#typeCheck"); if(tc) tc.onclick=()=>typedResult(current,$("#typeBox").value);
+  const bx=$("#typeBox"); if(bx) bx.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); typedResult(current,bx.value) } });""")
+    rep("""function renderSayResult(){""",
+        """function typedResult(cur,text){
+  if(!cur||current!==cur||shown) return;
+  text=String(text||"").trim();
+  if(!text){ const bx=$("#typeBox"); if(bx){ bx.placeholder="Digite a resposta antes de conferir."; bx.focus() } return }
+  const c=cur.c; let r;
+  SEM_ACENTO=true; try{ r=speechScore(c.back,text) } finally { SEM_ACENTO=false }
+  const th=(RIGOR[state.settings.rigor]||RIGOR.normal)[c.deck==="qa"?"qa":"script"];
+  const pct=Math.round(r.score*100);
+  let g=pct>=th[0]?3:pct>=th[1]?2:1;
+  const capped=hintOn&&g>2; if(capped) g=2;
+  const u=applyGrade(c,g);
+  cur.say={phase:"done",r,pct,g,auto:g,capped,u,heard:text,typed:true};
+  shown=true;
+  if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+  renderSayResult();
+}
+function renderSayResult(){""")
+    rep("""'</b> · '+sy.pct+'% das palavras entendidas · nota '""",
+        """'</b> · '+sy.pct+(sy.typed?'% das palavras certas':'% das palavras entendidas')+' · nota '""")
+    rep("""    '<p class="small muted">Vermelho ondulado = você falou, mas não foi entendido (pronúncia). Riscado = não foi dito (memória). Nomes e siglas não contam na nota.</p>'+""",
+        """    (sy.typed?'<p class="small muted">Vermelho ondulado = palavra trocada ou escrita de outro jeito. Riscado = palavra que faltou (memória). Nomes e siglas não contam na nota.</p>':'<p class="small muted">Vermelho ondulado = você falou, mas não foi entendido (pronúncia). Riscado = não foi dito (memória). Nomes e siglas não contam na nota.</p>')+""")
+    rep("""'<details class="small"><summary>O que o reconhecedor ouviu</summary>""",
+        """'<details class="small"><summary>'+(sy.typed?'O que você digitou':'O que o reconhecedor ouviu')+'</summary>""")
+    rep("""'<div class="toolbar small"><span class="muted">O reconhecedor errou? Corrija a nota:</span>'""",
+        """'<div class="toolbar small"><span class="muted">'+(sy.typed?'Quer corrigir a nota?':'O reconhecedor errou? Corrija a nota:')+'</span>'""")
+    rep("""  b.hidden=false; bindBackSpeak(c);
+  const sr=$("#sayRow"); if(sr) sr.hidden=true;""",
+        """  b.hidden=false; bindBackSpeak(c);
+  const sr=$("#sayRow"); if(sr) sr.hidden=true;
+  const tr=$("#typeRow"); if(tr) tr.hidden=true; const shw=$("#showRow"); if(shw) shw.hidden=true;""")
+    rep("""  const sy=$("#sayRow"); if(sy) sy.hidden=true;
+  $("#grades").hidden=false;""",
+        """  const sy=$("#sayRow"); if(sy) sy.hidden=true;
+  const tr=$("#typeRow"); if(tr) tr.hidden=true;
+  $("#grades").hidden=false;""")
+    rep("""(ou Falar) e diga o texto inteiro: a nota vem do que o reconhecedor entendeu.""",
+        """(ou Falar) e diga o texto inteiro: a nota vem do que o reconhecedor entendeu. Se preferir, use Digitar a resposta: a nota sai da mesma conta, com o que você escreveu.""")
     assert "sotaque" not in t.replace("/* sotaque */", ""), "restou referência à aba Sotaque"
     assert "IBERAMIA" not in t
     return t
