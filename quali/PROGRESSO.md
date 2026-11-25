@@ -194,3 +194,4 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - Textos em cinza maiores: legendas 28 px, notas 30 px, rodapés 26 px, subtítulos dos diagramas e meses do cronograma 28 px (caixas do diagrama do MRQ com 184 px de altura). `guia-de-slides.md` atualizado.
 - Slide 12: tabela com a coluna do MLQ (Maletzke et al., 2020), como descrito na Seção 2.3 do texto, e uma frase sobre ele na fala.
 - Miniaturas e app refeitos; deck e app republicados.
+- App: na resposta falada, "score" e "scores" (pronúncia em inglês) valem como "escore" e "escores" (`NEUTRO` em `app/build_app.py`).

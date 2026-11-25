@@ -164,7 +164,8 @@ function int2w(n){
 }
 function dec2w(a,b){ b=b.replace(/0+$/,""); const w=int2w(parseInt(a,10)); if(!b) return w; if(b[0]==="0") return w+" vírgula "+b.split("").map(d=>UN[+d]).join(" "); return w+" vírgula "+int2w(parseInt(b,10)) }
 const ORD={"1º":"primeiro","2º":"segundo","3º":"terceiro","4º":"quarto","5º":"quinto","1ª":"primeira","2ª":"segunda","3ª":"terceira","4ª":"quarta","5ª":"quinta"};
-const NEUTRO={uma:"um",duas:"dois",quatorze:"catorze",duzentas:"duzentos",trezentas:"trezentos",quatrocentas:"quatrocentos",quinhentas:"quinhentos",seiscentas:"seiscentos",setecentas:"setecentos",oitocentas:"oitocentos",novecentas:"novecentos"};
+/* formas equivalentes na fala: a pronúncia em inglês (score) vale como escore; uma/um, duas/dois etc. */
+const NEUTRO={score:"escore",scores:"escores",uma:"um",duas:"dois",quatorze:"catorze",duzentas:"duzentos",trezentas:"trezentos",quatrocentas:"quatrocentos",quinhentas:"quinhentos",seiscentas:"seiscentos",setecentas:"setecentos",oitocentas:"oitocentos",novecentas:"novecentos"};
 function normTokens(text){
   let t=String(text).toLowerCase().replace(/[’`]/g,"'");
   t=t.replace(/(\d)\.(\d{3})(?!\d)/g,"$1$2");
