@@ -195,3 +195,4 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - Slide 12: tabela com a coluna do MLQ (Maletzke et al., 2020), como descrito na Seção 2.3 do texto, e uma frase sobre ele na fala.
 - Miniaturas e app refeitos; deck e app republicados.
 - App: na resposta falada, "score" e "scores" (pronúncia em inglês) valem como "escore" e "escores" (`NEUTRO` em `app/build_app.py`).
+- Slide 4, a pedido do aluno: a fala do exemplo do CC ficou só com os verdadeiros e os falsos positivos (sem os falsos negativos e sem "bem maior").

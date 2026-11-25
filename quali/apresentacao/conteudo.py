@@ -164,8 +164,6 @@ SECOES = {
 VB, VM = DERIV["ranks"]["binario"], DERIV["ranks"]["multiclasse"]
 
 # valores derivados usados no roteiro (todos dos arquivos gerados)
-FN = POS - VP  # falsos negativos do exemplo do CC
-assert FN >= 0
 PAR_MIN_FALA = falar_texto(str(round(100 * float(T("BinParMinP").replace(",", ".")))))
 assert T("BinParMinP") == "0", "o roteiro diz 'na prevalência zero'"
 PAR_MAX_FALA = falar_texto(str(round(100 * float(T("BinParMaxP").replace(",", ".")))))
@@ -193,7 +191,7 @@ SLIDES = [
     dict(id="cc", sec="intro", titulo="Classificar e contar erra quando a proporção das classes muda", seg=60, fala=[
         "O caminho mais simples é classificar cada exemplo e contar os rótulos, o que chamamos de classificar e contar, ou CC. Só que ele falha quando a proporção das classes muda.",
         f"Vamos a um exemplo. Imagine um classificador com {falar_texto(str(round(100 * CCX['tpr'])))} por cento de sensibilidade e {falar_texto(str(round(100 * (1 - CCX['fpr']))))} por cento de especificidade, ou seja, um bom classificador. Ele recebe {falar_texto(str(N_EX))} exemplos, e só {falar_texto(str(POS))} são positivos, então a prevalência real é de {falar_texto(str(round(100 * CCX['p'])))} por cento.",
-        f"Se classificarmos cada exemplo e contarmos os positivos, vamos ter {falar_texto(str(VP))} verdadeiros positivos e {falar_texto(str(FN))} falsos negativos, mas também {falar_texto(str(FP))} falsos positivos, que vêm da classe negativa, bem maior. Com isso, a contagem dá {falar_texto(str(ROT_POS))} exemplos, ou {falar_texto(str(PCT_CC))} por cento, quase o triplo do valor real.",
+        f"Se classificarmos cada exemplo e contarmos os positivos, vamos ter {falar_texto(str(VP))} verdadeiros positivos, mas também {falar_texto(str(FP))} falsos positivos, que vêm da classe negativa. Com isso, a contagem dá {falar_texto(str(ROT_POS))} exemplos, ou {falar_texto(str(PCT_CC))} por cento, quase o triplo do valor real.",
         "O classificador é o mesmo. Apenas as proporções das classes mudaram. Isso é chamado de mudança na probabilidade a priori, e é por isso que contar as previsões não é suficiente.",
     ]),
     dict(id="constatacoes", sec="intro", titulo="Três constatações apontam para as características do batch", seg=55, fala=[

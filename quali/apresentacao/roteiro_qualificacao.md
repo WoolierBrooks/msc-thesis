@@ -1,6 +1,6 @@
 # Roteiro da qualificação: MRQ
 
-30 slides principais, 3033 palavras, cerca de 27 min 15 s em ritmo calmo (cerca de 120 palavras por minuto). A normativa pede de 20 a 30 minutos. Os números vêm das macros geradas pelos scripts da quali.
+30 slides principais, 3027 palavras, cerca de 27 min 12 s em ritmo calmo (cerca de 120 palavras por minuto). A normativa pede de 20 a 30 minutos. Os números vêm das macros geradas pelos scripts da quali.
 
 ## Roteiro, slide a slide
 
@@ -16,9 +16,9 @@ A apresentação segue as seções do projeto, como pede a normativa da qualific
 
 A quantificação é a tarefa de aprendizado supervisionado que estima a prevalência, ou seja, a frequência relativa de cada classe, num conjunto de exemplos não rotulados, que chamamos de batch. Na classificação, o que interessa é o rótulo de cada exemplo. Já na quantificação, interessa a distribuição das classes no batch, e por isso a saída é um vetor de prevalências que soma um. A literatura traz vários exemplos, como a proporção de mensagens positivas sobre um produto numa rede social, a composição da fauna marinha a partir de imagens e o número de mosquitos transmissores de doenças capturados numa armadilha.
 
-### 4. Classificar e contar erra quando a proporção das classes muda  ·  82 s
+### 4. Classificar e contar erra quando a proporção das classes muda  ·  79 s
 
-O caminho mais simples é classificar cada exemplo e contar os rótulos, o que chamamos de classificar e contar, ou CC. Só que ele falha quando a proporção das classes muda. Vamos a um exemplo. Imagine um classificador com noventa por cento de sensibilidade e noventa por cento de especificidade, ou seja, um bom classificador. Ele recebe mil exemplos, e só cinquenta são positivos, então a prevalência real é de cinco por cento. Se classificarmos cada exemplo e contarmos os positivos, vamos ter quarenta e cinco verdadeiros positivos e cinco falsos negativos, mas também noventa e cinco falsos positivos, que vêm da classe negativa, bem maior. Com isso, a contagem dá cento e quarenta exemplos, ou catorze por cento, quase o triplo do valor real. O classificador é o mesmo. Apenas as proporções das classes mudaram. Isso é chamado de mudança na probabilidade a priori, e é por isso que contar as previsões não é suficiente.
+O caminho mais simples é classificar cada exemplo e contar os rótulos, o que chamamos de classificar e contar, ou CC. Só que ele falha quando a proporção das classes muda. Vamos a um exemplo. Imagine um classificador com noventa por cento de sensibilidade e noventa por cento de especificidade, ou seja, um bom classificador. Ele recebe mil exemplos, e só cinquenta são positivos, então a prevalência real é de cinco por cento. Se classificarmos cada exemplo e contarmos os positivos, vamos ter quarenta e cinco verdadeiros positivos, mas também noventa e cinco falsos positivos, que vêm da classe negativa. Com isso, a contagem dá cento e quarenta exemplos, ou catorze por cento, quase o triplo do valor real. O classificador é o mesmo. Apenas as proporções das classes mudaram. Isso é chamado de mudança na probabilidade a priori, e é por isso que contar as previsões não é suficiente.
 
 ### 5. Três constatações apontam para as características do batch  ·  64 s
 
