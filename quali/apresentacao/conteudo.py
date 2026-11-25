@@ -199,7 +199,7 @@ SLIDES = [
     dict(id="constatacoes", sec="intro", titulo="Três constatações apontam para as características do batch", seg=55, fala=[
         "Para corrigir esse viés, existem métodos que ajustam a contagem pelas taxas de acerto do classificador, métodos de máxima verossimilhança, como o EM, e métodos que comparam distribuições de escores.",
         "Mesmo assim, a literatura traz três constatações. A primeira é que o desempenho de um quantificador muda com o tamanho e a composição dos batches de teste.",
-        "A segunda é que nenhum quantificador supera os demais em todos os datasets. E a terceira é que o erro depende da distribuição dos escores do classificador e das hipóteses que cada método faz sobre ela.",
+        "A segunda é que nenhum quantificador supera os demais em todos os datasets. E a terceira é que, nos quantificadores agregativos, aqueles que partem das predições de um classificador, o erro depende da distribuição dos escores e das hipóteses que cada método faz sobre ela.",
         "Juntas, elas indicam que, além da prevalência, as características de cada batch influenciam o resultado da quantificação.",
     ]),
     dict(id="lacuna", sec="intro", titulo="Os trabalhos no nível do batch deixam uma lacuna", seg=60, fala=[
@@ -224,7 +224,7 @@ SLIDES = [
         "Para medir o erro de cada estimativa, usamos o erro absoluto, que é a média das diferenças absolutas entre as prevalências estimadas e as reais. Ele é definido mesmo quando alguma prevalência é zero e está entre as medidas mais adequadas na análise axiomática de Sebastiani.",
     ]),
     dict(id="referencias", sec="fund", titulo="Os quantificadores de referência partem de um classificador", seg=55, fala=[
-        "Todos os quantificadores de referência partem dos escores de um classificador. O CC conta as classes preditas, e o PCC calcula a média dos escores.",
+        "Todos os quantificadores de referência são agregativos, ou seja, partem dos escores de um classificador. O CC conta as classes preditas, e o PCC calcula a média dos escores.",
         "O ACC e o PACC corrigem essas contagens pelas taxas de acerto do classificador, que são estimadas por validação cruzada.",
         "O EMQ estima a prevalência por máxima verossimilhança com o algoritmo EM, e o EMQ-BCTS acrescenta uma calibração com correção de viés. Já o DyS e o KDEy-ML procuram a mistura das distribuições de escores das classes que mais se parece com a do batch.",
         "Por fim, entram o FM, que esteve entre os melhores na comparação de Schumacher e colegas, e o PWK, que se baseia em vizinhos mais próximos.",
@@ -236,7 +236,7 @@ SLIDES = [
     ]),
     dict(id="meta", sec="fund", titulo="No meta-aprendizado, cada metaexemplo descreve uma tarefa", seg=50, fala=[
         "No meta-aprendizado, um metamodelo aprende com a experiência acumulada ao aplicar algoritmos a várias tarefas. Cada metaexemplo descreve uma tarefa por metacaracterísticas e recebe um meta-alvo.",
-        "No esquema clássico, o metaexemplo é um dataset, e o meta-alvo é o algoritmo recomendado. No MRQ, o metaexemplo é um batch, as metacaracterísticas descrevem a distribuição dos escores, e o meta-alvo é o vetor de prevalências.",
+        "No esquema clássico, o metaexemplo é um dataset, e o meta-alvo é o algoritmo recomendado. O MLQ, de Maletzke e colegas, já trabalha no nível do batch, mas descreve cada batch pelo tamanho, por estatísticas dos atributos e pela distância do DyS, e o meta-alvo continua sendo um quantificador recomendado. No MRQ, o metaexemplo também é um batch, só que as metacaracterísticas descrevem a distribuição dos escores, e o meta-alvo é o próprio vetor de prevalências.",
         "Há também o stacking, em que as predições de modelos de nível zero, feitas em exemplos que eles não viram no treinamento, passam a ser a entrada de um modelo de nível um. Nas configurações com a estimativa do EM, o MRQ faz algo parecido, porque usa a saída de um quantificador como entrada do regressor, junto com as outras metacaracterísticas.",
     ]),
     dict(id="mrq", sec="met", titulo="O MRQ aprende com batches do próprio treinamento", seg=70, fala=[

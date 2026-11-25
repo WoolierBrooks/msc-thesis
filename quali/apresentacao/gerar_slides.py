@@ -143,14 +143,14 @@ h2.titulo { position: absolute; left: 128px; top: 44px; width: 1480px; font-size
   line-height: 1.12; letter-spacing: -0.3px; color: var(--branco); }
 p.pag { position: absolute; left: 1632px; top: 62px; width: 160px; text-align: right; font-size: 24px;
   color: var(--branco); }
-p.fonte { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; line-height: 1.25;
+p.fonte { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 26px; line-height: 1.25;
   color: var(--apagado); }
 h3 { font-size: 38px; font-weight: 600; line-height: 1.15; color: var(--tinta); }
 .lead { font-size: 40px; line-height: 1.25; color: var(--tinta); }
 .corpo { font-size: 34px; line-height: 1.38; color: var(--texto); }
 .tinta { color: var(--tinta); }
-.leg { font-size: 24px; line-height: 1.3; color: var(--apagado); }
-.leg2 { font-size: 28px; line-height: 1.3; color: var(--apagado); }
+.leg { font-size: 28px; line-height: 1.3; color: var(--apagado); }
+.leg2 { font-size: 30px; line-height: 1.3; color: var(--apagado); }
 .vinho { color: var(--vinho); }
 .verde { color: var(--verde); }
 .azul { color: var(--azul); }
@@ -200,7 +200,7 @@ th { font-weight: 600; color: var(--tinta); }
 .caixa.cr { border: 2px solid var(--ocre); }
 .caixa.az { border: 2px solid var(--azul-borda); }
 .cx-t { font-size: 30px; font-weight: 600; line-height: 1.15; color: var(--tinta); }
-.cx-s { font-size: 26px; line-height: 1.2; color: var(--apagado); }
+.cx-s { font-size: 28px; line-height: 1.2; color: var(--apagado); }
 .painel { position: absolute; box-sizing: border-box; }
 .painel.cr { background: var(--creme); border: 2px solid var(--ocre); }
 .painel.az { background: var(--azul-claro); border: 2px solid var(--azul-borda); }
@@ -218,7 +218,7 @@ x-connector { color: var(--tinta); border-width: 3px; }
 .mp-val { font-size: 32px; font-weight: 600; text-align: center; }
 .mp-med { font-size: 30px; color: var(--apagado); text-align: center; }
 .gantt { display: grid; grid-template-columns: 520px repeat(9, 1fr); row-gap: 30px; align-items: center; }
-.g-mes { font-size: 26px; font-weight: 600; color: var(--apagado); text-align: center; }
+.g-mes { font-size: 28px; font-weight: 600; color: var(--apagado); text-align: center; }
 .g-rot { font-size: 30px; line-height: 1.2; color: var(--tinta); }
 .g-barra { height: 44px; background: var(--vinho); border-radius: 4px; }
 .seq-val { font-size: 60px; font-weight: 700; line-height: 1.05; color: var(--tinta); }
@@ -328,7 +328,7 @@ def s_cc(s):
 def s_constatacoes(s):
     cs = ["O desempenho de um quantificador muda com o tamanho e a composição dos batches de teste.",
           "Nenhum quantificador supera os demais em todos os datasets.",
-          "O erro depende da distribuição dos escores do classificador e das hipóteses de cada método sobre ela."]
+          "Nos quantificadores agregativos, o erro depende da distribuição dos escores do classificador e das hipóteses de cada método sobre ela."]
     cit = ["Maletzke et al. (2020)", "Schumacher et al. (2025); González et al. (2024)", "Alexandari et al. (2020); Moreo et al. (2025)"]
     c = cabecalho(s["id"], s["titulo"], "intro")
     c += P("Há métodos que corrigem a contagem, que estimam a prevalência por máxima verossimilhança e que comparam distribuições de escores. Mesmo assim, a literatura mostra três coisas:") + "\n"
@@ -480,22 +480,22 @@ def s_em(s):
 
 
 def s_meta(s):
-    linhas = [("Metaexemplo", "um dataset", "um batch"),
-              ("Metacaracterísticas", "medidas do dataset: simples, estatísticas, de teoria da informação ou de landmarking", "medidas da distribuição dos escores do batch e a estimativa do EM"),
-              ("Meta-alvo", "o algoritmo recomendado", "o vetor de prevalências do batch"),
-              ("Metamodelo", "um classificador", "um regressor multissaída")]
+    linhas = [("Metaexemplo", "um dataset", "um batch de uma parte do treinamento reservada para validação", "um batch amostrado do conjunto de treinamento"),
+              ("Metacaracterísticas", "medidas do dataset: simples, estatísticas, de teoria da informação ou de landmarking", "tamanho, estatísticas dos atributos e distância do DyS", "medidas da distribuição dos escores do batch e a estimativa do EM"),
+              ("Meta-alvo", "o algoritmo recomendado", "o quantificador mais adequado ao batch", "o vetor de prevalências do batch"),
+              ("Metamodelo", "um classificador", "um classificador", "um regressor multissaída")]
     c = cabecalho(s["id"], s["titulo"], "fund")
     c += P("Um metamodelo aprende com a experiência acumulada na aplicação de algoritmos a várias tarefas (Brazdil et al., 2022).") + "\n"
-    c += tabela(("Elemento", "Esquema clássico (Gomes et al., 2024)", "MRQ"), linhas, (22, 42, 36), cls="tab p32", cor_col={2: VINHO}) + "\n"
+    c += tabela(("Elemento", "Esquema clássico (Gomes et al., 2024)", "MLQ (Maletzke et al., 2020)", "MRQ"), linhas, (17, 27, 27, 29), cls="tab p28", cor_col={3: VINHO}) + "\n"
     c += P("Stacking (Wolpert, 1992): as predições de modelos de nível 0, feitas em exemplos que eles não viram, são a entrada de um modelo de nível 1. "
            "Com a estimativa do EM entre as metacaracterísticas, o MRQ usa a saída de um quantificador como entrada do regressor, como no stacking.") + "\n"
-    c += fonte("Brazdil et al. (2022); Rivolli et al. (2022); Gomes et al. (2024); Wolpert (1992).")
+    c += fonte("Brazdil et al. (2022); Rivolli et al. (2022); Gomes et al. (2024); Maletzke et al. (2020); Wolpert (1992).")
     return secao(s["id"], c + notas(s))
 
 
 def s_mrq(s):
     L = [24, 356, 688, 1020, 1352]
-    W, H = 288, 172
+    W, H = 288, 184
     TOP, BOT = 70, 368
     caixa = lambda x, y, t, sub, cl: (f'<div class="caixa {cl}" style="left:{x}px; top:{y}px; width:{W}px; height:{H}px">'
                                       f'<p class="cx-t">{e(t)}</p><p class="cx-s">{e(sub)}</p></div>')

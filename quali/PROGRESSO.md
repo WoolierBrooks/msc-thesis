@@ -187,3 +187,10 @@ Fundamentação expandida e introdução reorganizada; 70 mudanças registradas 
 - App: instruções por slide atualizadas para o layout novo; tirados textos herdados do app do IBERAMIA ("Plano até quinta", "reserva 14 a 18", "prova em 4 dias").
 - Deck e app republicados nos mesmos links. Depois, a pedido do aluno, a abertura passou de "Olá a todos" para "Boa tarde a todos" (a qualificação será à tarde).
 - App: cada cartão do roteiro mostra a miniatura do slide ao lado da pergunta (toque amplia). As miniaturas saem de `app/miniaturas.py` e são publicadas junto com o app em `slides/<id>.webp`.
+
+## 25/11/2026 — Fase 5: ajustes pedidos pelo aluno nos slides
+
+- Slide 5: constatação (iii) agora diz "Nos quantificadores agregativos, o erro depende...", no slide e na fala; a fala explica de passagem que agregativos partem das predições de um classificador, e a do slide 10 diz que todas as referências são agregativas. O texto da quali (introdução) continua com "o erro dos quantificadores", sem "agregativos".
+- Textos em cinza maiores: legendas 28 px, notas 30 px, rodapés 26 px, subtítulos dos diagramas e meses do cronograma 28 px (caixas do diagrama do MRQ com 184 px de altura). `guia-de-slides.md` atualizado.
+- Slide 12: tabela com a coluna do MLQ (Maletzke et al., 2020), como descrito na Seção 2.3 do texto, e uma frase sobre ele na fala.
+- Miniaturas e app refeitos; deck e app republicados.

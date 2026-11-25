@@ -1,6 +1,6 @@
 # Roteiro da qualificação: MRQ
 
-30 slides principais, 2981 palavras, cerca de 26 min 48 s em ritmo calmo (cerca de 120 palavras por minuto). A normativa pede de 20 a 30 minutos. Os números vêm das macros geradas pelos scripts da quali.
+30 slides principais, 3033 palavras, cerca de 27 min 15 s em ritmo calmo (cerca de 120 palavras por minuto). A normativa pede de 20 a 30 minutos. Os números vêm das macros geradas pelos scripts da quali.
 
 ## Roteiro, slide a slide
 
@@ -20,9 +20,9 @@ A quantificação é a tarefa de aprendizado supervisionado que estima a preval�
 
 O caminho mais simples é classificar cada exemplo e contar os rótulos, o que chamamos de classificar e contar, ou CC. Só que ele falha quando a proporção das classes muda. Vamos a um exemplo. Imagine um classificador com noventa por cento de sensibilidade e noventa por cento de especificidade, ou seja, um bom classificador. Ele recebe mil exemplos, e só cinquenta são positivos, então a prevalência real é de cinco por cento. Se classificarmos cada exemplo e contarmos os positivos, vamos ter quarenta e cinco verdadeiros positivos e cinco falsos negativos, mas também noventa e cinco falsos positivos, que vêm da classe negativa, bem maior. Com isso, a contagem dá cento e quarenta exemplos, ou catorze por cento, quase o triplo do valor real. O classificador é o mesmo. Apenas as proporções das classes mudaram. Isso é chamado de mudança na probabilidade a priori, e é por isso que contar as previsões não é suficiente.
 
-### 5. Três constatações apontam para as características do batch  ·  59 s
+### 5. Três constatações apontam para as características do batch  ·  64 s
 
-Para corrigir esse viés, existem métodos que ajustam a contagem pelas taxas de acerto do classificador, métodos de máxima verossimilhança, como o EM, e métodos que comparam distribuições de escores. Mesmo assim, a literatura traz três constatações. A primeira é que o desempenho de um quantificador muda com o tamanho e a composição dos batches de teste. A segunda é que nenhum quantificador supera os demais em todos os datasets. E a terceira é que o erro depende da distribuição dos escores do classificador e das hipóteses que cada método faz sobre ela. Juntas, elas indicam que, além da prevalência, as características de cada batch influenciam o resultado da quantificação.
+Para corrigir esse viés, existem métodos que ajustam a contagem pelas taxas de acerto do classificador, métodos de máxima verossimilhança, como o EM, e métodos que comparam distribuições de escores. Mesmo assim, a literatura traz três constatações. A primeira é que o desempenho de um quantificador muda com o tamanho e a composição dos batches de teste. A segunda é que nenhum quantificador supera os demais em todos os datasets. E a terceira é que, nos quantificadores agregativos, aqueles que partem das predições de um classificador, o erro depende da distribuição dos escores e das hipóteses que cada método faz sobre ela. Juntas, elas indicam que, além da prevalência, as características de cada batch influenciam o resultado da quantificação.
 
 ### 6. Os trabalhos no nível do batch deixam uma lacuna  ·  69 s
 
@@ -40,17 +40,17 @@ Para testar essa hipótese, o objetivo geral é propor e avaliar o MRQ, um quant
 
 Agora, a fundamentação. Para avaliar um quantificador, precisamos testá-lo em muitos batches com prevalências diferentes. No binário, usamos o protocolo de prevalência artificial, o APP, que fixa a prevalência da classe positiva em cada ponto de uma grade de zero a um, em passos de cinco centésimos. No multiclasse, uma grade no simplex teria pontos demais, e por isso usamos o protocolo de prevalência uniforme, o UPP, que sorteia os vetores de prevalência uniformemente no simplex. No triângulo, cada ponto é um batch, e quanto mais perto de um vértice, maior a prevalência daquela classe. Para medir o erro de cada estimativa, usamos o erro absoluto, que é a média das diferenças absolutas entre as prevalências estimadas e as reais. Ele é definido mesmo quando alguma prevalência é zero e está entre as medidas mais adequadas na análise axiomática de Sebastiani.
 
-### 10. Os quantificadores de referência partem de um classificador  ·  62 s
+### 10. Os quantificadores de referência partem de um classificador  ·  64 s
 
-Todos os quantificadores de referência partem dos escores de um classificador. O CC conta as classes preditas, e o PCC calcula a média dos escores. O ACC e o PACC corrigem essas contagens pelas taxas de acerto do classificador, que são estimadas por validação cruzada. O EMQ estima a prevalência por máxima verossimilhança com o algoritmo EM, e o EMQ-BCTS acrescenta uma calibração com correção de viés. Já o DyS e o KDEy-ML procuram a mistura das distribuições de escores das classes que mais se parece com a do batch. Por fim, entram o FM, que esteve entre os melhores na comparação de Schumacher e colegas, e o PWK, que se baseia em vizinhos mais próximos.
+Todos os quantificadores de referência são agregativos, ou seja, partem dos escores de um classificador. O CC conta as classes preditas, e o PCC calcula a média dos escores. O ACC e o PACC corrigem essas contagens pelas taxas de acerto do classificador, que são estimadas por validação cruzada. O EMQ estima a prevalência por máxima verossimilhança com o algoritmo EM, e o EMQ-BCTS acrescenta uma calibração com correção de viés. Já o DyS e o KDEy-ML procuram a mistura das distribuições de escores das classes que mais se parece com a do batch. Por fim, entram o FM, que esteve entre os melhores na comparação de Schumacher e colegas, e o PWK, que se baseia em vizinhos mais próximos.
 
 ### 11. O EMQ reajusta os escores à prevalência estimada  ·  45 s
 
 O EM merece destaque, porque a estimativa dele vai ser uma das metacaracterísticas do MRQ. Ele parte das prevalências de treinamento, reajusta os escores de cada exemplo à prevalência estimada e recalcula a prevalência como a média desses escores, e repete isso até convergir. Sob mudança na probabilidade a priori, ele é consistente no sentido de Fisher. Mas ele supõe escores calibrados, e por isso Alexandari e colegas o combinaram com uma calibração com correção de viés, que aqui chamamos de EMQ-BCTS.
 
-### 12. No meta-aprendizado, cada metaexemplo descreve uma tarefa  ·  66 s
+### 12. No meta-aprendizado, cada metaexemplo descreve uma tarefa  ·  86 s
 
-No meta-aprendizado, um metamodelo aprende com a experiência acumulada ao aplicar algoritmos a várias tarefas. Cada metaexemplo descreve uma tarefa por metacaracterísticas e recebe um meta-alvo. No esquema clássico, o metaexemplo é um dataset, e o meta-alvo é o algoritmo recomendado. No MRQ, o metaexemplo é um batch, as metacaracterísticas descrevem a distribuição dos escores, e o meta-alvo é o vetor de prevalências. Há também o stacking, em que as predições de modelos de nível zero, feitas em exemplos que eles não viram no treinamento, passam a ser a entrada de um modelo de nível um. Nas configurações com a estimativa do EM, o MRQ faz algo parecido, porque usa a saída de um quantificador como entrada do regressor, junto com as outras metacaracterísticas.
+No meta-aprendizado, um metamodelo aprende com a experiência acumulada ao aplicar algoritmos a várias tarefas. Cada metaexemplo descreve uma tarefa por metacaracterísticas e recebe um meta-alvo. No esquema clássico, o metaexemplo é um dataset, e o meta-alvo é o algoritmo recomendado. O MLQ, de Maletzke e colegas, já trabalha no nível do batch, mas descreve cada batch pelo tamanho, por estatísticas dos atributos e pela distância do DyS, e o meta-alvo continua sendo um quantificador recomendado. No MRQ, o metaexemplo também é um batch, só que as metacaracterísticas descrevem a distribuição dos escores, e o meta-alvo é o próprio vetor de prevalências. Há também o stacking, em que as predições de modelos de nível zero, feitas em exemplos que eles não viram no treinamento, passam a ser a entrada de um modelo de nível um. Nas configurações com a estimativa do EM, o MRQ faz algo parecido, porque usa a saída de um quantificador como entrada do regressor, junto com as outras metacaracterísticas.
 
 ### 13. O MRQ aprende com batches do próprio treinamento  ·  60 s
 

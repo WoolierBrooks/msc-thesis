@@ -24,8 +24,8 @@ Regras para os decks da quali, da defesa e de artigos. Complementa o [guia-de-es
   - título: 54 px;
   - frase de destaque: 40 px;
   - texto e listas: 34 px;
-  - tabelas: 30 a 34 px (24 px só no apêndice);
-  - legendas e fontes: 24 a 28 px.
+  - tabelas: 28 a 34 px (24 px só no apêndice);
+  - legendas, notas e fontes em cinza: 26 a 30 px (com 24 px, o aluno achou pequeno).
 - A legenda curta vai logo abaixo da figura. A citação ou a fonte vai numa linha cinza no rodapé.
 - O roteiro completo vai nas notas do apresentador. No slide ficam frases curtas.
 
