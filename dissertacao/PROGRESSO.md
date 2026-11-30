@@ -51,6 +51,10 @@ Pasta: `experiments/exp_057 (metafeatures_binario)/`. Código: `grupos.py` (meta
   MLPE) e foi para a parte nova `naoagreg`, só em n = 500 e no fim da fila. Decisão minha,
   reversível: o HDx só serve à comparação com os não agregativos (B11), que o aluno pôs como
   etapa seguinte. Os arquivos já gravados foram reaproveitados pelo resume.
+- Conferência depois da correção (`conferencia_rep1.txt`, 29 datasets; o semeion voltou para a
+  fila): `ctrl056|GBR` = MRQ-EM1 (GBR) do exp_056 até 3e-8 (precisão do float32); referências =
+  exp_055 até 3e-8; batches de teste idênticos. O `em|GBR` (só a classe positiva, um regressor)
+  muda o AE médio por dataset em no máximo 8e-4.
 - Estimativa de tempo (piloto, máquina cheia): principal cerca de 3 h; tamanho cerca de 4 h;
   nlotes cerca de 3 h; naoagreg (HDx) cerca de 2 h. Total perto de 12 h, até a manhã de 01/12.
 - Para analisar: `python agregar.py && python analisar.py && python analisar_sensibilidade.py`
