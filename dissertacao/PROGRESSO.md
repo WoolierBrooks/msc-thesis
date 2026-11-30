@@ -61,6 +61,12 @@ Pasta: `experiments/exp_057 (metafeatures_binario)/`. Código: `grupos.py` (meta
   na pasta do experimento (relatórios em `relatorio_principal.md` e
   `relatorio_sensibilidade.md`).
 
+- 17h36, decisão do aluno: rodar só com batches de 500 exemplos e 1008 batches de treinamento.
+  Partes tamanho e nlotes canceladas (arquivos do piloto movidos para `piloto_descartado/`);
+  ficam a principal e a naoagreg (HDx em n = 500). Relançado com
+  `--partes principal naoagreg`: 1625 tarefas, término previsto perto das 21h (principal) e
+  depois o HDx.
+
 ## Texto: esqueleto provisório e capítulo-amostra (30/11/2026)
 
 - `dissertacao/main.tex` (classe report), `formatacao.tex` (a da quali com capítulos),

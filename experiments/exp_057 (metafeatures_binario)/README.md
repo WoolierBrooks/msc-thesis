@@ -53,10 +53,16 @@ tamanho gravados antes da mudança (n = 50, 100 e 250 de alguns datasets) ainda 
 Na parte nlotes, os B batches de treinamento são os B primeiros do mesmo gerador, e os 1008
 primeiros coincidem com os da parte principal.
 
+## Escopo final (30/11/2026, 17h36, pedido do aluno)
+
+Só batches de 500 exemplos e 1008 batches de treinamento: rodam as partes principal e naoagreg
+(HDx, também em n = 500). As partes tamanho e nlotes foram canceladas; o que o piloto gravou
+delas está em `piloto_descartado/` e não entra na análise. O código delas continua em `rodar.py`.
+
 ## Como rodar
 
 ```bash
-setsid nohup python -u rodar.py --partes principal tamanho nlotes naoagreg --workers 32 >> run.log 2>&1 < /dev/null &
+setsid nohup python -u rodar.py --partes principal naoagreg --workers 32 >> run.log 2>&1 < /dev/null &
 python conferir_piloto.py      # reprodução do exp_056 e do exp_055 na repetição 1
 python agregar.py && python analisar.py   # agg/ e relatorio_principal.md
 python analisar_sensibilidade.py          # relatorio_sensibilidade.md (tamanho e nlotes)
