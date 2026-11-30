@@ -21,9 +21,11 @@ Partes
              regressores (LIN, RF, ET, GBR), mais o controle "ctrl056|GBR",
              réplica exata do MRQ-EM1 (GBR) do exp_056.
   tamanho    n em {50, 100, 250, 1000}: grupos.CONJUNTOS_TAMANHO x 4
-             regressores e as referências (8 agregativas do exp_055 e 3 não
-             agregativas: HDx, DMx, MLPE). Em n = 500 só as não agregativas
+             regressores e as referências (8 agregativas do exp_055 e 2 não
+             agregativas: DMx, MLPE). Em n = 500 só as não agregativas
              (as agregativas estão no exp_055 e o MRQ na parte principal).
+  naoagreg   n = 500: HDx (QuaPy), referência não agregativa cara (cerca de 6 s por
+             batch no semeion), última na fila; DMx e MLPE estão na parte tamanho.
   nlotes     n = 500, B em {100, 250, 500, 2000, 4000}: grupos.CONJUNTOS_NLOTES
              x 4 regressores. Os B primeiros batches de treinamento são os
              mesmos para todo B (o gerador é sequencial), e os 1008 primeiros
@@ -68,7 +70,8 @@ OFFSET = 1_000_000
 N_PRINCIPAL = 500
 TAMANHOS = (50, 100, 250, 1000)
 NLOTES = (100, 250, 500, 2000, 4000)
-NAOAGREG = ("HDx", "DMx", "MLPE")
+NAOAGREG = ("DMx", "MLPE")       # na parte tamanho (baratos)
+NAOAGREG_CAROS = ("HDx",)         # parte naoagreg, só em n = 500 (6 s por batch no semeion)
 RESULTADOS = os.path.join(HERE, "resultados")
 
 
@@ -344,9 +347,23 @@ def tarefa_nlotes(ds, rep):
 
 # ------------------------------------------------------------------
 
+def tarefa_naoagreg(ds, rep):
+    t0 = time.perf_counter()
+    D = preparar(ds, rep)
+    te_idx, p_real = lotes_teste(D, N_PRINCIPAL)
+    tr = {}
+    nomes, preds = quantificar_refs(NAOAGREG_CAROS, D, {N_PRINCIPAL: te_idx}, tr, "naoagreg")
+    meta = {"dataset": ds, "rep": rep + 1, "n": N_PRINCIPAL, "B": 0,
+            "n_treino": int(len(D["ytr"])), "n_teste": int(len(D["yte"])),
+            "n_atributos": int(D["Xtr"].shape[1])}
+    salvar(arquivo("naoagreg", ds, rep), p_real, nomes[N_PRINCIPAL], preds[N_PRINCIPAL],
+           {"comum": D["comum"], "refs": tr, "total": time.perf_counter() - t0}, meta)
+    return time.perf_counter() - t0
+
+
 def feito(parte, ds, rep):
-    if parte == "principal":
-        return os.path.exists(arquivo("principal", ds, rep))
+    if parte in ("principal", "naoagreg"):
+        return os.path.exists(arquivo(parte, ds, rep))
     if parte == "tamanho":
         return all(os.path.exists(arquivo("tamanho", ds, rep, n=n)) for n in TAMANHOS + (N_PRINCIPAL,))
     return all(os.path.exists(arquivo("nlotes", ds, rep, B=b)) for b in NLOTES)
@@ -357,14 +374,15 @@ def rodar(parte, ds, rep, checar055):
     G._LAYOUT_PYM.clear()
     fun = {"principal": lambda: tarefa_principal(ds, rep, checar055),
            "tamanho": lambda: tarefa_tamanho(ds, rep),
-           "nlotes": lambda: tarefa_nlotes(ds, rep)}[parte]
+           "nlotes": lambda: tarefa_nlotes(ds, rep),
+           "naoagreg": lambda: tarefa_naoagreg(ds, rep)}[parte]
     return fun()
 
 
 def main():
     import binario as B
     ap = argparse.ArgumentParser()
-    ap.add_argument("--partes", nargs="+", default=["principal"], choices=["principal", "tamanho", "nlotes"])
+    ap.add_argument("--partes", nargs="+", default=["principal"], choices=["principal", "tamanho", "nlotes", "naoagreg"])
     ap.add_argument("--datasets", nargs="*", default=None)
     ap.add_argument("--reps", type=int, default=30)
     ap.add_argument("--rep-inicial", type=int, default=1)

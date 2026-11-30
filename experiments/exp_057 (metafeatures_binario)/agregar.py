@@ -63,5 +63,5 @@ def agregar(parte):
 
 
 if __name__ == "__main__":
-    for parte in (sys.argv[1:] or ["principal", "tamanho", "nlotes"]):
+    for parte in (sys.argv[1:] or ["principal", "tamanho", "nlotes", "naoagreg"]):
         agregar(parte)

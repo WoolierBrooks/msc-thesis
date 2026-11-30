@@ -1,0 +1,122 @@
+% Capítulo 2 — AMOSTRA de estilo (30/11/2026), para o aluno avaliar o tom antes do resto.
+% A estrutura de capítulos ainda depende da aprovação do aluno (ESTRUTURA_PROPOSTA.md).
+% Números do exemplo: tabelas/exemplo_cc.tex, gerado por scripts/exemplo_cc.py.
+\chapter{Classificação e quantificação}
+\label{cap:classquant}
+
+O que muda quando o interesse deixa de ser o rótulo de cada exemplo e passa a ser a proporção das classes em um conjunto de exemplos? Este capítulo responde a essa pergunta em quatro passos. A Seção~\ref{sec:classificacao} define a classificação e as medidas do comportamento de um classificador. A Seção~\ref{sec:quantificacao} define a quantificação e compara as duas tarefas. A Seção~\ref{sec:contar} mostra, com dados dos experimentos, por que contar as predições de um classificador não basta. As Seções~\ref{sec:mudanca} e~\ref{sec:avaliacao} tratam das mudanças de distribuição e da avaliação de quantificadores.
+
+\section{Classificação}
+\label{sec:classificacao}
+
+Na classificação supervisionada, cada exemplo é descrito por um vetor de atributos $\mathbf{x}$ e pertence a uma classe $y$ de um conjunto finito $\mathcal{Y}=\{1,\dots,c\}$. O conjunto de treinamento $D=\{(\mathbf{x}_i,y_i)\}_{i=1}^{m}$ reúne $m$ exemplos com a classe conhecida. A partir dele, um algoritmo de aprendizado produz um classificador $h$, uma função que atribui uma classe a cada exemplo novo \cite{esuli2023}.
+
+Muitos classificadores devolvem mais que a classe. Para cada classe $j$, eles devolvem um escore $s_j(\mathbf{x})$ que estima a probabilidade a posteriori $P(y=j\mid\mathbf{x})$, isto é, a probabilidade de o exemplo pertencer à classe $j$ dado o que se observa dele. A classe predita é a de maior escore. Com duas classes, a negativa (0) e a positiva (1), basta o escore da positiva, $s(\mathbf{x})=s_1(\mathbf{x})$, e o exemplo é classificado como positivo quando $s(\mathbf{x})>0{,}5$. A regressão logística (LR, do inglês \textit{logistic regression}), classificador base deste trabalho, devolve escores desse tipo.
+
+Os escores são calibrados quando coincidem com as frequências observadas: entre os exemplos com escore próximo de 0,8, cerca de 80\% são da classe positiva \cite{guo2017}. Calibração e acerto são propriedades diferentes. \citeasnoun{guo2017} mostraram que redes neurais profundas acertam muito e, ainda assim, têm escores mal calibrados.
+
+Em um conjunto rotulado, o comportamento de um classificador binário se resume em quatro contagens: positivos classificados como positivos (verdadeiros positivos), positivos classificados como negativos (falsos negativos), negativos classificados como positivos (falsos positivos) e negativos classificados como negativos (verdadeiros negativos). Duas taxas derivadas dessas contagens são centrais na quantificação \cite{forman2008}. A taxa de verdadeiros positivos ($\mathit{tpr}$, do inglês \textit{true positive rate}) é a fração dos positivos classificados como positivos. A taxa de falsos positivos ($\mathit{fpr}$, do inglês \textit{false positive rate}) é a fração dos negativos classificados como positivos.
+
+Essas taxas precisam ser estimadas em exemplos que o classificador não viu no treinamento. A forma usual é a validação cruzada \cite{forman2008}. O conjunto de treinamento é dividido em $k$ partes, e cada parte recebe escores de um classificador treinado com as outras $k-1$. Esses escores são chamados de escores fora da partição (OOF, do inglês \textit{out-of-fold}). Eles servem de aproximação para os escores que o classificador dará a exemplos novos.
+
+Na classificação, o erro se mede exemplo a exemplo. A acurácia, por exemplo, é a fração de exemplos com a classe predita igual à verdadeira.
+
+\section{Quantificação}
+\label{sec:quantificacao}
+
+Em muitas aplicações, interessa menos o rótulo de cada exemplo e mais a proporção das classes em um grupo. Estimar a fração de mensagens positivas sobre um produto em uma rede social, a composição da fauna marinha a partir de imagens e o número de mosquitos transmissores de doenças capturados por uma armadilha são exemplos \cite{maletzke2020}. A quantificação é a tarefa de aprendizado supervisionado que estima essas proporções \cite{gonzalez2017,esuli2023}.
+
+O grupo de exemplos cuja composição se quer estimar é chamado aqui de \batch. Um \batch é um conjunto $S=\{\mathbf{x}_1,\dots,\mathbf{x}_n\}$ de $n$ exemplos sem rótulo. Sua prevalência é o vetor $\mathbf{p}(S)=(p_1,\dots,p_c)$, em que $p_j$ é a fração dos exemplos de $S$ que pertencem à classe $j$. Um quantificador associa a cada \batch uma estimativa dessa prevalência \cite{esuli2023}:
+\begin{equation}
+q: S \mapsto \hat{\mathbf{p}}(S) \in \Delta^{c-1}=\Big\{\mathbf{p}\in[0,1]^{c} : \textstyle\sum_{j=1}^{c} p_j = 1\Big\},
+\label{eq:quantificador}
+\end{equation}
+em que $\Delta^{c-1}$ é o simplex de probabilidades, o conjunto dos vetores de $c$ proporções que somam 1. No caso binário, basta a prevalência da classe positiva, $p=p_1$.
+
+A Tabela~\ref{tab:classquant} compara as duas tarefas. A diferença central está na unidade. O classificador responde por um exemplo; o quantificador responde por um conjunto. Isso muda o que cada um recebe, o que devolve e como o seu erro é medido.
+
+\begin{table}[htbp]
+\centering
+\caption{Classificação e quantificação comparadas.}
+\label{tab:classquant}
+\small
+\begin{tabular}{p{0.25\textwidth}p{0.32\textwidth}p{0.33\textwidth}}
+\toprule
+ & Classificação & Quantificação \\
+\midrule
+Recebe, na aplicação & um exemplo $\mathbf{x}$ & um \batch $S$ de $n$ exemplos \\
+Devolve & uma classe, ou um escore por classe & um vetor de prevalências em $\Delta^{c-1}$ \\
+Unidade de avaliação & o exemplo & o \batch \\
+Medida de erro típica & acurácia, taxa de erro & erro absoluto entre prevalências (Seção~\ref{sec:avaliacao}) \\
+Sob mudança na probabilidade a priori & as taxas por classe ($\mathit{tpr}$ e $\mathit{fpr}$) se mantêm & a contagem das predições fica enviesada (Seção~\ref{sec:contar}) \\
+\bottomrule
+\end{tabular}
+\fonte{elaboração própria (\Ano).}
+\end{table}
+
+Quantificar e classificar estão ligados, mas um bom classificador não garante um bom quantificador. Com um classificador perfeito, contar as predições daria a prevalência exata. Com um classificador real, os erros de cada exemplo se acumulam na contagem, e o peso desses erros muda com a prevalência do \batch \cite{forman2008}. A próxima seção mostra esse efeito com dados.
+
+\section{Por que contar não basta}
+\label{sec:contar}
+
+O quantificador mais simples classifica cada exemplo do \batch e conta as predições de cada classe. É o CC (classificar e contar, do inglês \textit{Classify and Count}) \cite{forman2008}. No caso binário, suponha que o classificador reconheça os positivos com taxa $\mathit{tpr}$ e confunda negativos com positivos com taxa $\mathit{fpr}$. Em um \batch com prevalência $p$, a fração de exemplos classificados como positivos é, em média,
+\begin{equation}
+\mathbb{E}\big[\hat{p}^{\,\mathrm{CC}}\big] = p\,\mathit{tpr} + (1-p)\,\mathit{fpr}.
+\label{eq:vies_cc}
+\end{equation}
+A estimativa só acerta, em média, quando $\mathit{tpr}=1$ e $\mathit{fpr}=0$, ou em um único valor de $p$. Abaixo desse valor, o CC superestima a prevalência; acima dele, subestima. Falsos positivos e falsos negativos só se compensam nesse ponto.
+
+O \dataset \ExDataset, um dos \datasets binários usados nos experimentos, mostra o tamanho do efeito. Ele reúne massas encontradas em mamografias, e a classe positiva é a das massas malignas. Na primeira repetição do protocolo experimental, a LR treinada com \ExNTreino{} exemplos tem, segundo os escores OOF, $\mathit{tpr}=\ExTpr$ e $\mathit{fpr}=\ExFpr$. Ela reconhece \ExTprPct\% dos positivos e classifica como positivos \ExFprPct\% dos negativos. A Figura~\ref{fig:escores}a mostra esses escores. Os negativos se concentram perto de 0 e os positivos perto de 1, mas parte dos positivos recebe escores baixos e parte dos negativos, escores intermediários.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/escores_batches.pdf}
+\fonte{elaboração própria (\Ano), com o \dataset \ExDataset{} na primeira repetição.}
+\caption{Escores da classe positiva dados pela LR: (a) escores OOF dos exemplos de treinamento, separados pela classe verdadeira; (b) escores de dois \batches de teste com \ExTamLote{} exemplos, um com prevalência \ExPBaixa{} e outro com \ExPAlta. A linha tracejada é o limiar de decisão 0,5.}
+\label{fig:escores}
+\end{figure}
+
+Pela Equação~\ref{eq:vies_cc}, em \batches de \ExTamLote{} exemplos com prevalência \ExPRealBaixa, o CC deveria contar, em média, \ExCCEspBaixa{} de positivos. Nos \ExNLotesBaixa{} \batches de teste com essa prevalência, contou \ExCCObsBaixa. Com prevalência \ExPRealAlta, a previsão é \ExCCEspAlta, e a média observada foi \ExCCObsAlta. O CC errou nos dois sentidos: superestimou a prevalência baixa e subestimou a alta.
+
+A previsão não coincide com a observação porque as taxas do classificador no teste não são as estimadas no treinamento. Medidas nos exemplos de teste, elas são $\mathit{tpr}=\ExTprTeste$ e $\mathit{fpr}=\ExFprTeste$. Com elas, a Equação~\ref{eq:vies_cc} dá \ExCCEspTesteBaixa{} e \ExCCEspTesteAlta, quase o que se observou. A equação descreve bem o viés; o que falha é a estimativa das taxas.
+
+Inverter a Equação~\ref{eq:vies_cc} é a ideia do ACC (classificar e contar ajustado, do inglês \textit{Adjusted Classify and Count}) \cite{forman2005,forman2008}:
+\begin{equation}
+\hat{p}^{\,\mathrm{ACC}} = \frac{\hat{p}^{\,\mathrm{CC}} - \mathit{fpr}}{\mathit{tpr} - \mathit{fpr}},
+\label{eq:acc_cap2}
+\end{equation}
+com $\mathit{tpr}$ e $\mathit{fpr}$ estimadas pelos escores OOF. Nos mesmos \batches, o ACC estimou \ExACCObsBaixa{} e \ExACCObsAlta. Ficou mais perto das prevalências reais que o CC, mas não sobre elas, porque as taxas que ele inverte são as do treinamento.
+
+O PCC (classificar e contar probabilístico, do inglês \textit{Probabilistic Classify and Count}) troca a contagem pela média dos escores \cite{bella2010}. Nos mesmos \batches, ele estimou \ExPCCObsBaixa{} e \ExPCCObsAlta. Os dois valores ficam entre a prevalência real e a do treinamento, \ExPrevTreino. A média dos escores também é puxada para a composição em que o classificador aprendeu, porque os escores estimam as probabilidades a posteriori sob a prevalência do treinamento \cite{saerens2002}.
+
+A Figura~\ref{fig:escores}b mostra o que um quantificador tem à disposição: os escores de dois \batches de teste. O \batch de prevalência \ExPBaixa{} tem a forma dos negativos, com uma cauda de positivos; o de prevalência \ExPAlta, o contrário. Sob a hipótese descrita na próxima seção, a distribuição dos escores de um \batch é uma mistura das distribuições de cada classe, com pesos iguais à prevalência \cite{gonzalezcastro2013,maletzke2019}. Contar acima de um limiar usa só uma parte dessa informação. Os quantificadores descritos no próximo capítulo exploram a mistura de outras formas.
+
+\section{Mudanças de distribuição}
+\label{sec:mudanca}
+
+A quantificação só é necessária porque a composição das classes muda entre o treinamento e a aplicação. Se o \batch tivesse sempre a prevalência do treinamento, bastaria devolvê-la. Essa situação é um caso de um fenômeno mais geral, a mudança de distribuição (\textit{dataset shift}), em que a distribuição conjunta $P(\mathbf{x},y)$ difere entre treinamento e teste \cite{morenotorres2012}.
+
+O tipo de mudança depende do fator da distribuição que se altera \cite{morenotorres2012,gonzalez2024}. Na mudança na probabilidade a priori (\textit{prior probability shift}), muda a distribuição das classes e se mantém a dos atributos dentro de cada classe:
+\begin{equation}
+P_{\mathrm{te}}(y) \neq P_{\mathrm{tr}}(y), \qquad P_{\mathrm{te}}(\mathbf{x}\mid y) = P_{\mathrm{tr}}(\mathbf{x}\mid y).
+\label{eq:priorshift}
+\end{equation}
+Os \batches da Seção~\ref{sec:contar} foram construídos assim: os exemplos de cada classe são sorteados da partição de teste, e só a proporção entre as classes muda. Por isso as taxas $\mathit{tpr}$ e $\mathit{fpr}$ não dependem da prevalência do \batch, e o viés do CC depende só de $p$. Na mudança de covariáveis (\textit{covariate shift}), muda a distribuição dos atributos e se mantém $P(y\mid\mathbf{x})$. Na mudança de conceito (\textit{concept shift}), muda a própria relação entre atributos e classes.
+
+Este trabalho considera a mudança na probabilidade a priori, que é a hipótese dos métodos descritos no próximo capítulo. Sob ela, o ACC e o algoritmo EM (do inglês \textit{Expectation-Maximization}), apresentado adiante, são estimadores consistentes no sentido de Fisher \cite{tasche2017}: se as taxas e as probabilidades fossem conhecidas exatamente, eles devolveriam a prevalência verdadeira. Métodos que funcionam bem sob essa hipótese podem falhar sob as outras \cite{gonzalez2024}.
+
+\section{Como avaliar um quantificador}
+\label{sec:avaliacao}
+
+Um classificador se avalia em um conjunto de teste. Um quantificador precisa ser avaliado em muitos \batches, com prevalências diferentes, porque um único \batch daria uma única estimativa. No protocolo de prevalência artificial (APP, do inglês \textit{artificial prevalence protocol}), os \batches são extraídos do conjunto de teste com a prevalência da classe positiva fixada em cada ponto de uma grade, como $0;\,0{,}05;\,\dots;\,1$ \cite{gonzalez2024}. Os \batches da Figura~\ref{fig:escores}b foram extraídos assim. No multiclasse, uma grade regular no simplex teria pontos demais, e o APP foi estendido com o sorteio dos vetores de prevalência \cite{gonzalez2024}. O protocolo de prevalência uniforme (UPP, do inglês \textit{uniform prevalence protocol}) os sorteia uniformemente no simplex \cite{mlquantify}.
+
+O erro de cada estimativa pode ser medido de várias formas \cite{sebastiani2020}. Com $\mathbf{p}$ a prevalência real e $\hat{\mathbf{p}}$ a estimada, três medidas comuns são o erro absoluto (AE, do inglês \textit{absolute error}), o erro absoluto relativo (RAE, do inglês \textit{relative absolute error}) e a divergência de Kullback-Leibler (KLD):
+\begin{equation}
+\mathrm{AE} = \frac{1}{c}\sum_{j=1}^{c}\big|\hat{p}_j - p_j\big|, \qquad
+\mathrm{RAE} = \frac{1}{c}\sum_{j=1}^{c}\frac{\big|\hat{p}_j - p_j\big|}{p_j}, \qquad
+\mathrm{KLD} = \sum_{j=1}^{c} p_j \log\frac{p_j}{\hat{p}_j}.
+\label{eq:ae}
+\end{equation}
+O RAE dá mais peso aos erros nas classes raras e não é definido quando alguma prevalência real é nula. A KLD não é definida quando uma prevalência estimada é nula e a real não. Na análise axiomática de \citeasnoun{sebastiani2020}, o AE e o RAE se destacam como as medidas mais adequadas, e o AE aparece como a mais usada na literatura. Este trabalho adota o AE, que também é definido nos \batches com prevalência 0 ou 1 do APP. No binário, o AE de um \batch é simplesmente $|\hat{p}-p|$.
+
+Volta-se, assim, à pergunta do início do capítulo. O que muda é a unidade: o quantificador responde por um \batch, e os erros do classificador se acumulam na contagem com um peso que depende da prevalência. Corrigir esse viés exige olhar para o \batch inteiro. Cada quantificador faz isso a partir de uma entrada diferente: as predições, os escores, a distribuição dos escores ou os próprios atributos. O próximo capítulo descreve essas entradas.

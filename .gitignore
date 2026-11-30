@@ -68,3 +68,8 @@ quali/*.bbl
 quali/*.blg
 quali/*.out
 quali/bibtex.out
+dissertacao/*.aux
+dissertacao/*.bbl
+dissertacao/*.blg
+dissertacao/*.out
+dissertacao/*.toc

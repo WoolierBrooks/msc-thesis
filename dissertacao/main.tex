@@ -1,0 +1,21 @@
+% main.tex — Dissertação de Mestrado (PGEEC/UNIOESTE). ESQUELETO PROVISÓRIO.
+% O preâmbulo (classe, capa, elementos pré-textuais) será trocado pelo modelo oficial de
+% dissertação do PGEEC. Os capítulos (capitulos/*.tex) não dependem dele.
+% Compilar com pdfLaTeX + BibTeX. Números, tabelas e figuras saem de scripts/ (ver Makefile).
+\documentclass[12pt,a4paper,oneside]{report}
+
+\input{formatacao}
+\usepackage{xcolor}
+\input{dados_capa}
+\input{tabelas/exemplo_cc}        % exemplo do viés do CC (scripts/exemplo_cc.py)
+
+\begin{document}
+
+\capa
+
+\setcounter{chapter}{1}           % amostra: este é o Capítulo 2 da estrutura proposta
+\input{capitulos/02_classificacao_quantificacao}
+
+\referencias
+
+\end{document}

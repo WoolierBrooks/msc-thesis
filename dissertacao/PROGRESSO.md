@@ -44,6 +44,34 @@ Pasta: `experiments/exp_057 (metafeatures_binario)/`. Código: `grupos.py` (meta
 - Leitura preliminar da repetição 1 (29 datasets, sem valor estatístico) em
   `relatorio_principal.md`: os conjuntos de atributos (`xmed`, `x4m`, `xmfe`) erram cerca de duas
   vezes mais que o MRQ-EM1 (GBR); `med|LIN` ≈ PACC e `dys` ≈ DyS, como a teoria prevê.
+- 17h04: piloto e rodada completa encerrados e relançados juntos, numa só fila
+  (`--partes principal tamanho nlotes naoagreg`, repetições 1 a 30, 32 processos). Motivo: o HDx
+  custa cerca de 6 s por batch no semeion e 1 s no spambase (medido com a máquina cheia); nos
+  cinco tamanhos de batch, seriam de 10 a 20 horas a mais. Ele saiu da parte tamanho (ficam DMx e
+  MLPE) e foi para a parte nova `naoagreg`, só em n = 500 e no fim da fila. Decisão minha,
+  reversível: o HDx só serve à comparação com os não agregativos (B11), que o aluno pôs como
+  etapa seguinte. Os arquivos já gravados foram reaproveitados pelo resume.
+- Estimativa de tempo (piloto, máquina cheia): principal cerca de 3 h; tamanho cerca de 4 h;
+  nlotes cerca de 3 h; naoagreg (HDx) cerca de 2 h. Total perto de 12 h, até a manhã de 01/12.
+- Para analisar: `python agregar.py && python analisar.py && python analisar_sensibilidade.py`
+  na pasta do experimento (relatórios em `relatorio_principal.md` e
+  `relatorio_sensibilidade.md`).
+
+## Texto: esqueleto provisório e capítulo-amostra (30/11/2026)
+
+- `dissertacao/main.tex` (classe report), `formatacao.tex` (a da quali com capítulos),
+  `dados_capa.tex`, `referencias.bib` (cópia do .bib da quali), `Makefile` e
+  `compilar_local.sh` (usa a árvore TeX montada na quali, em `.claude/jobs/b5a15289/tmp/texmf`,
+  porque o TeX do sistema não tem harvard/dcu nem newtx). Tudo provisório até chegar o modelo
+  oficial do PGEEC; os capítulos não dependem do preâmbulo.
+- Capítulo-amostra `capitulos/02_classificacao_quantificacao.tex` (B3), para o aluno avaliar o
+  tom antes de o resto ser escrito: classificação, quantificação, tabela comparando as duas,
+  por que contar não basta (exemplo do mammographic na repetição 1, números de
+  `scripts/exemplo_cc.py`), mudanças de distribuição e avaliação. Compila sem erros (7 páginas);
+  `conferir_refs.py` sem pendências; média de 17,2 palavras por frase e nenhuma acima de 40
+  (a quali tinha de 27 a 31 nas seções 1 a 3).
+- Conferido no código do QuaPy: mammographic = "Mammographic Mass" (UCI 161), classe positiva =
+  rótulo 1 (maligna), linhas com valor faltante removidas.
 
 ## Pendências com o aluno
 

@@ -39,8 +39,16 @@ padronizadas nos batches de treinamento, como no exp_056.
 | parte | o que varia | conjuntos × regressores | referências |
 |---|---|---|---|
 | principal | nada (n = 500, B = 1008) | 28 × 4 + `ctrl056` | exp_055 (pareadas) |
-| tamanho | n ∈ {50, 100, 250, 1000} | 12 × 4 | 8 agregativas (exp_055) e HDx, DMx, MLPE; em n = 500 só as não agregativas |
+| tamanho | n ∈ {50, 100, 250, 1000} | 12 × 4 | 8 agregativas (exp_055) e DMx, MLPE; em n = 500 só as não agregativas |
 | nlotes | B ∈ {100, 250, 500, 2000, 4000} | 7 × 4 | as da parte principal (mesmo teste) |
+| naoagreg | nada (n = 500) | — | HDx, última na fila |
+
+O HDx saiu da parte tamanho depois do piloto: medido com a máquina cheia, custa cerca de 6 s
+por batch no semeion e 1 s no spambase, e nos cinco tamanhos acrescentaria de 10 a 20 horas.
+Ele serve à comparação com os não agregativos (próxima etapa) e roda só em n = 500, na parte
+naoagreg, que pode ser cancelada sem afetar as outras. Os arquivos da repetição 1 da parte
+tamanho gravados antes da mudança (n = 50, 100 e 250 de alguns datasets) ainda têm linhas
+`ref|HDx`; a análise as ignora.
 
 Na parte nlotes, os B batches de treinamento são os B primeiros do mesmo gerador, e os 1008
 primeiros coincidem com os da parte principal.
@@ -48,9 +56,10 @@ primeiros coincidem com os da parte principal.
 ## Como rodar
 
 ```bash
-setsid nohup python -u rodar.py --partes principal tamanho nlotes --workers 32 >> run.log 2>&1 < /dev/null &
+setsid nohup python -u rodar.py --partes principal tamanho nlotes naoagreg --workers 32 >> run.log 2>&1 < /dev/null &
 python conferir_piloto.py      # reprodução do exp_056 e do exp_055 na repetição 1
 python agregar.py && python analisar.py   # agg/ e relatorio_principal.md
+python analisar_sensibilidade.py          # relatorio_sensibilidade.md (tamanho e nlotes)
 ```
 
 Tem resume por arquivo: `resultados/<parte>/<dataset>__rNN[__nNNNN|__BNNNN].npz`. Cada arquivo
