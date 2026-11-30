@@ -61,6 +61,7 @@ experiments/*/moss_cache/
 # Qualificação: os agregados do exp_055 são pequenos e versionados (geram tabelas e figuras)
 !quali/dados/*.csv
 !quali/cronograma.csv
+!dissertacao/*.csv
 quali/dados/agg_*.json
 quali/*.aux
 quali/*.bbl

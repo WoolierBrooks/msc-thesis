@@ -1,0 +1,45 @@
+sigla,ingles,portugues,definicao,referencia,conferir
+AE,absolute error,erro absoluto,"média, entre as classes, do valor absoluto da diferença entre a prevalência estimada e a real",sebastiani2020,
+RAE,relative absolute error,erro absoluto relativo,AE de cada classe dividido pela prevalência real da classe,sebastiani2020,
+KLD,Kullback-Leibler divergence,divergência de Kullback-Leibler,divergência entre a distribuição real e a estimada das classes,sebastiani2020,
+APP,artificial prevalence protocol,protocolo de prevalência artificial,batches de teste extraídos com a prevalência fixada em cada ponto de uma grade,gonzalez2024,
+UPP,uniform prevalence protocol,protocolo de prevalência uniforme,vetores de prevalência dos batches sorteados uniformemente no simplex,mlquantify,
+CC,Classify and Count,classificar e contar,classifica cada exemplo e conta a fração de cada classe,forman2008,
+PCC,Probabilistic Classify and Count,classificar e contar probabilístico,média dos escores de cada classe no batch,bella2010,
+ACC,Adjusted Classify and Count,classificar e contar ajustado,corrige a contagem do CC pelas taxas de verdadeiros e falsos positivos estimadas no treinamento,forman2005;forman2008,
+PACC,Probabilistic Adjusted Classify and Count,classificar e contar probabilístico ajustado,"aplica ao PCC a correção do ACC, com taxas calculadas sobre os escores",bella2010,
+EM,Expectation-Maximization,maximização da expectativa,algoritmo iterativo que reajusta os escores à prevalência estimada até a convergência,saerens2002,
+EMQ,Expectation-Maximization for Quantification,quantificação por maximização da expectativa,quantificador que estima a prevalência por máxima verossimilhança com o EM,saerens2002,
+BCTS,bias-corrected temperature scaling,escalonamento de temperatura com correção de viés,calibração dos escores aplicada antes do EM,alexandari2020,
+EMQ-BCTS,EMQ with BCTS calibration,EMQ com calibração BCTS,EMQ aplicado aos escores calibrados pelo BCTS,alexandari2020,
+HDy,Hellinger Distance y,distância de Hellinger sobre os escores,casamento de distribuições por histogramas dos escores e distância de Hellinger,gonzalezcastro2013,
+HDx,Hellinger Distance x,distância de Hellinger sobre os atributos,"versão não agregativa do HDy: histogramas de cada atributo, sem classificador",gonzalezcastro2013,
+DyS,Distribution y-Similarity,similaridade de distribuições dos escores,"família de métodos de casamento de distribuições dos escores, que generaliza o HDy",maletzke2019,
+KDEy-ML,"Kernel Density Estimation y, Maximum Likelihood","estimação de densidade por núcleos sobre os escores, por máxima verossimilhança",modela as distribuições dos escores de cada classe por densidades multivariadas e ajusta a mistura por máxima verossimilhança,moreo2025,
+FM,Friedman's method,método de Friedman,quantificador avaliado entre os melhores na comparação de Schumacher et al.,schumacher2025,sim: falta a referência original
+PWK,proportion-weighted k-nearest neighbor,k vizinhos mais próximos ponderados pela proporção,quantificador baseado em um classificador de vizinhos mais próximos ponderados,barranquero2013,sim: conferir o nome por extenso
+MS,Median Sweep,varredura da mediana,mediana das estimativas do ACC em vários limiares de decisão,forman2008,sim: conferir no artigo
+DMx,Distribution Matching x,casamento de distribuições sobre os atributos,quantificador não agregativo do QuaPy que generaliza o HDx,moreo2021,sim: conferir a origem
+MLPE,Maximum Likelihood Prevalence Estimation,estimativa da prevalência por máxima verossimilhança,devolve a prevalência do treinamento para qualquer batch; referência trivial,moreo2021,sim: conferir a origem
+MLQ,Meta-Learning Quantification,quantificação por meta-aprendizado,descreve cada batch por metacaracterísticas dos atributos e recomenda um quantificador,maletzke2020,
+QuaNet,Quantification Network,rede de quantificação,"rede neural recorrente que combina escores, representações dos exemplos e estimativas de métodos de contagem",esuli2018,
+HistNetQ,Histogram Network for Quantification,rede de histogramas para quantificação,rede neural invariante a permutações que descreve o batch por histogramas num espaço latente,perezmon2024,
+RQ,Regression-based Quantification,quantificação por regressão,"ajusta, com um regressor, as estimativas de um quantificador em vários batches às prevalências reais",moreo2023,
+SMQ,Synthetic Score Meta-Learning for Multiclass Quantification,meta-aprendizado com escores sintéticos para quantificação multiclasse,regressor treinado com metacaracterísticas de distribuições de escores sintéticas,riveros2026,
+MRQ,Metafeature Regression Quantifier,quantificador por regressão sobre metacaracterísticas,o método proposto: um regressor estima a prevalência do batch a partir de metacaracterísticas dele,,
+4MF,four meta-features,quatro metacaracterísticas,"média, variância, assimetria e curtose dos escores de cada classe",riveros2026,
+EM1,—,—,"conjunto de metacaracterísticas com a estimativa do EM, o deslocamento e o número de iterações",,
+SEN,sensitivity,sensibilidade,conjunto com a estimativa do EM e a variação dela entre as metades do batch,,
+LR,logistic regression,regressão logística,classificador base de todos os métodos agregativos,pedregosa2011,sim: falta referência do método
+RF,random forests,florestas aleatórias,conjunto de árvores com amostragem de exemplos e de atributos,breiman2001,
+ET,extremely randomized trees,árvores extremamente aleatorizadas,conjunto de árvores com limiares de divisão sorteados,geurts2006,
+GBR,gradient boosting regressor,regressor por gradient boosting,árvores ajustadas em sequência aos resíduos das anteriores,friedman2001,
+LIN,ridge regression,regressão linear com regularização L2,"regressor linear do exp_057, com a regularização escolhida por validação cruzada",,sim: falta referência
+CD,critical difference,diferença crítica,menor diferença de rank médio que o teste de Nemenyi considera significativa,demsar2006,
+tpr,true positive rate,taxa de verdadeiros positivos,fração dos positivos que o classificador acerta,forman2008,
+fpr,false positive rate,taxa de falsos positivos,fração dos negativos que o classificador classifica como positivos,forman2008,
+OOF,out-of-fold,fora da partição,"escores de cada exemplo de treinamento dados por um modelo que não o viu, por validação cruzada",,
+UCI,"University of California, Irvine",Universidade da Califórnia em Irvine,"repositório de onde vêm os datasets binários, via QuaPy",moreo2021,
+PyMFE,Python Meta-Feature Extractor,extrator de metacaracterísticas em Python,biblioteca de metacaracterísticas usada no exp_057,,sim: referência no levantamento de literatura
+PGEEC,—,Programa de Pós-Graduação em Engenharia Elétrica e Computação,programa da UNIOESTE ao qual a dissertação é apresentada,,
+UNIOESTE,—,Universidade Estadual do Oeste do Paraná,,,

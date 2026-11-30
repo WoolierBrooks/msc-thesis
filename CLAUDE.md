@@ -23,3 +23,13 @@ O estado de cada fase, as decisões e as pendências ficam em
    retomar se a sessão cair ou o contexto for compactado.
 7. Commit ao final de cada fase, na branch quali.
 8. Ao fim de cada fase, resuma em até 15 linhas e liste o que depende de mim.
+
+## Dissertação
+
+A qualificação terminou. O trabalho agora é a dissertação, em `dissertacao/`. No início de cada
+sessão, leia [dissertacao/GUIA_DISSERTACAO.md](dissertacao/GUIA_DISSERTACAO.md) (regras de
+escrita, narrativa, siglas, referências cruzadas) e
+[dissertacao/PROGRESSO.md](dissertacao/PROGRESSO.md) (estado, decisões e pendências). As
+colocações da banca estão em [dissertacao/COLOCACOES_BANCA.md](dissertacao/COLOCACOES_BANCA.md).
+As regras invioláveis acima continuam valendo; onde elas citam quali/PROGRESSO.md, leia
+dissertacao/PROGRESSO.md.
