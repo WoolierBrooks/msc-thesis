@@ -1,6 +1,6 @@
 """Relatório do piloto do exp_058 (uma repetição por dataset, sem valor estatístico).
 
-Lê resultados/medias.csv e resultados/tarefas/*.npz e grava relatorio_piloto.md com:
+Lê piloto_b500/medias.csv e piloto_b500/tarefas/*.npz (piloto de 02/12/2026, batch 500) e grava relatorio_piloto.md com:
   1. AE médio por quantificador-base e variante de calibração, por dataset e na média;
   2. diagnóstico da validação: AE bruto nos batches de validação e nos de teste, e o tamanho do
      conjunto de onde saem os batches (validação: 30% do treino; teste: 30% do dataset).
@@ -25,7 +25,7 @@ def md(df, index=True):
     return "\n".join(linhas)
 
 
-d = pd.read_csv(os.path.join(HERE, "resultados", "medias.csv"))
+d = pd.read_csv(os.path.join(HERE, "piloto_b500", "medias.csv"))
 d["dataset"] = d["dataset"].str.replace(r"^dataset_44478_amazon.*", "amazon_44478", regex=True)
 out = ["# exp_058: relatório do piloto", "",
        f"Repetição 1, {d['dataset'].nunique()} datasets. Uma repetição não tem valor estatístico: "
@@ -45,7 +45,7 @@ for ds, g in d.groupby("dataset"):
     out += [f"### {ds} (C = {g['n_classes'].iloc[0]})", "", md(t), ""]
 
 linhas = []
-for arq in sorted(glob.glob(os.path.join(HERE, "resultados", "tarefas", "*.npz"))):
+for arq in sorted(glob.glob(os.path.join(HERE, "piloto_b500", "tarefas", "*.npz"))):
     z = np.load(arq)
     m = json.loads(str(z["meta"]))
     bases = list(z["bases"])

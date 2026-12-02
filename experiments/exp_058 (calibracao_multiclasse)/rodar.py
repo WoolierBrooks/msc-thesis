@@ -6,25 +6,28 @@ as classes) é melhor que a normalização isolada (dividir pela soma)?
 
 Protocolo do multiclasse do exp_055/056, importado do exp_056 sem alteração (multiclasse_mrq.py):
 mesmos 40 datasets, divisão 70/30 estratificada com semente 42 + rep, StandardScaler, regressão
-logística (max_iter=1000), escores out-of-fold em 5 partes e 1000 batches UPP de teste com 500
-instâncias (semente da repetição). Os batches de teste são os mesmos do exp_055/056: a comparação
-com as referências da quali é pareada (conferida em conferir_piloto.py).
+logística (max_iter=1000), escores out-of-fold em 5 partes e 1000 batches UPP de teste (semente
+da repetição). Dois tamanhos de batch, decididos pelo aluno em 02/12/2026: 500 (os mesmos batches
+de teste do exp_055/056, comparação pareada com as referências da quali, conferida em
+conferir_piloto.py) e 100 (o tamanho do artigo do QCal). Os classificadores são os mesmos para os
+dois tamanhos.
 
 Quantificadores-base (firat.py): CC, PCC, EMQ e os seis do arcabouço do Firat (AC, PACC, FM, MS,
 MM, HDy), todos sobre a mesma regressão logística.
 
 Calibração (QCal, Algoritmo A.1 do artigo): n_val = 3 divisões estratificadas 70/30 do treino;
-em cada uma, os quantificadores são ajustados nos 70% e aplicados a R = 1100 batches UPP de 500
-instâncias tirados dos 30%. Os 3300 pares (estimativa, prevalência real) ajustam as variantes de
+em cada uma, os quantificadores são ajustados nos 70% e aplicados a R = 1100 batches UPP tirados
+dos 30%, do mesmo tamanho dos batches de teste. Os 3300 pares (estimativa, prevalência real) ajustam as variantes de
 calibracao.py. As sementes da validação (divisão: semente + 3 000 000 + k; UPP: semente +
 2 000 000 + k) são diferentes da semente dos batches de teste.
 
 Saída: resultados/tarefas/<dataset>__rep<NN>.npz (estimativas de validação e de teste, prevalências
-e erros por batch) e resultados/medias.csv (AE médio por dataset, repetição, base e variante).
+e erros por batch, para cada tamanho) e resultados/medias.csv (AE médio por dataset, repetição,
+tamanho do batch, base e variante).
 
 Uso:
-    python rodar.py --datasets cmc mhr --reps 1 --workers 2          # piloto
-    python rodar.py --workers 32                                      # rodada completa
+    python rodar.py --datasets cmc mhr --reps 1 --workers 2 --saida teste   # piloto
+    python rodar.py --workers 16                                             # rodada completa
 Tem resume: tarefas com .npz gravado são puladas.
 """
 import os
@@ -61,7 +64,7 @@ from firat import BASES, estimar_todos         # noqa: E402
 # Configuração padrão (a do protocolo descrito acima). As opções de linha de comando permitem
 # pilotos com outro protocolo, gravados em outra pasta de saída; a configuração vai junto com
 # cada tarefa porque os processos filhos (spawn) não herdam variáveis alteradas no main().
-PADRAO = dict(n_val=3, r_val=1100, batch_val=500, batch_teste=500, saida="resultados")
+PADRAO = dict(n_val=3, r_val=1100, tamanhos=(500, 100), saida="resultados")
 VAL_SPLIT_OFFSET = 3_000_000
 VAL_UPP_OFFSET = 2_000_000
 
@@ -113,7 +116,7 @@ def run_task(ds_name, source, meta, rep, cfg):
     avisos = []
     X_all, y_all = P.get_data(ds_name, source, meta)
 
-    # ---------- divisão, padronização e batches de teste: idênticos ao exp_056 ----------
+    # ---------- divisão e padronização: idênticas ao exp_056 ----------
     Xtr, Xte, ytr, yte = train_test_split(X_all, y_all, test_size=0.3, random_state=rep_seed,
                                           stratify=y_all)
     if ds_name in P.CAP_DATASETS and len(ytr) > P.MAX_TRAIN_SAMPLES:
@@ -124,21 +127,12 @@ def run_task(ds_name, source, meta, rep, cfg):
     scaler = StandardScaler()
     Xtr, Xte = scaler.fit_transform(Xtr), scaler.transform(Xte)
 
+    # ---------- classificadores: o principal e um por divisão de validação do QCal ----------
     t_fit = time.perf_counter()
     clf = P.make_clf(rep_seed).fit(Xtr, ytr)
     oof = oof_completos(Xtr, ytr, C, rep_seed)
     S_te = escores_completos(clf, Xte, C)
-    t_fit = time.perf_counter() - t_fit
-    lotes_te = list(P.UPP(batch_size=cfg["batch_teste"], n_prevalences=P.N_PREV_TEST,
-                          repeats=P.UPP_REPEATS, random_state=rep_seed).split(Xte, yte))
-    P_te = prevalencias(yte, lotes_te, C)
-    t_est = time.perf_counter()
-    est_te = estimar_todos(oof, ytr, S_te, lotes_te, C)
-    t_est = time.perf_counter() - t_est
-
-    # ---------- validação do QCal: n_val divisões 70/30 do treino ----------
-    est_val = {b: [] for b in BASES}
-    P_val, grupo = [], []
+    val = []
     for k in range(cfg["n_val"]):
         s_split = rep_seed + VAL_SPLIT_OFFSET + k
         try:
@@ -147,47 +141,67 @@ def run_task(ds_name, source, meta, rep, cfg):
         except ValueError:
             avisos.append(f"validação {k}: divisão sem estratificação (classe com 1 instância)")
             Xa, Xv, ya, yv = train_test_split(Xtr, ytr, test_size=0.3, random_state=s_split)
-        t1 = time.perf_counter()
         clf_k = P.make_clf(rep_seed).fit(Xa, ya)
-        oof_k = oof_completos(Xa, ya, C, rep_seed)
-        S_v = escores_completos(clf_k, Xv, C)
-        t_fit += time.perf_counter() - t1
-        lotes_v = list(P.UPP(batch_size=cfg["batch_val"], n_prevalences=cfg["r_val"], repeats=1,
-                             random_state=rep_seed + VAL_UPP_OFFSET + k).split(Xv, yv))
-        P_val.append(prevalencias(yv, lotes_v, C))
-        grupo.append(np.full(len(lotes_v), k, np.int8))
+        val.append(dict(oof=oof_completos(Xa, ya, C, rep_seed), ya=ya,
+                        S=escores_completos(clf_k, Xv, C), Xv=Xv, yv=yv))
+    t_fit = time.perf_counter() - t_fit
+
+    # ---------- para cada tamanho de batch: batches, estimativas, calibração e erros ----------
+    # Batches de teste: semente da repetição (com 500, os mesmos do exp_055/056). Validação:
+    # semente + 2 000 000 + k. O mesmo tamanho vale para a validação e o teste.
+    t_est = t_cal = 0.0
+    R = {}
+    for tam in cfg["tamanhos"]:
         t1 = time.perf_counter()
-        e = estimar_todos(oof_k, ya, S_v, lotes_v, C)
+        lotes_te = list(P.UPP(batch_size=tam, n_prevalences=P.N_PREV_TEST,
+                              repeats=P.UPP_REPEATS, random_state=rep_seed).split(Xte, yte))
+        P_te = prevalencias(yte, lotes_te, C)
+        est_te = estimar_todos(oof, ytr, S_te, lotes_te, C)
+        est_val = {b: [] for b in BASES}
+        P_val, grupo = [], []
+        for k, v in enumerate(val):
+            lotes_v = list(P.UPP(batch_size=tam, n_prevalences=cfg["r_val"], repeats=1,
+                                 random_state=rep_seed + VAL_UPP_OFFSET + k).split(v["Xv"], v["yv"]))
+            P_val.append(prevalencias(v["yv"], lotes_v, C))
+            grupo.append(np.full(len(lotes_v), k, np.int8))
+            e = estimar_todos(v["oof"], v["ya"], v["S"], lotes_v, C)
+            for b in BASES:
+                est_val[b].append(e[b])
+        P_val, grupo = np.vstack(P_val), np.concatenate(grupo)
+        est_val = {b: np.vstack(x) for b, x in est_val.items()}
         t_est += time.perf_counter() - t1
-        for b in BASES:
-            est_val[b].append(e[b])
-    P_val, grupo = np.vstack(P_val), np.concatenate(grupo)
-    est_val = {b: np.vstack(v) for b, v in est_val.items()}
 
-    # ---------- calibração e erros ----------
-    t_cal = time.perf_counter()
-    erros = np.empty((len(BASES), len(VARIANTES), len(lotes_te)), np.float32)
-    for i, b in enumerate(BASES):
-        cal = Calibrador(est_val[b], P_val, grupo).aplicar(est_te[b])
-        for j, v in enumerate(VARIANTES):
-            erros[i, j] = np.abs(cal[v] - P_te).mean(axis=1)
-    t_cal = time.perf_counter() - t_cal
+        t1 = time.perf_counter()
+        erros = np.empty((len(BASES), len(VARIANTES), len(lotes_te)), np.float32)
+        for i, b in enumerate(BASES):
+            cal = Calibrador(est_val[b], P_val, grupo).aplicar(est_te[b])
+            for j, vv in enumerate(VARIANTES):
+                erros[i, j] = np.abs(cal[vv] - P_te).mean(axis=1)
+        t_cal += time.perf_counter() - t1
+        R[tam] = dict(erros=erros, P_te=P_te, P_val=P_val, grupo=grupo,
+                      est_te=np.stack([est_te[b] for b in BASES]),
+                      est_val=np.stack([est_val[b] for b in BASES]))
 
+    tams = list(cfg["tamanhos"])
     arq = nome_arquivo(ds_name, rep, cfg["saida"])
     os.makedirs(os.path.dirname(arq), exist_ok=True)
     np.savez_compressed(
         arq + ".tmp.npz",
-        bases=np.array(BASES), variantes=np.array(VARIANTES), erros=erros,
-        est_te=np.stack([est_te[b] for b in BASES]).astype(np.float32), P_te=P_te.astype(np.float32),
-        est_val=np.stack([est_val[b] for b in BASES]).astype(np.float32),
-        P_val=P_val.astype(np.float32), grupo_val=grupo,
-        meta=json.dumps(dict(dataset=ds_name, repetition=rep + 1, n_classes=C, n_train=len(ytr), cfg=cfg,
-                             n_test=len(yte), t_total=time.perf_counter() - t0, t_fit=t_fit,
-                             t_est=t_est, t_cal=t_cal, avisos=avisos)))
+        tamanhos=np.array(tams), bases=np.array(BASES), variantes=np.array(VARIANTES),
+        erros=np.stack([R[t]["erros"] for t in tams]),
+        est_te=np.stack([R[t]["est_te"] for t in tams]).astype(np.float32),
+        P_te=np.stack([R[t]["P_te"] for t in tams]).astype(np.float32),
+        est_val=np.stack([R[t]["est_val"] for t in tams]).astype(np.float32),
+        P_val=np.stack([R[t]["P_val"] for t in tams]).astype(np.float32),
+        grupo_val=R[tams[0]]["grupo"],
+        meta=json.dumps(dict(dataset=ds_name, repetition=rep + 1, n_classes=C, n_train=len(ytr),
+                             n_test=len(yte), cfg=cfg, t_total=time.perf_counter() - t0,
+                             t_fit=t_fit, t_est=t_est, t_cal=t_cal, avisos=avisos)))
     os.replace(arq + ".tmp.npz", arq)
-    linhas = pd.DataFrame([dict(dataset=ds_name, repetition=rep + 1, n_classes=C, base=b,
-                                variante=v, ae=float(erros[i, j].mean()))
-                           for i, b in enumerate(BASES) for j, v in enumerate(VARIANTES)])
+    linhas = pd.DataFrame([dict(dataset=ds_name, repetition=rep + 1, n_classes=C, batch=t, base=b,
+                                variante=v, ae=float(R[t]["erros"][i, j].mean()))
+                           for t in tams for i, b in enumerate(BASES)
+                           for j, v in enumerate(VARIANTES)])
     return ds_name, rep, linhas, avisos, time.perf_counter() - t0, t_fit, t_est, t_cal
 
 
@@ -199,12 +213,11 @@ def main():
     ap.add_argument("--reps", type=int, default=None, help="número de repetições (1 a N)")
     ap.add_argument("--n-val", type=int, default=PADRAO["n_val"])
     ap.add_argument("--r-val", type=int, default=PADRAO["r_val"])
-    ap.add_argument("--batch-val", type=int, default=PADRAO["batch_val"])
-    ap.add_argument("--batch-teste", type=int, default=PADRAO["batch_teste"])
+    ap.add_argument("--tamanhos", type=int, nargs="+", default=list(PADRAO["tamanhos"]),
+                    help="tamanhos de batch (cada um vale para a validação e o teste)")
     ap.add_argument("--saida", default=PADRAO["saida"], help="pasta de saída, relativa a este diretório")
     args = ap.parse_args()
-    cfg = dict(n_val=args.n_val, r_val=args.r_val, batch_val=args.batch_val,
-               batch_teste=args.batch_teste, saida=args.saida)
+    cfg = dict(n_val=args.n_val, r_val=args.r_val, tamanhos=list(args.tamanhos), saida=args.saida)
     medias = os.path.join(HERE, cfg["saida"], "medias.csv")
 
     entries = [e for e in P.ALL_ENTRIES if not args.datasets or e[0] in args.datasets]

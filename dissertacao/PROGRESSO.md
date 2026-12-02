@@ -15,7 +15,8 @@ Histórico da qualificação: [../quali/PROGRESSO.md](../quali/PROGRESSO.md).
 | D4 MRQ não agregativo × não agregativos e agregativos | aguarda D1 | |
 | D5 Multiclasse | aguarda D1–D4 | |
 | C1 Reunião de 30/11: transcrição e resumo | concluída | 02/12/2026 |
-| C2 exp_058: calibração multiclasse (QCal + Firat), código e piloto | piloto concluído; rodada completa aguarda decisões do aluno | 02/12/2026 |
+| C2 exp_058: calibração multiclasse (QCal + Firat), código e piloto | concluída | 02/12/2026 |
+| C3 exp_058: rodada completa (40 datasets × 30 repetições, batches de 500 e 100) | rodando desde 02/12 17h30 | |
 
 D1, D3 e D4 (metacaracterísticas) ficam suspensas desde a reunião de 30/11/2026 (confirmado pelo
 aluno em 02/12/2026); a prioridade passou a ser a linha C.
@@ -130,6 +131,19 @@ Piloto (repetição 1, sem valor estatístico; `relatorio_piloto.md`, `comparaca
 Ver "O que depende do aluno" em ESTRUTURA_PROPOSTA.md e "Pontos de interpretação" em
 COLOCACOES_BANCA.md.
 
-exp_058 (antes da rodada completa): tamanho do batch (500, pareado com a quali; 100, como no
-QCal; ou os dois), número de divisões de validação (3 ou 10), quais variantes de normalização
-entram no texto, e quantos processos usar (a máquina está dividida com outro usuário).
+exp_058: quais variantes de normalização entram no texto (depois dos resultados); se o
+KDEy-ML entra entre os quantificadores-base (usado no artigo do QCal e na quali; não está no
+exp_058); se o achado sobre o FM do mlquantify merece conferência à parte; prazo da linha C a
+combinar com o orientador.
+
+## Decisões do aluno sobre o exp_058 (02/12/2026)
+
+- Batches de 500 e de 100 no mesmo experimento (500 pareado com a quali; 100 como no QCal).
+- n_val = 3 divisões de validação, como no artigo do QCal.
+- 16 processos, porque a máquina está dividida com outro usuário (jp).
+
+Rodada completa lançada às 17h30 de 02/12/2026 (`run.log` na pasta do experimento; comandos para
+acompanhar, parar e retomar no README). Estimativa: ~240 h de CPU, cerca de 15 h com 16
+processos. Antes de lançar, um teste de regressão no cmc mostrou que a versão com os dois
+tamanhos reproduz os pilotos (README). Ao terminar: `python conferir_piloto.py resultados &&
+python analisar.py`.

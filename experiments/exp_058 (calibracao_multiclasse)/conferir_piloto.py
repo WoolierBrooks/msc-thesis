@@ -7,11 +7,13 @@
 2. Independência entre validação e teste: fração de vetores de prevalência de validação idênticos
    a algum vetor de teste da mesma tarefa (no exp_055, com a mesma semente, era 100%).
 
-Uso: python conferir_piloto.py  (grava conferencia.txt)
+Uso: python conferir_piloto.py [pasta]  (padrão: resultados; grava <pasta>/conferencia.txt)
+No formato com vários tamanhos de batch, confere o de 500 (o da quali).
 """
 import glob
 import json
 import os
+import sys
 
 import numpy as np
 import pandas as pd
@@ -19,12 +21,17 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(os.path.dirname(HERE), "exp_056 (calibracao_independente)",
                    "results_ref_multiclasse_final.csv")
-CACHE = os.path.join(HERE, "resultados", "referencias_conferidas.csv")
+PASTA = os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else "resultados")
+CACHE = os.path.join(PASTA, "referencias_conferidas.csv")
 
-tarefas = sorted(glob.glob(os.path.join(HERE, "resultados", "tarefas", "*.npz")))
+tarefas = sorted(glob.glob(os.path.join(PASTA, "tarefas", "*.npz")))
 dados = []
 for arq in tarefas:
     z = np.load(arq, allow_pickle=False)
+    if "tamanhos" in z.files:                 # formato novo: [tamanho, ...]; usa o de 500
+        i = list(z["tamanhos"]).index(500)
+        z = {"bases": z["bases"], "erros": z["erros"][i], "P_val": z["P_val"][i],
+             "P_te": z["P_te"][i], "meta": z["meta"]}
     dados.append((json.loads(str(z["meta"])), z))
 pares = {(m["dataset"], m["repetition"]) for m, _ in dados}
 
@@ -65,5 +72,5 @@ for meta, z in dados:
 
 txt = "\n".join(linhas)
 print(txt)
-with open(os.path.join(HERE, "conferencia.txt"), "w", encoding="utf-8") as f:
+with open(os.path.join(PASTA, "conferencia.txt"), "w", encoding="utf-8") as f:
     f.write(txt + "\n")

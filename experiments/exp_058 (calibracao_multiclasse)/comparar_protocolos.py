@@ -1,8 +1,8 @@
 """Compara os pilotos com protocolos diferentes, nos datasets que todos rodaram (repetição 1).
 
-  resultados        n_val = 3, batches de 500 (protocolo padrão, pareado com a quali)
-  piloto_nval10     n_val = 10, batches de 500
-  piloto_batch100   n_val = 3, batches de 100 na validação e no teste (como no artigo do QCal)
+  piloto_b500         n_val = 3, batches de 500 (pareado com a quali)
+  piloto_nval10_b500  n_val = 10, batches de 500
+  piloto_b100         n_val = 3, batches de 100 na validação e no teste (como no artigo do QCal)
 
 Os batches de teste de 100 não são os mesmos dos de 500: compara-se a variação relativa do AE de
 cada variante em relação ao quantificador bruto, dentro de cada protocolo. Grava
@@ -13,8 +13,8 @@ import os
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROT = {"n_val=3, batch 500": "resultados", "n_val=10, batch 500": "piloto_nval10",
-        "n_val=3, batch 100": "piloto_batch100"}
+PROT = {"n_val=3, batch 500": "piloto_b500", "n_val=10, batch 500": "piloto_nval10_b500",
+        "n_val=3, batch 100": "piloto_b100"}
 VAR = ["iso_soma", "iso_proj", "firat", "iso_firat"]
 
 tabs = {p: pd.read_csv(os.path.join(HERE, d, "medias.csv")) for p, d in PROT.items()

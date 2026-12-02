@@ -21,19 +21,23 @@ minimização com a matriz que liga as classes)?
 | `rodar.py` | o protocolo; importa do exp_056 (`multiclasse_mrq.py`) dados, divisão, classificador e batches de teste, sem alterar nada |
 | `testes_unitarios.py` | solucionadores contra SLSQP, recuperação exata, projeção no simplex, EMQ contra o do QuaPy |
 | `conferir_piloto.py` | pareamento com as referências da quali e independência entre validação e teste (`conferencia.txt`) |
+| `analisar.py` | análise da rodada completa: Wilcoxon pareado por dataset, Holm entre os 9 quantificadores-base (`<pasta>/relatorio.md`) |
 | `analisar_piloto.py`, `comparar_protocolos.py` | relatórios do piloto (`relatorio_piloto.md`, `comparacao_protocolos.md`) |
 
 ## Protocolo padrão
 
 Multiclasse do exp_055/056: 40 datasets, 30 repetições, divisão 70/30 estratificada (semente
 42 + rep), StandardScaler, regressão logística (max_iter=1000), escores out-of-fold em 5 partes,
-1000 batches UPP de teste com 500 instâncias (semente da repetição). Calibração como no Algoritmo
-A.1 do QCal: n_val = 3 divisões estratificadas 70/30 do treino, R = 1100 batches UPP de 500 tirados
-dos 30%, 3300 pares por quantificador. Sementes da validação: divisão + 3 000 000 + k, UPP
-+ 2 000 000 + k. Erro: AE por batch (média do erro absoluto entre as classes).
+1000 batches UPP de teste (semente da repetição). Dois tamanhos de batch, decididos pelo aluno em
+02/12/2026: **500** (os mesmos batches de teste do exp_055/056, pareados com as referências da
+quali) e **100** (o do artigo do QCal). Calibração como no Algoritmo A.1 do QCal: n_val = 3
+divisões estratificadas 70/30 do treino, R = 1100 batches UPP tirados dos 30%, do mesmo tamanho
+dos de teste, 3300 pares por quantificador. Os classificadores (o principal e os 3 da validação)
+servem aos dois tamanhos. Sementes da validação: divisão + 3 000 000 + k, UPP + 2 000 000 + k.
+Erro: AE por batch (média do erro absoluto entre as classes).
 
-Opções de linha de comando para pilotos com outro protocolo: `--n-val`, `--r-val`, `--batch-val`,
-`--batch-teste`, `--saida` (pasta própria; não mistura com `resultados/`).
+Opções de linha de comando: `--n-val`, `--r-val`, `--tamanhos` (lista; cada tamanho vale para a
+validação e o teste), `--saida` (pasta própria; não mistura com `resultados/`).
 
 Cada tarefa grava em `<saida>/tarefas/*.npz` as estimativas brutas de validação e de teste. Uma
 variante nova de normalização pode ser calculada depois sobre elas, sem refazer classificadores.
@@ -53,7 +57,8 @@ variante nova de normalização pode ser calculada depois sobre elas, sem refaze
 - Firat: escores de treinamento por validação cruzada em 5 partes (no R, 50 divisões ao meio),
   regressão logística do exp_055/056 (no R, LiblineaR), sem o ruído de 1e-4 em X (o NNLS não
   precisa dele).
-- QCal: batches de 500 (no artigo, 100), para parear com os batches de teste da quali.
+- QCal: além dos batches de 100 do artigo, batches de 500, para parear com os batches de teste
+  da quali.
 
 ## Custo
 
@@ -67,13 +72,27 @@ completa com o protocolo padrão: ~180 h de CPU, de 6 a 8 h com 32 processos.
 
 ## Estado
 
-02/12/2026: código e piloto (repetição 1). Rodada completa aguarda as decisões do aluno
-(ver `dissertacao/PROGRESSO.md`). Como reproduzir o piloto:
+02/12/2026, 17h30: rodada completa lançada (decisões do aluno: batches de 500 e 100, n_val = 3,
+16 processos, porque a máquina está dividida com outro usuário):
+
+    setsid nohup python rodar.py --workers 16 --mem-gb 70 > run.log 2>&1 < /dev/null &
+
+- Acompanhar: `grep -c ✅ run.log` (1200 tarefas) e `tail run.log`.
+- Parar: `kill -- -<PGID>` (o PGID é o PID do `python rodar.py`; no lançamento, 1568550).
+- Retomar: o mesmo comando; as tarefas com `.npz` gravado são puladas.
+- Ao terminar: `python conferir_piloto.py resultados && python analisar.py` (grava
+  `resultados/conferencia.txt` e `resultados/relatorio.md`).
+
+Piloto (repetição 1), nas pastas `piloto_b500`, `piloto_b100` e `piloto_nval10_b500`. Rodou com
+a versão do commit 847f993, de um tamanho de batch por execução e Hellinger por SLSQP. Com o
+código atual, os comandos equivalentes são:
 
     python testes_unitarios.py
-    python rodar.py --datasets cmc --reps 1 --workers 1
-    python rodar.py --datasets mhr wine-quality page_block digits Mfeat.csv letter yeast --reps 1 --workers 8
-    python rodar.py --datasets dataset_44478_amazon-commerce-reviews_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True.csv connect-4 --reps 1 --workers 2
-    python rodar.py --datasets cmc mhr wine-quality page_block digits Mfeat.csv yeast --reps 1 --workers 7 --n-val 10 --saida piloto_nval10
-    python rodar.py --datasets cmc mhr wine-quality page_block digits Mfeat.csv yeast --reps 1 --workers 7 --batch-val 100 --batch-teste 100 --saida piloto_batch100
-    python conferir_piloto.py && python analisar_piloto.py && python comparar_protocolos.py
+    python rodar.py --datasets cmc mhr wine-quality page_block digits Mfeat.csv letter yeast dataset_44478_amazon-commerce-reviews_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True.csv connect-4 --reps 1 --workers 8 --tamanhos 500 --saida piloto_b500
+    python rodar.py --datasets cmc mhr wine-quality page_block digits Mfeat.csv yeast --reps 1 --workers 7 --n-val 10 --tamanhos 500 --saida piloto_nval10_b500
+    python rodar.py --datasets cmc mhr wine-quality page_block digits Mfeat.csv yeast --reps 1 --workers 7 --tamanhos 100 --saida piloto_b100
+    python conferir_piloto.py piloto_b500 && python analisar_piloto.py && python comparar_protocolos.py
+
+Teste de regressão (02/12/2026): a versão atual, com `--tamanhos 500 100`, reproduz no cmc os dois
+pilotos com diferença zero em 8 dos 9 quantificadores; no HDy, as estimativas brutas diferem em até
+1,2e-7 (troca do SLSQP pelo SPG) e o AE médio de cada variante é igual até a 6ª casa.
