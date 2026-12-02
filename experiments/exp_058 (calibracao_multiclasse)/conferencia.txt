@@ -1,0 +1,60 @@
+Mfeat.csv rep 1 CC  : diferença máxima por batch 3.02e-09; AE médio aqui 0.02798, na quali 0.02798
+Mfeat.csv rep 1 PCC : diferença máxima por batch 2.06e-09; AE médio aqui 0.03265, na quali 0.03265
+Mfeat.csv rep 1 EMQ : diferença máxima por batch 3.72e-09; AE médio aqui 0.02447, na quali 0.02447
+Mfeat.csv rep 1 AC  : diferença máxima por batch 5.04e-02; AE médio aqui 0.03174, na quali 0.04256
+Mfeat.csv rep 1 FM  : diferença máxima por batch 1.05e-01; AE médio aqui 0.04042, na quali 0.06326
+Mfeat.csv rep 1: vetores de validação iguais a algum de teste: 0.0000% (3300 de validação, 1000 de teste distintos, C = 10)
+cmc rep 1 CC  : diferença máxima por batch 1.48e-08; AE médio aqui 0.18089, na quali 0.18089
+cmc rep 1 PCC : diferença máxima por batch 1.49e-08; AE médio aqui 0.18662, na quali 0.18662
+cmc rep 1 EMQ : diferença máxima por batch 7.43e-09; AE médio aqui 0.07899, na quali 0.07899
+cmc rep 1 AC  : diferença máxima por batch 6.75e-02; AE médio aqui 0.09072, na quali 0.09221
+cmc rep 1 FM  : diferença máxima por batch 2.89e-01; AE médio aqui 0.12281, na quali 0.29834
+cmc rep 1: vetores de validação iguais a algum de teste: 0.6970% (3300 de validação, 997 de teste distintos, C = 3)
+connect-4 rep 1 CC  : diferença máxima por batch 2.96e-08; AE médio aqui 0.26585, na quali 0.26585
+connect-4 rep 1 PCC : diferença máxima por batch 2.91e-08; AE médio aqui 0.21214, na quali 0.21214
+connect-4 rep 1 EMQ : diferença máxima por batch 5.07e-09; AE médio aqui 0.03571, na quali 0.03571
+connect-4 rep 1 AC  : diferença máxima por batch 3.02e-01; AE médio aqui 0.12755, na quali 0.14216
+connect-4 rep 1 FM  : diferença máxima por batch 6.66e-01; AE médio aqui 0.03957, na quali 0.37250
+connect-4 rep 1: vetores de validação iguais a algum de teste: 0.6970% (3300 de validação, 997 de teste distintos, C = 3)
+dataset_44478_amazon-commerce-reviews_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True.csv rep 1 CC  : diferença máxima por batch 9.16e-10; AE médio aqui 0.01587, na quali 0.01587
+dataset_44478_amazon-commerce-reviews_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True.csv rep 1 PCC : diferença máxima por batch 9.29e-10; AE médio aqui 0.01464, na quali 0.01464
+dataset_44478_amazon-commerce-reviews_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True.csv rep 1 EMQ : diferença máxima por batch 9.31e-10; AE médio aqui 0.01742, na quali 0.01742
+dataset_44478_amazon-commerce-reviews_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True.csv rep 1 AC  : diferença máxima por batch 1.05e-02; AE médio aqui 0.02475, na quali 0.02555
+dataset_44478_amazon-commerce-reviews_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True.csv rep 1 FM  : diferença máxima por batch 1.16e-02; AE médio aqui 0.02435, na quali 0.02196
+dataset_44478_amazon-commerce-reviews_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True.csv rep 1: vetores de validação iguais a algum de teste: 0.0000% (3300 de validação, 1000 de teste distintos, C = 50)
+digits rep 1 CC  : diferença máxima por batch 4.56e-10; AE médio aqui 0.00371, na quali 0.00371
+digits rep 1 PCC : diferença máxima por batch 4.25e-10; AE médio aqui 0.00435, na quali 0.00435
+digits rep 1 EMQ : diferença máxima por batch 2.24e-10; AE médio aqui 0.00236, na quali 0.00236
+digits rep 1 AC  : diferença máxima por batch 4.86e-04; AE médio aqui 0.00355, na quali 0.00354
+digits rep 1 FM  : diferença máxima por batch 1.01e-02; AE médio aqui 0.00442, na quali 0.00712
+digits rep 1: vetores de validação iguais a algum de teste: 0.0000% (3300 de validação, 1000 de teste distintos, C = 10)
+letter rep 1 CC  : diferença máxima por batch 9.02e-10; AE médio aqui 0.00817, na quali 0.00817
+letter rep 1 PCC : diferença máxima por batch 9.27e-10; AE médio aqui 0.01138, na quali 0.01138
+letter rep 1 EMQ : diferença máxima por batch 4.13e-10; AE médio aqui 0.00546, na quali 0.00546
+letter rep 1 AC  : diferença máxima por batch 1.14e-03; AE médio aqui 0.00622, na quali 0.00622
+letter rep 1 FM  : diferença máxima por batch 2.41e-02; AE médio aqui 0.01336, na quali 0.02327
+letter rep 1: vetores de validação iguais a algum de teste: 0.0000% (3300 de validação, 1000 de teste distintos, C = 26)
+mhr rep 1 CC  : diferença máxima por batch 1.49e-08; AE médio aqui 0.13300, na quali 0.13300
+mhr rep 1 PCC : diferença máxima por batch 1.47e-08; AE médio aqui 0.14485, na quali 0.14485
+mhr rep 1 EMQ : diferença máxima por batch 7.43e-09; AE médio aqui 0.07930, na quali 0.07930
+mhr rep 1 AC  : diferença máxima por batch 1.51e-01; AE médio aqui 0.12344, na quali 0.12569
+mhr rep 1 FM  : diferença máxima por batch 5.40e-01; AE médio aqui 0.08382, na quali 0.23796
+mhr rep 1: vetores de validação iguais a algum de teste: 0.6970% (3300 de validação, 997 de teste distintos, C = 3)
+page_block rep 1 CC  : diferença máxima por batch 1.48e-08; AE médio aqui 0.19191, na quali 0.19191
+page_block rep 1 PCC : diferença máxima por batch 1.48e-08; AE médio aqui 0.17447, na quali 0.17447
+page_block rep 1 EMQ : diferença máxima por batch 1.86e-09; AE médio aqui 0.02766, na quali 0.02766
+page_block rep 1 AC  : diferença máxima por batch 1.45e-02; AE médio aqui 0.04038, na quali 0.04042
+page_block rep 1 FM  : diferença máxima por batch 5.05e-02; AE médio aqui 0.01918, na quali 0.04023
+page_block rep 1: vetores de validação iguais a algum de teste: 0.6970% (3300 de validação, 997 de teste distintos, C = 3)
+wine-quality rep 1 CC  : diferença máxima por batch 1.49e-08; AE médio aqui 0.21463, na quali 0.21463
+wine-quality rep 1 PCC : diferença máxima por batch 1.49e-08; AE médio aqui 0.17210, na quali 0.17210
+wine-quality rep 1 EMQ : diferença máxima por batch 7.45e-09; AE médio aqui 0.06490, na quali 0.06490
+wine-quality rep 1 AC  : diferença máxima por batch 3.11e-01; AE médio aqui 0.19051, na quali 0.21463
+wine-quality rep 1 FM  : diferença máxima por batch 3.75e-01; AE médio aqui 0.11371, na quali 0.23923
+wine-quality rep 1: vetores de validação iguais a algum de teste: 0.0000% (3300 de validação, 1000 de teste distintos, C = 5)
+yeast rep 1 CC  : diferença máxima por batch 7.39e-09; AE médio aqui 0.09836, na quali 0.09836
+yeast rep 1 PCC : diferença máxima por batch 7.45e-09; AE médio aqui 0.11271, na quali 0.11271
+yeast rep 1 EMQ : diferença máxima por batch 7.43e-09; AE médio aqui 0.04792, na quali 0.04792
+yeast rep 1 AC  : diferença máxima por batch 5.74e-02; AE médio aqui 0.05175, na quali 0.05363
+yeast rep 1 FM  : diferença máxima por batch 2.79e-01; AE médio aqui 0.05828, na quali 0.12570
+yeast rep 1: vetores de validação iguais a algum de teste: 0.0000% (3300 de validação, 1000 de teste distintos, C = 4)

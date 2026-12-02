@@ -14,6 +14,11 @@ Histórico da qualificação: [../quali/PROGRESSO.md](../quali/PROGRESSO.md).
 | D3 Texto: capítulos de resultados do exp_057 | aguarda os resultados | |
 | D4 MRQ não agregativo × não agregativos e agregativos | aguarda D1 | |
 | D5 Multiclasse | aguarda D1–D4 | |
+| C1 Reunião de 30/11: transcrição e resumo | concluída | 02/12/2026 |
+| C2 exp_058: calibração multiclasse (QCal + Firat), código e piloto | piloto concluído; rodada completa aguarda decisões do aluno | 02/12/2026 |
+
+D1, D3 e D4 (metacaracterísticas) ficam suspensas desde a reunião de 30/11/2026 (confirmado pelo
+aluno em 02/12/2026); a prioridade passou a ser a linha C.
 
 ## Decisões do aluno
 
@@ -83,7 +88,48 @@ Pasta: `experiments/exp_057 (metafeatures_binario)/`. Código: `grupos.py` (meta
 - Conferido no código do QuaPy: mammographic = "Mammographic Mass" (UCI 161), classe positiva =
   rótulo 1 (maligna), linhas com valor faltante removidas.
 
+## Nova linha: calibração de quantificadores multiclasse (02/12/2026)
+
+Reunião de 30/11/2026 com o orientador: transcrição em `reuniao_2026-11-30/` (Whisper large-v3,
+duas passagens; script `scripts/transcrever_reuniao.py`) e resumo em
+`reuniao_2026-11-30/resumo.md`. Ideia: unir o QCal da Isabella (regressão isotônica sobre a
+estimativa do quantificador) ao Firat (regressão com restrições no simplex), no multiclasse, e
+comparar a normalização isolada (dividir pela soma, como no SMQ ISO) com a combinada (Firat).
+Venn-Abers fica de fora (só binário). Prazo para testar: a definir com o orientador.
+
+exp_058 (`experiments/exp_058 (calibracao_multiclasse)/`, ver README): 9 quantificadores-base
+(CC, PCC, EMQ e os seis do Firat, com bins, limiares e perdas do código R do autor) × 5 variantes
+(bruto, iso_soma, iso_proj, firat, iso_firat), sobre o protocolo multiclasse do exp_056 importado
+sem alteração.
+
+Conferências (02/12/2026, `conferencia.txt`): CC, PCC e EMQ reproduzem as referências da quali
+batch a batch (diferença máxima 1,5e-8) em 8 datasets, ou seja, os batches de teste e o
+classificador são os mesmos; vetores de prevalência de validação iguais a algum de teste: 0% com
+5 ou mais classes e 0,7% com 3 classes, o esperado por acaso. Testes unitários dos solucionadores
+e do EMQ (igual ao do QuaPy) passam. O Hellinger passou do SLSQP para gradiente projetado
+espectral (mesma solução, diferença de 2e-8, e cerca de 100 vezes mais rápido com 26 ou mais
+classes).
+
+Piloto (repetição 1, sem valor estatístico; `relatorio_piloto.md`, `comparacao_protocolos.md`):
+- A isotônica por classe reduz muito o erro do CC e do PCC.
+- Com batches de 500, ela piora os quantificadores que já corrigem o viés (EMQ, PACC, HDy, MM).
+  Uma causa medida: a validação sai de 30% do treino; nos datasets pequenos, os batches de 500
+  repetem as mesmas poucas instâncias, e o quantificador erra na validação até o dobro do que
+  erra no teste (cmc: PACC 0,148 na validação e 0,065 no teste). Com 10 divisões de validação a
+  piora diminui, mas continua.
+- Com batches de 100 (os do artigo do QCal), a isotônica reduz o erro de quase todos.
+- A normalização combinada com a matriz do Firat (`firat`, `iso_firat`) perde para a isolada nos
+  três protocolos testados. Dividir pela soma, projetar no simplex e projetar com pesos pela
+  covariância dos erros (teste à parte, só sobre as estimativas gravadas) dão quase o mesmo.
+- Achado lateral: o FM do mlquantify, usado como referência na quali, erra bem mais que o FM do
+  código do Firat nos 8 datasets (por exemplo, mhr 0,238 × 0,084); no wine-quality, o AC do
+  mlquantify devolveu o próprio CC (o ajuste falhou e caiu no valor bruto).
+
 ## Pendências com o aluno
 
 Ver "O que depende do aluno" em ESTRUTURA_PROPOSTA.md e "Pontos de interpretação" em
 COLOCACOES_BANCA.md.
+
+exp_058 (antes da rodada completa): tamanho do batch (500, pareado com a quali; 100, como no
+QCal; ou os dois), número de divisões de validação (3 ou 10), quais variantes de normalização
+entram no texto, e quantos processos usar (a máquina está dividida com outro usuário).
