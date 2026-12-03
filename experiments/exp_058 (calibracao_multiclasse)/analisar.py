@@ -6,8 +6,11 @@ Medida: AE de cada batch, média nos 1000 batches de teste de cada repetição (
 das repetições: um valor por dataset, tamanho de batch, quantificador-base e variante. A unidade
 dos testes é o dataset.
 
-Comparações, cada uma com Wilcoxon pareado bilateral (alfa = 0,05) e correção de Holm entre os 9
-quantificadores-base de cada família, como no artigo do QCal:
+Na pasta padrão, junta resultados/medias.csv e resultados_kdey/medias.csv (o KDEyML das tarefas
+gravadas antes de ele entrar no código; ver complementar_kdey.py).
+
+Comparações, cada uma com Wilcoxon pareado bilateral (alfa = 0,05) e correção de Holm entre os
+quantificadores-base de cada família (10, com o KDEyML), como no artigo do QCal:
   A. cada variante de calibração contra o quantificador bruto (a calibração ajuda?);
   B. normalização combinada contra isolada: firat x iso_soma e iso_firat x iso_soma (a pergunta
      da reunião de 30/11/2026);
@@ -23,7 +26,7 @@ from scipy.stats import wilcoxon
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASTA = os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else "resultados")
-BASES = ["CC", "PCC", "EMQ", "AC", "PACC", "FM", "MS", "MM", "HDy"]
+BASES = ["CC", "PCC", "EMQ", "AC", "PACC", "FM", "MS", "MM", "HDy", "KDEyML"]
 ALFA = 0.05
 
 
@@ -47,7 +50,7 @@ def md(df):
 def comparar(W, a, b):
     """a contra b (a - b < 0: a erra menos) para cada base; W: (dataset, base) x variante."""
     linhas, ps = [], []
-    for base in BASES:
+    for base in [x for x in BASES if x in W.index.get_level_values("base")]:
         g = W.xs(base, level="base")[[a, b]].dropna()
         d = g[a] - g[b]
         p = wilcoxon(g[a], g[b]).pvalue if (d != 0).any() else 1.0
@@ -67,13 +70,17 @@ def comparar(W, a, b):
 
 
 d = pd.read_csv(os.path.join(PASTA, "medias.csv"))
+extra = os.path.join(HERE, "resultados_kdey", "medias.csv")
+if os.path.basename(PASTA) == "resultados" and os.path.exists(extra):
+    d = pd.concat([d, pd.read_csv(extra)]).drop_duplicates(
+        ["dataset", "repetition", "batch", "base", "variante"])
 if "batch" not in d.columns:                  # pilotos antigos, de um só tamanho
     d["batch"] = 500
 n_rep = d.groupby(["dataset", "batch"])["repetition"].nunique()
 out = ["# exp_058: relatório", "",
        f"Pasta `{os.path.basename(PASTA)}`: {d['dataset'].nunique()} datasets, de "
        f"{n_rep.min()} a {n_rep.max()} repetições por dataset. Unidade dos testes: o dataset "
-       "(média das repetições). Wilcoxon pareado bilateral, Holm entre os 9 quantificadores-base "
+       "(média das repetições). Wilcoxon pareado bilateral, Holm entre os quantificadores-base "
        "de cada tabela. Variação: AE médio da primeira coluna em relação ao da segunda; "
        "ganha/perde: em quantos datasets a primeira erra menos/mais.", ""]
 if n_rep.min() < n_rep.max():

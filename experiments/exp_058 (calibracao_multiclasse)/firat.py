@@ -23,15 +23,24 @@ classificador é a regressão logística do exp_055/056 (no R, LiblineaR), e o r
 soma a X para estabilizar o solve.QP não é usado (o NNLS não precisa dele).
 
 Também aqui, por usarem os mesmos escores: CC, PCC e EMQ (SLD; Saerens et al., 2002, com os
-critérios de parada do QuaPy: epsilon 1e-4 no erro absoluto médio, mais de 10 iterações, até 1000).
+critérios de parada do QuaPy: epsilon 1e-4 no erro absoluto médio, mais de 10 iterações, até 1000)
+e KDEyML (Moreo et al., incluído a pedido do aluno em 02/12/2026): uma KDE gaussiana (bandwidth
+0,1) por classe sobre os escores out-of-fold, como o KDEyML do mlquantify usado na quali; a
+prevalência maximiza a verossimilhança da mistura no batch. O mlquantify resolve essa maximização
+com SLSQP na tolerância padrão; aqui ela é resolvida até a convergência por gradiente projetado
+(o problema é côncavo, então o ótimo é único), porque o SLSQP leva cerca de 0,5 s por batch com 50
+classes.
 """
 import numpy as np
 from scipy import sparse
 from scipy.optimize import linprog, minimize, nnls
+from sklearn.neighbors import KernelDensity
 
 N_BINS = 15
 MS_THRESHOLDS = np.arange(100) / 100.0
-BASES = ("CC", "PCC", "EMQ", "AC", "PACC", "FM", "MS", "MM", "HDy")
+BASES = ("CC", "PCC", "EMQ", "AC", "PACC", "FM", "MS", "MM", "HDy", "KDEyML")
+KDE_BANDWIDTH = 0.1   # o do KDEyML da quali (mlquantify, bandwidth=0.1)
+KDE_EPS = 1e-10       # somado às densidades, como no mlquantify
 
 
 # ----------------------------------------------------------------------------------------------
@@ -158,6 +167,49 @@ def hellinger_simplex(X, y, maxit=5000, tol=1e-10, M=10):
     return pi / s if s > 0 else _uniforme(X.shape[1])
 
 
+def kdey_simplex(L, maxit=5000, tol=1e-10, M=10):
+    """max sum_i log(alpha . L[:, i])  no simplex (máxima verossimilhança da mistura de KDEs).
+
+    L: densidades (K x n) de cada classe em cada instância do batch, já com KDE_EPS. Gradiente
+    projetado espectral não monótono (Birgin, Martínez e Raydan, 2000), do ponto uniforme, como o
+    SLSQP do mlquantify; se não convergir, cai no SLSQP com tolerância apertada."""
+    K = L.shape[0]
+
+    def f(a):
+        return -np.sum(np.log(np.clip(a @ L, 1e-300, None)))
+
+    def g(a):
+        return -(L @ (1.0 / np.clip(a @ L, 1e-300, None)))
+
+    x = _uniforme(K)
+    fx, gx, hist, alpha = f(x), g(x), [], 1.0 / max(1.0, np.abs(g(x)).max())
+    hist.append(fx)
+    for _ in range(maxit):
+        d = proj_simplex(x - alpha * gx) - x
+        if np.abs(d).max() < tol:
+            break
+        fmax, gd, lam = max(hist[-M:]), gx @ d, 1.0
+        while True:
+            xn = x + lam * d
+            fn = f(xn)
+            if fn <= fmax + 1e-4 * lam * gd or lam < 1e-12:
+                break
+            lam *= 0.5
+        gn = g(xn)
+        s_, yv = xn - x, gn - gx
+        syv = s_ @ yv
+        alpha = min(1e10, max(1e-10, (s_ @ s_) / syv)) if syv > 0 else 1e10
+        x, fx, gx = xn, fn, gn
+        hist.append(fx)
+    else:
+        cons = [{"type": "eq", "fun": lambda p: p.sum() - 1.0, "jac": lambda p: np.ones(K)}]
+        x = minimize(f, _uniforme(K), jac=g, method="SLSQP", bounds=[(0, 1)] * K,
+                     constraints=cons, options={"maxiter": 1000, "ftol": 1e-15}).x
+    pi = np.clip(x, 0, None)
+    s_ = pi.sum()
+    return pi / s_ if s_ > 0 else _uniforme(K)
+
+
 # ----------------------------------------------------------------------------------------------
 # Transformações dos escores
 # ----------------------------------------------------------------------------------------------
@@ -250,6 +302,10 @@ def estimar_todos(P_oof, y_oof, P_inst, lotes, C, bases=BASES):
             Pp = P_inst[:, presentes]
             pr = prior[presentes]
             out[nome] = np.array([embutir(emq(Pp[i], pr)) for i in lotes])
+        elif nome == "KDEyML":
+            dens = np.vstack([np.exp(KernelDensity(bandwidth=KDE_BANDWIDTH).fit(P_oof[y_oof == k])
+                                     .score_samples(P_inst)) for k in presentes]) + KDE_EPS
+            out[nome] = np.array([embutir(kdey_simplex(dens[:, i])) for i in lotes])
         elif nome == "MS":
             ests = np.empty((len(MS_THRESHOLDS), nb, len(presentes)))
             for j, t in enumerate(MS_THRESHOLDS):

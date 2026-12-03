@@ -131,10 +131,31 @@ Piloto (repetição 1, sem valor estatístico; `relatorio_piloto.md`, `comparaca
 Ver "O que depende do aluno" em ESTRUTURA_PROPOSTA.md e "Pontos de interpretação" em
 COLOCACOES_BANCA.md.
 
-exp_058: quais variantes de normalização entram no texto (depois dos resultados); se o
-KDEy-ML entra entre os quantificadores-base (usado no artigo do QCal e na quali; não está no
-exp_058); se o achado sobre o FM do mlquantify merece conferência à parte; prazo da linha C a
-combinar com o orientador.
+exp_058: quais variantes de normalização entram no texto (depois dos resultados); o que fazer
+com a referência FM da quali no multiclasse, que tem erro de implementação (ver abaixo): trocá-la
+pelo FM do Firat, só registrar, e se avisa o autor do mlquantify; prazo para testar a calibração
+multiclasse, a combinar com o orientador (ele sugeriu a volta das férias).
+
+## Decisões e conferências de 02/12/2026 (noite)
+
+- A leitura da "normalização combinada" (Firat sobre as predições, com a matriz X da validação)
+  está correta, segundo o aluno.
+- KDEyML incluído entre os quantificadores-base (pedido do aluno), com o modelo do mlquantify da
+  quali e solucionador exato. Entrou no código às 23h02, com a rodada em andamento: as tarefas
+  seguintes já o incluem; as ~150 anteriores recebem o KDEyML pelo `complementar_kdey.py`,
+  agendado por `continuar.sh` para depois da rodada principal. No cmc, o KDEyML bruto coincide
+  com o da quali (AE 0,08717 nos dois).
+- FM do mlquantify, conferido (`conferencia_fm.md`, 8 datasets, repetição 1): reproduz a
+  referência da quali batch a batch, mas o vetor do batch de teste está errado (o `CC().aggregate`
+  conta a matriz booleana `escores > prevalências` como rótulos 0 e 1). Com a regra da matriz
+  aplicada também ao batch, o erro cai para o nível do FM do Firat (por exemplo, cmc 0,298 →
+  0,100; letter 0,023 → 0,006). A referência FM da quali no multiclasse saiu, portanto, pior do que
+  um FM correto. Os resultados do exp_055/056 não foram alterados.
+- Push da branch quali para o GitHub autorizado e feito (`origin/quali`, 35 commits desde 08/11).
+- Tempo: às 23h20, 145 de 1200 tarefas prontas. As mais caras do principal (fashion-mnist) já
+  passaram; o que mais pesa agora são os 5 amazon de 50 classes (~35 min por tarefa). Estimativa:
+  ~12 h para a rodada principal e ~5 h para o complemento do KDEyML (que refaz os classificadores
+  dos fashion-mnist), com término perto do fim da tarde de 03/12.
 
 ## Decisões do aluno sobre o exp_058 (02/12/2026)
 

@@ -1,8 +1,9 @@
 """Conferências do exp_058 sobre as tarefas já gravadas em resultados/tarefas.
 
-1. Pareamento com a quali: CC, PCC e EMQ daqui contra as referências do exp_055/056
+1. Pareamento com a quali: CC, PCC, EMQ e KDEyML daqui contra as referências do exp_055/056
    (results_ref_multiclasse_final.csv, mesmo erro por batch). Se batches, divisão e classificador
-   forem os mesmos, a diferença fica na precisão do float32. AC e FM do mlquantify também usam o
+   forem os mesmos, a diferença fica na precisão do float32 (no KDEyML, na tolerância do SLSQP
+   do mlquantify, que aqui é trocado por um solucionador exato). AC e FM do mlquantify também usam o
    modelo do Firat (MatrixAdjustment), mas com outra implementação; a diferença é só relatada.
 2. Independência entre validação e teste: fração de vetores de prevalência de validação idênticos
    a algum vetor de teste da mesma tarefa (no exp_055, com a mesma semente, era 100%).
@@ -35,7 +36,8 @@ for arq in tarefas:
     dados.append((json.loads(str(z["meta"])), z))
 pares = {(m["dataset"], m["repetition"]) for m, _ in dados}
 
-if os.path.exists(CACHE):
+MODELOS = ["CC", "PCC", "EMQ", "AC", "FM", "KDEyML"]
+if os.path.exists(CACHE) and set(MODELOS) <= set(pd.read_csv(CACHE, usecols=["modelo"])["modelo"]):
     ref = pd.read_csv(CACHE)
     faltam = pares - set(zip(ref["dataset"], ref["repetition"]))
 else:
@@ -45,7 +47,7 @@ if faltam:
     for c in pd.read_csv(REF, chunksize=5_000_000,
                          usecols=["dataset", "repetition", "modelo", "batch", "erro"]):
         m = pd.Series(list(zip(c["dataset"], c["repetition"]))).isin(faltam).values
-        partes.append(c[m & c["modelo"].isin(["CC", "PCC", "EMQ", "AC", "FM"]).values])
+        partes.append(c[m & c["modelo"].isin(MODELOS).values])
     novo = pd.concat(partes)
     ref = novo if ref is None else pd.concat([ref, novo])
     ref.to_csv(CACHE, index=False)
@@ -55,7 +57,9 @@ for meta, z in dados:
     ds, rep = meta["dataset"], meta["repetition"]
     bases = list(z["bases"])
     r = ref[(ref["dataset"] == ds) & (ref["repetition"] == rep)]
-    for b in ("CC", "PCC", "EMQ", "AC", "FM"):
+    for b in MODELOS:
+        if b not in bases:
+            continue
         e_ref = r[r["modelo"] == b].sort_values("batch")["erro"].to_numpy()
         e_aqui = z["erros"][bases.index(b), 0]
         if len(e_ref) != len(e_aqui):

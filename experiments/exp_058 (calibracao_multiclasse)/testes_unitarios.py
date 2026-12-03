@@ -62,6 +62,22 @@ for K in (3, 10, 26, 50):
 print(f"Hellinger SPG x SLSQP: diferença máxima {pior_p:.1e}; excesso de objetivo {pior_f:.1e}")
 assert pior_p < 1e-6 and pior_f < 1e-10
 
+# 3c. KDEyML: SPG (usado no experimento) == SLSQP com tolerância apertada
+from firat import KDE_EPS, kdey_simplex
+pior = 0.0
+for K in (3, 10, 26, 50):
+    for _ in range(5):
+        L = rng.gamma(0.5, 1.0, size=(K, 500)) * (rng.random((K, 1)) + 0.1) + KDE_EPS
+        a = kdey_simplex(L)
+        nll = lambda x: -np.sum(np.log(np.clip(x @ L, 1e-300, None)))
+        b = minimize(nll, np.full(K, 1 / K), method="SLSQP", bounds=[(0, 1)] * K,
+                     constraints=[{"type": "eq", "fun": lambda p: p.sum() - 1}],
+                     options={"ftol": 1e-15, "maxiter": 2000}).x
+        b = np.clip(b, 0, None) / np.clip(b, 0, None).sum()
+        pior = max(pior, nll(a) - nll(b))
+print(f"KDEyML SPG x SLSQP: excesso de -log verossimilhança {pior:.1e}")
+assert pior < 1e-6
+
 # 4. EMQ == quapy EMQ.EM
 from quapy.method.aggregative import EMQ as QEMQ
 for K in (3, 10, 26):

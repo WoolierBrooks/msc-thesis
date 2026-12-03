@@ -16,9 +16,11 @@ minimização com a matriz que liga as classes)?
 
 | arquivo | o que faz |
 |---|---|
-| `firat.py` | os quantificadores-base: CC, PCC, EMQ e os seis do Firat (AC, PACC, FM, MS, MM, HDy), com transformações, bins (15), limiares do MS (0 a 0,99) e perdas (L2, L1, Hellinger) do código R do autor |
+| `firat.py` | os quantificadores-base: CC, PCC, EMQ, KDEyML e os seis do Firat (AC, PACC, FM, MS, MM, HDy), com transformações, bins (15), limiares do MS (0 a 0,99) e perdas (L2, L1, Hellinger) do código R do autor |
 | `calibracao.py` | QCal multiclasse e as variantes de normalização (`bruto`, `iso_soma`, `iso_proj`, `firat`, `iso_firat`) |
 | `rodar.py` | o protocolo; importa do exp_056 (`multiclasse_mrq.py`) dados, divisão, classificador e batches de teste, sem alterar nada |
+| `complementar_kdey.py`, `continuar.sh` | KDEyML nas tarefas gravadas antes de ele entrar no código (pasta `resultados_kdey/`); `continuar.sh` espera a rodada principal, refaz falhas e roda o complemento |
+| `conferir_fm.py` | por que o FM do mlquantify (referência da quali) erra mais (`conferencia_fm.md`) |
 | `testes_unitarios.py` | solucionadores contra SLSQP, recuperação exata, projeção no simplex, EMQ contra o do QuaPy |
 | `conferir_piloto.py` | pareamento com as referências da quali e independência entre validação e teste (`conferencia.txt`) |
 | `analisar.py` | análise da rodada completa: Wilcoxon pareado por dataset, Holm entre os 9 quantificadores-base (`<pasta>/relatorio.md`) |
@@ -52,6 +54,29 @@ variante nova de normalização pode ser calculada depois sobre elas, sem refaze
 | `firat` | X (K × K) por mínimos quadrados nos pares de validação, p̂ ≈ Xp; predição = argmin ‖p̂ − Xπ‖² no simplex (normalização combinada sobre as predições) |
 | `iso_firat` | isotônica por classe e depois a normalização combinada sobre z, com X_z de validação cruzada entre as divisões de validação |
 
+## KDEyML (incluído em 02/12/2026, a pedido do aluno)
+
+Mesmo modelo do KDEyML do mlquantify usado na quali: uma KDE gaussiana (bandwidth 0,1) por classe
+sobre os escores out-of-fold, densidades + 1e-10, prevalência = máximo da verossimilhança da
+mistura no batch. O mlquantify maximiza com SLSQP na tolerância padrão; aqui, até a convergência
+por gradiente projetado (problema côncavo, ótimo único; 1,2 ms por batch com 50 classes, contra
+~0,5 s do SLSQP). No cmc (repetição 1, batch 500), o AE médio coincide com o da quali (0,08717); a
+diferença por batch tem mediana 2,8e-6 e máximo 4,8e-5.
+
+O KDEyML entrou no `firat.py` às 23h02 de 02/12, com a rodada completa em andamento: cada tarefa
+abre um processo novo que relê o código, então as tarefas iniciadas depois o incluem, e os 9
+quantificadores anteriores continuam idênticos (conferido no cmc). As tarefas anteriores (cerca de
+150) recebem o KDEyML pelo `complementar_kdey.py`, que refaz a mesma tarefa só com ele.
+
+## FM do mlquantify (conferência pedida pelo aluno)
+
+`conferencia_fm.md` (8 datasets, repetição 1): o FM multiclasse do mlquantify 0.2.1, refeito,
+reproduz a referência da quali batch a batch, e o vetor do batch de teste que ele monta é sempre
+[fração de falsos, fração de verdadeiros, 0, ...] da matriz `escores > prevalências`: o
+`CC().aggregate` conta os valores da matriz booleana como rótulos 0 e 1. Trocar só esse vetor não
+resolve, porque a matriz do FM usa outra regra (uma classe por instância); com a mesma regra nos
+dois lados, o erro fica no nível do FM do Firat.
+
 ## Diferenças em relação aos artigos (decisões deste experimento)
 
 - Firat: escores de treinamento por validação cruzada em 5 partes (no R, 50 divisões ao meio),
@@ -80,8 +105,12 @@ completa com o protocolo padrão: ~180 h de CPU, de 6 a 8 h com 32 processos.
 - Acompanhar: `grep -c ✅ run.log` (1200 tarefas) e `tail run.log`.
 - Parar: `kill -- -<PGID>` (o PGID é o PID do `python rodar.py`; no lançamento, 1568550).
 - Retomar: o mesmo comando; as tarefas com `.npz` gravado são puladas.
+- Continuação agendada às 23h10 de 02/12: `setsid nohup bash continuar.sh 1568550 > continuar.log
+  2>&1 < /dev/null &` (PID 2568803). Ela espera o fim da rodada principal, refaz o que tiver
+  falhado e roda o complemento do KDEyML (`complemento.log`). Para parar tudo: primeiro
+  `kill 2568803` (a continuação), depois `kill -- -1568550` (a rodada principal).
 - Ao terminar: `python conferir_piloto.py resultados && python analisar.py` (grava
-  `resultados/conferencia.txt` e `resultados/relatorio.md`).
+  `resultados/conferencia.txt` e `resultados/relatorio.md`; a análise junta `resultados_kdey/`).
 
 Piloto (repetição 1), nas pastas `piloto_b500`, `piloto_b100` e `piloto_nval10_b500`. Rodou com
 a versão do commit 847f993, de um tamanho de batch por execução e Hellinger por SLSQP. Com o

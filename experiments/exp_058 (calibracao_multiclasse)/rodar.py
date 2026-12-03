@@ -110,6 +110,7 @@ def prevalencias(y, lotes, C):
 
 def run_task(ds_name, source, meta, rep, cfg):
     t0 = time.perf_counter()
+    bases = tuple(cfg.get("bases", BASES))   # complemento: só alguns quantificadores-base
     P._FIT_CACHE.clear()
     rep_seed = P.SEED + rep
     np.random.seed(rep_seed)
@@ -156,38 +157,38 @@ def run_task(ds_name, source, meta, rep, cfg):
         lotes_te = list(P.UPP(batch_size=tam, n_prevalences=P.N_PREV_TEST,
                               repeats=P.UPP_REPEATS, random_state=rep_seed).split(Xte, yte))
         P_te = prevalencias(yte, lotes_te, C)
-        est_te = estimar_todos(oof, ytr, S_te, lotes_te, C)
-        est_val = {b: [] for b in BASES}
+        est_te = estimar_todos(oof, ytr, S_te, lotes_te, C, bases=bases)
+        est_val = {b: [] for b in bases}
         P_val, grupo = [], []
         for k, v in enumerate(val):
             lotes_v = list(P.UPP(batch_size=tam, n_prevalences=cfg["r_val"], repeats=1,
                                  random_state=rep_seed + VAL_UPP_OFFSET + k).split(v["Xv"], v["yv"]))
             P_val.append(prevalencias(v["yv"], lotes_v, C))
             grupo.append(np.full(len(lotes_v), k, np.int8))
-            e = estimar_todos(v["oof"], v["ya"], v["S"], lotes_v, C)
-            for b in BASES:
+            e = estimar_todos(v["oof"], v["ya"], v["S"], lotes_v, C, bases=bases)
+            for b in bases:
                 est_val[b].append(e[b])
         P_val, grupo = np.vstack(P_val), np.concatenate(grupo)
         est_val = {b: np.vstack(x) for b, x in est_val.items()}
         t_est += time.perf_counter() - t1
 
         t1 = time.perf_counter()
-        erros = np.empty((len(BASES), len(VARIANTES), len(lotes_te)), np.float32)
-        for i, b in enumerate(BASES):
+        erros = np.empty((len(bases), len(VARIANTES), len(lotes_te)), np.float32)
+        for i, b in enumerate(bases):
             cal = Calibrador(est_val[b], P_val, grupo).aplicar(est_te[b])
             for j, vv in enumerate(VARIANTES):
                 erros[i, j] = np.abs(cal[vv] - P_te).mean(axis=1)
         t_cal += time.perf_counter() - t1
         R[tam] = dict(erros=erros, P_te=P_te, P_val=P_val, grupo=grupo,
-                      est_te=np.stack([est_te[b] for b in BASES]),
-                      est_val=np.stack([est_val[b] for b in BASES]))
+                      est_te=np.stack([est_te[b] for b in bases]),
+                      est_val=np.stack([est_val[b] for b in bases]))
 
     tams = list(cfg["tamanhos"])
     arq = nome_arquivo(ds_name, rep, cfg["saida"])
     os.makedirs(os.path.dirname(arq), exist_ok=True)
     np.savez_compressed(
         arq + ".tmp.npz",
-        tamanhos=np.array(tams), bases=np.array(BASES), variantes=np.array(VARIANTES),
+        tamanhos=np.array(tams), bases=np.array(bases), variantes=np.array(VARIANTES),
         erros=np.stack([R[t]["erros"] for t in tams]),
         est_te=np.stack([R[t]["est_te"] for t in tams]).astype(np.float32),
         P_te=np.stack([R[t]["P_te"] for t in tams]).astype(np.float32),
@@ -200,7 +201,7 @@ def run_task(ds_name, source, meta, rep, cfg):
     os.replace(arq + ".tmp.npz", arq)
     linhas = pd.DataFrame([dict(dataset=ds_name, repetition=rep + 1, n_classes=C, batch=t, base=b,
                                 variante=v, ae=float(R[t]["erros"][i, j].mean()))
-                           for t in tams for i, b in enumerate(BASES)
+                           for t in tams for i, b in enumerate(bases)
                            for j, v in enumerate(VARIANTES)])
     return ds_name, rep, linhas, avisos, time.perf_counter() - t0, t_fit, t_est, t_cal
 
