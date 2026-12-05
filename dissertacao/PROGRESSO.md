@@ -16,7 +16,7 @@ Histórico da qualificação: [../quali/PROGRESSO.md](../quali/PROGRESSO.md).
 | D5 Multiclasse | aguarda D1–D4 | |
 | C1 Reunião de 30/11: transcrição e resumo | concluída | 02/12/2026 |
 | C2 exp_058: calibração multiclasse (QCal + Firat), código e piloto | concluída | 02/12/2026 |
-| C3 exp_058: rodada completa (40 datasets × 30 repetições, batches de 500 e 100) | rodando desde 02/12 17h30 | |
+| C3 exp_058: rodada completa (40 datasets × 30 repetições, batches de 500 e 100) | 39 datasets prontos; isolet rodando de novo (04/12) | 04/12/2026 |
 
 D1, D3 e D4 (metacaracterísticas) ficam suspensas desde a reunião de 30/11/2026 (confirmado pelo
 aluno em 02/12/2026); a prioridade passou a ser a linha C.
@@ -134,7 +134,7 @@ COLOCACOES_BANCA.md.
 exp_058: quais variantes de normalização entram no texto (depois dos resultados); o que fazer
 com a referência FM da quali no multiclasse, que tem erro de implementação (ver abaixo): trocá-la
 pelo FM do Firat, só registrar, e se avisa o autor do mlquantify; prazo para testar a calibração
-multiclasse, a combinar com o orientador (ele sugeriu a volta das férias).
+multiclasse: fim de dezembro de 2026 (decisão do aluno em 04/12/2026).
 
 ## Decisões e conferências de 02/12/2026 (noite)
 
@@ -168,3 +168,26 @@ acompanhar, parar e retomar no README). Estimativa: ~240 h de CPU, cerca de 15 h
 processos. Antes de lançar, um teste de regressão no cmc mostrou que a versão com os dois
 tamanhos reproduz os pilotos (README). Ao terminar: `python conferir_piloto.py resultados &&
 python analisar.py`.
+
+## Resultados do exp_058 (04/12/2026)
+
+- Rodada principal: 1170 de 1200 tarefas em 16,5 h (02/12 17h30 a 03/12 10h); complemento do
+  KDEyML: 154 tarefas em 6,4 h, sem falhas. As 30 tarefas do isolet falharam no KDEyML: as
+  densidades da KDE chegam a 4e15 nesse dataset e a projeção no simplex perdia a precisão. Corrigido
+  em `kdey_simplex` (projeta v − max(v), mesma projeção; teste unitário com densidades de 1e-21 a
+  4e15) e relançado em 04/12 23h10 (`run_isolet.log`), com a máquina dividida com outros dois
+  usuários.
+- Relatório (`resultados/relatorio.md`, 39 datasets × 30 repetições): a isotônica com divisão pela
+  soma reduz o AE médio dos 10 quantificadores nos dois tamanhos; com batch 100 a redução é
+  significativa nos 10 (Wilcoxon, Holm); com batch 500, em CC, PCC, EMQ, HDy e KDEyML, e não
+  significativa em AC, PACC, FM, MS e MM. A normalização combinada do Firat sobre as predições
+  erra significativamente mais que a isolada em quase todos os casos. Projeção no simplex × soma:
+  sem diferença significativa, salvo o FM com batch 100 (−0,4%).
+- Página para o orientador: `gerar_pagina.py` gera `pagina/calibracao_multiclasse.html` a partir dos
+  resultados; publicada como artefato privado em https://claude.ai/artifact/V3ZcXzv5KYg8Mpy58CtmLN
+  (o aluno precisa compartilhar pelo menu Share). Quando o isolet terminar: `python analisar.py &&
+  python gerar_pagina.py` e publicar de novo no mesmo endereço.
+- FM: é o método de Friedman (2014); o Firat o reescreveu no arcabouço dele. A implementação do
+  exp_058 é a do código R do Firat, fiel à definição de Friedman.
+- Um artefato vazio do tipo "Data" (https://claude.ai/artifact/9Cyz2kprWddjizven2mqNR) foi criado e
+  abandonado em favor da página gerada por script; apagar se o aluno quiser.

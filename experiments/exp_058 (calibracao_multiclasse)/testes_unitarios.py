@@ -87,3 +87,16 @@ for K in (3, 10, 26):
     b = QEMQ.EM(prior, P)[0]
     assert np.abs(a - b).max() < 1e-12, (a, b)
 print("EMQ igual ao quapy EMQ.EM: ok")
+
+# 5. KDEyML com densidades de escalas muito diferentes (caso do isolet: até 4e15)
+for K in (26, 50):
+    for _ in range(5):
+        L = np.exp(rng.uniform(-48, 36, size=(K, 500))) + KDE_EPS
+        a = kdey_simplex(L)
+        nll = lambda x: -np.sum(np.log(np.clip(x @ L, 1e-300, None)))
+        b = minimize(nll, np.full(K, 1 / K), method="SLSQP", bounds=[(0, 1)] * K,
+                     constraints=[{"type": "eq", "fun": lambda p: p.sum() - 1}],
+                     options={"ftol": 1e-15, "maxiter": 2000}).x
+        b = np.clip(b, 0, None) / np.clip(b, 0, None).sum()
+        assert np.isfinite(a).all() and abs(a.sum() - 1) < 1e-9 and nll(a) <= nll(b) + 1e-6 * abs(nll(b))
+print("KDEyML com densidades de 1e-21 a 4e15: ok")

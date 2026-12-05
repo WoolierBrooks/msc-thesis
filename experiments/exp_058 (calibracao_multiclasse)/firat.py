@@ -172,7 +172,9 @@ def kdey_simplex(L, maxit=5000, tol=1e-10, M=10):
 
     L: densidades (K x n) de cada classe em cada instância do batch, já com KDE_EPS. Gradiente
     projetado espectral não monótono (Birgin, Martínez e Raydan, 2000), do ponto uniforme, como o
-    SLSQP do mlquantify; se não convergir, cai no SLSQP com tolerância apertada."""
+    SLSQP do mlquantify; se não convergir, cai no SLSQP com tolerância apertada. Projeta v - max(v)
+    em vez de v (a projeção é a mesma): no isolet as densidades chegam a 4e15 e, sem isso, a
+    projeção perdia toda a precisão (falha das 30 tarefas do isolet na rodada de 02-03/12)."""
     K = L.shape[0]
 
     def f(a):
@@ -184,9 +186,14 @@ def kdey_simplex(L, maxit=5000, tol=1e-10, M=10):
     x = _uniforme(K)
     fx, gx, hist, alpha = f(x), g(x), [], 1.0 / max(1.0, np.abs(g(x)).max())
     hist.append(fx)
+    convergiu = False
     for _ in range(maxit):
-        d = proj_simplex(x - alpha * gx) - x
+        v = x - alpha * gx
+        d = proj_simplex(v - v.max()) - x   # a projeção não muda com a translação; evita perda de
+        if not np.all(np.isfinite(d)):      # precisão quando as densidades são enormes (isolet)
+            break
         if np.abs(d).max() < tol:
+            convergiu = True
             break
         fmax, gd, lam = max(hist[-M:]), gx @ d, 1.0
         while True:
@@ -201,7 +208,7 @@ def kdey_simplex(L, maxit=5000, tol=1e-10, M=10):
         alpha = min(1e10, max(1e-10, (s_ @ s_) / syv)) if syv > 0 else 1e10
         x, fx, gx = xn, fn, gn
         hist.append(fx)
-    else:
+    if not convergiu:
         cons = [{"type": "eq", "fun": lambda p: p.sum() - 1.0, "jac": lambda p: np.ones(K)}]
         x = minimize(f, _uniforme(K), jac=g, method="SLSQP", bounds=[(0, 1)] * K,
                      constraints=cons, options={"maxiter": 1000, "ftol": 1e-15}).x

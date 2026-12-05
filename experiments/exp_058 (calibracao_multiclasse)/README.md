@@ -23,6 +23,7 @@ minimização com a matriz que liga as classes)?
 | `conferir_fm.py` | por que o FM do mlquantify (referência da quali) erra mais (`conferencia_fm.md`) |
 | `testes_unitarios.py` | solucionadores contra SLSQP, recuperação exata, projeção no simplex, EMQ contra o do QuaPy |
 | `conferir_piloto.py` | pareamento com as referências da quali e independência entre validação e teste (`conferencia.txt`) |
+| `gerar_pagina.py`, `pagina/modelo.html` | página de resultados (`pagina/calibracao_multiclasse.html`), com médias e testes calculados de `resultados/` |
 | `analisar.py` | análise da rodada completa: Wilcoxon pareado por dataset, Holm entre os 9 quantificadores-base (`<pasta>/relatorio.md`) |
 | `analisar_piloto.py`, `comparar_protocolos.py` | relatórios do piloto (`relatorio_piloto.md`, `comparacao_protocolos.md`) |
 
@@ -125,3 +126,8 @@ código atual, os comandos equivalentes são:
 Teste de regressão (02/12/2026): a versão atual, com `--tamanhos 500 100`, reproduz no cmc os dois
 pilotos com diferença zero em 8 dos 9 quantificadores; no HDy, as estimativas brutas diferem em até
 1,2e-7 (troca do SLSQP pelo SPG) e o AE médio de cada variante é igual até a 6ª casa.
+
+04/12/2026: rodada principal e complemento concluídos, salvo as 30 tarefas do isolet, que falharam
+no KDEyML por perda de precisão na projeção no simplex (densidades de até 4e15). Corrigido em
+`kdey_simplex` e relançado: `python rodar.py --workers 16 --mem-gb 70 --datasets isolet`
+(`run_isolet.log`). Depois: `python analisar.py && python gerar_pagina.py`.

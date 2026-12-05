@@ -1,0 +1,345 @@
+<title>Calibração de quantificadores multiclasse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: relatório de uma coluna (~72ch), gráficos na largura do texto; números em mono tabular. */
+:root {
+  --bg: #f7f9fb; --surface: #ffffff; --fg: #16202a; --muted: #56636f; --rule: #dbe2e8; --grid: #e9eef2;
+  --s-base: #8b959e; --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  --gain: #257de0; --loss: #ec4647;
+  --ok: #0a7d1f; --bad: #c22f30; --neutral-pill: #eef1f4;
+  --font-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111519; --surface: #171c21; --fg: #e6ebef; --muted: #9ba6af; --rule: #2a323a; --grid: #222a31;
+  --s-base: #7f8a93; --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --gain: #338ced; --loss: #eb6263; --ok: #3cc457; --bad: #f07474; --neutral-pill: #232a31;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111519; --surface: #171c21; --fg: #e6ebef; --muted: #9ba6af; --rule: #2a323a; --grid: #222a31;
+  --s-base: #7f8a93; --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --gain: #338ced; --loss: #eb6263; --ok: #3cc457; --bad: #f07474; --neutral-pill: #232a31;
+  color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-text); font-size: 15px; line-height: 1.55; }
+.pg { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; display: grid; gap: 40px; }
+.olho { font: 500 12px/1.4 var(--font-num); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; font-weight: 600; margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font-size: 21px; font-weight: 600; margin: 0 0 6px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+p { margin: 0; max-width: 70ch; }
+.lead { font-size: 17px; color: var(--fg); }
+.sub { color: var(--muted); max-width: 70ch; margin-top: 4px; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+.status b { color: var(--fg); font-weight: 500; }
+.aviso { border-left: 3px solid var(--s2); padding: 6px 12px; background: var(--surface); font-size: 14px; margin-top: 14px; max-width: 70ch; }
+.achados { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.achado { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; min-width: 0; }
+.achado .k { font: 500 11px/1.3 var(--font-num); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.achado p { font-size: 14.5px; }
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; position: sticky; top: env(safe-area-inset-top, 0px);
+  background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.controles label { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg button { font: 500 13px var(--font-text); border: 0; background: var(--surface); color: var(--fg); padding: 6px 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.seg button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+select { font: 14px var(--font-text); color: var(--fg); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; max-width: 100%; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.paineis { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 8px; }
+.painel { min-width: 0; }
+.painel h3 { font-size: 13px; font-weight: 500; color: var(--muted); }
+.grafico { width: 100%; min-width: 0; }
+svg text { fill: var(--muted); font-family: var(--font-num); font-size: 11px; }
+svg .rot { fill: var(--fg); font-family: var(--font-text); font-size: 12.5px; }
+.tabela { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 600px; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-weight: 500; color: var(--muted); font-size: 12px; }
+td:first-child, th:first-child { text-align: left; }
+td.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--neutral-pill); color: var(--muted); }
+.pill.ok { color: var(--ok); } .pill.bad { color: var(--bad); }
+.bloco { display: grid; gap: 22px; }
+details { border-top: 1px solid var(--rule); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 500; }
+dl { display: grid; grid-template-columns: minmax(130px, max-content) 1fr; gap: 8px 18px; margin: 0; font-size: 14px; }
+dt { color: var(--muted); } dd { margin: 0; min-width: 0; }
+.tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--fg); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; box-shadow: 0 4px 16px rgba(0,0,0,.12); max-width: 280px; }
+.tip b { font-weight: 600; }
+footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="pg">
+  <header>
+    <p class="olho">exp_058 · reunião de orientação de 30/11/2026</p>
+    <h1>Calibração de quantificadores multiclasse</h1>
+    <p class="lead">Depois de calibrar a estimativa de cada classe com regressão isotônica (QCal), o vetor deixa de somar 1. É melhor corrigi-lo dividindo pela soma (normalização isolada) ou com a regressão no simplex do Firat (normalização combinada)?</p>
+    <div class="status" id="status"></div>
+    <div id="aviso"></div>
+  </header>
+
+  <section aria-labelledby="t-achados">
+    <h2 id="t-achados">O que os resultados dizem</h2>
+    <p class="sub">Erro absoluto médio (AE) por dataset, comparado com Wilcoxon pareado e correção de Holm entre os 10 quantificadores.</p>
+    <div class="achados" id="achados" style="margin-top:14px"></div>
+  </section>
+
+  <div class="controles" role="group" aria-label="Tamanho do batch">
+    <label id="l-batch">Tamanho do batch (gráfico dataset a dataset e tabelas)</label>
+    <div class="seg" id="seg-batch" aria-labelledby="l-batch"></div>
+  </div>
+
+  <section aria-labelledby="t-medias" id="sec-medias">
+    <h2 id="t-medias">Erro médio de cada quantificador</h2>
+    <p class="sub">Média do AE entre os datasets, para cada quantificador-base e forma de calibração. A linha liga o quantificador sem calibração à versão com isotônica e divisão pela soma.</p>
+    <div class="legenda" id="leg-medias"></div>
+    <div class="paineis" id="paineis-medias"></div>
+  </section>
+
+  <section aria-labelledby="t-dist" id="sec-dist">
+    <h2 id="t-dist">Dataset a dataset</h2>
+    <p class="sub">Cada ponto é um dataset (média das 30 repetições). À esquerda do zero, a primeira forma erra menos que a segunda. O traço vertical é a mediana entre os datasets.</p>
+    <div class="controles" style="position:static;border:0;padding-block:12px 0">
+      <label for="sel-comp">Comparação</label>
+      <select id="sel-comp"></select>
+    </div>
+    <div class="legenda" id="leg-dist"></div>
+    <div class="grafico" id="g-dist"></div>
+  </section>
+
+  <section aria-labelledby="t-testes" id="sec-testes">
+    <h2 id="t-testes">Testes estatísticos</h2>
+    <p class="sub">Uma linha por quantificador-base. Variação: AE médio da primeira forma em relação ao da segunda. Ganha/perde: em quantos datasets a primeira erra menos/mais. Diferença sem significância está marcada como tal.</p>
+    <div class="bloco" id="testes" style="margin-top:16px"></div>
+  </section>
+
+  <section aria-labelledby="t-fm" id="sec-fm">
+    <h2 id="t-fm">FM: de quem é e qual implementação</h2>
+    <p>O FM é o método de <b>Friedman</b> (2014), não do Firat. O Firat o reescreveu no seu arcabouço (Tabela 1 do artigo), com o indicador 1[escore da classe ≥ prevalência de treino da classe] e mínimos quadrados no simplex. Os resultados acima usam essa implementação, a do código R do autor, que segue a definição de Friedman.</p>
+    <p style="margin-top:10px">O FM do mlquantify 0.2.1, usado como referência multiclasse na qualificação, monta errado o vetor do batch de teste (conta a matriz de verdadeiro/falso como rótulos 0 e 1). Conferência na repetição 1, batches de 500:</p>
+    <div class="tabela" id="t-fm-tab"></div>
+  </section>
+
+  <section aria-labelledby="t-metodo" id="sec-metodo">
+    <h2 id="t-metodo">Como foi medido</h2>
+    <dl id="metodo" style="margin-top:12px"></dl>
+  </section>
+
+  <footer id="rodape"></footer>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script>
+const DADOS = /*DADOS*/null;
+const ROT = { bruto: "sem calibração", iso_soma: "isotônica + soma", iso_proj: "isotônica + projeção",
+  firat: "Firat (combinada)", iso_firat: "isotônica + Firat" };
+const ROT_LONGO = { bruto: "sem calibração", iso_soma: "isotônica + divisão pela soma (normalização isolada)",
+  iso_proj: "isotônica + projeção no simplex", firat: "Firat sobre as predições (normalização combinada)",
+  iso_firat: "isotônica + Firat (as duas ideias)" };
+const SERIES = [
+  { v: "bruto", cor: "--s-base", forma: "anel" },
+  { v: "iso_soma", cor: "--s1", forma: "circulo" },
+  { v: "firat", cor: "--s2", forma: "quadrado" },
+  { v: "iso_firat", cor: "--s3", forma: "losango" } ];
+const COMPS = [["iso_soma", "bruto"], ["firat", "iso_soma"], ["iso_firat", "iso_soma"], ["iso_proj", "iso_soma"],
+  ["iso_proj", "bruto"], ["firat", "bruto"], ["iso_firat", "bruto"]];
+const TAMS = Object.keys(DADOS.medias).sort((a, b) => a - b);
+let tam = TAMS[TAMS.length - 1], comp = "iso_soma|bruto";
+
+const fmtAE = x => x.toLocaleString("pt-BR", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+const fmtPct = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+const fmtP = p => p < 0.001 ? p.toExponential(1).replace(".", ",") : p.toLocaleString("pt-BR", { maximumFractionDigits: 3 });
+const cor = t => getComputedStyle(document.documentElement).getPropertyValue(t).trim();
+const el = (tag, attrs = {}, kids = []) => { const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "text" ? (e.textContent = v) : e.setAttribute(k, v);
+  for (const k of kids) e.append(k); return e; };
+const NS = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+
+/* ---------- dica (tooltip) ---------- */
+const tip = document.getElementById("tip");
+function mostrar(ev, linhas) { tip.replaceChildren(...linhas.map((l, i) => { const d = el("div"); if (i === 0) d.append(el("b", { text: l })); else d.textContent = l; return d; }));
+  tip.hidden = false; const r = tip.getBoundingClientRect(); let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px"; }
+const esconder = () => { tip.hidden = true; };
+
+function marcador(forma, x, y, r, c) {
+  if (forma === "quadrado") return sv("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, rx: 1.5, fill: c, stroke: cor("--surface"), "stroke-width": 1.5 });
+  if (forma === "losango") return sv("path", { d: `M${x} ${y - r - 1.5}L${x + r + 1.5} ${y}L${x} ${y + r + 1.5}L${x - r - 1.5} ${y}Z`, fill: c, stroke: cor("--surface"), "stroke-width": 1.5 });
+  if (forma === "anel") return sv("circle", { cx: x, cy: y, r: r - 0.5, fill: cor("--surface"), stroke: c, "stroke-width": 2 });
+  return sv("circle", { cx: x, cy: y, r, fill: c, stroke: cor("--surface"), "stroke-width": 1.5 });
+}
+function legendaSerie(id, itens) {
+  const L = document.getElementById(id); L.replaceChildren();
+  for (const it of itens) { const s = sv("svg", { width: 16, height: 16, viewBox: "0 0 16 16", "aria-hidden": "true" });
+    s.append(it.desenho(8, 8)); L.append(el("span", {}, [s, document.createTextNode(it.rotulo)])); }
+}
+function ticks(max, n = 5) { const passo = [0.005, 0.01, 0.02, 0.025, 0.05].find(p => max / p <= n) || 0.05;
+  const t = []; for (let v = 0; v <= max + 1e-12; v += passo) t.push(+v.toFixed(4)); return t; }
+
+/* ---------- status ---------- */
+function status() {
+  const S = document.getElementById("status");
+  const itens = [[`${DADOS.n_datasets} de ${DADOS.n_esperados}`, " datasets"], [`${DADOS.n_rep}`, " repetições cada"],
+    [`${DADOS.classes[0]} a ${DADOS.classes[1]}`, " classes"], [`${DADOS.bases.length}`, " quantificadores-base"],
+    ["batches de " + TAMS.join(" e "), ""]];
+  S.replaceChildren(...itens.map(([b, t]) => el("span", {}, [el("b", { text: b }), document.createTextNode(t)])));
+  if (DADOS.faltando.length) document.getElementById("aviso").replaceChildren(el("p", { class: "aviso",
+    text: `Ainda rodando: ${DADOS.faltando.join(", ")}. Os números abaixo usam os ${DADOS.n_datasets} datasets completos e mudam um pouco quando ${DADOS.faltando.length > 1 ? "eles entrarem" : "ele entrar"}.` }));
+}
+
+/* ---------- achados (calculados dos testes) ---------- */
+function achados() {
+  const A = document.getElementById("achados"); A.replaceChildren();
+  const nB = DADOS.bases.length, partes = [];
+  const reduz = TAMS.map(t => { const r = DADOS.testes[t]["iso_soma|bruto"];
+    return `batch ${t}: menor em ${r.filter(x => x.delta < 0).length} de ${nB}, com significância em ${r.filter(x => x.sig && x.delta < 0).length}`; });
+  partes.push(["Isotônica + soma × sem calibração", `A regressão isotônica por classe, com divisão pela soma, reduz o erro médio dos quantificadores (${reduz.join("; ")}).`]);
+  const pior = TAMS.map(t => { const r = DADOS.testes[t]["firat|iso_soma"];
+    const ds = r.map(x => x.delta); return `batch ${t}: maior em ${r.filter(x => x.sig && x.delta > 0).length} de ${nB} com significância, de ${fmtPct(Math.min(...ds))} a ${fmtPct(Math.max(...ds))}`; });
+  partes.push(["Combinada (Firat) × isolada", `A normalização combinada do Firat, aplicada às predições, erra mais que a isolada (${pior.join("; ")}).`]);
+  const proj = TAMS.flatMap(t => DADOS.testes[t]["iso_proj|iso_soma"]);
+  const maxd = Math.max(...proj.map(x => Math.abs(x.delta)));
+  partes.push(["Projeção × soma", `Projetar no simplex em vez de dividir pela soma muda pouco: diferença significativa em ${proj.filter(x => x.sig).length} de ${proj.length} comparações, nenhuma acima de ${fmtPct(maxd).replace("+", "")} no erro médio.`]);
+  const melhor = TAMS.map(t => { let best = null; for (const b of DADOS.bases) for (const v of DADOS.variantes) {
+      const x = DADOS.medias[t][b][v]; if (!best || x < best.x) best = { b, v, x }; }
+    return `batch ${t}: ${best.b} + ${ROT[best.v]} (${fmtAE(best.x)})`; });
+  partes.push(["Menor erro médio", `A combinação com menor AE médio entre os datasets é ${melhor.join("; ")}.`]);
+  for (const [k, t] of partes) A.append(el("div", { class: "achado" }, [el("span", { class: "k", text: k }), el("p", { text: t })]));
+}
+
+/* ---------- gráfico 1: médias por quantificador ---------- */
+function graficoMedias() {
+  const P = document.getElementById("paineis-medias"); P.replaceChildren();
+  legendaSerie("leg-medias", SERIES.map(s => ({ rotulo: ROT[s.v], desenho: (x, y) => marcador(s.forma, x, y, 5, cor(s.cor)) })));
+  const xmax = Math.max(...TAMS.flatMap(t => DADOS.bases.flatMap(b => SERIES.map(s => DADOS.medias[t][b][s.v])))) * 1.06;
+  for (const t of TAMS) {
+    const box = el("div", { class: "painel" }, [el("h3", { text: `Batches de ${t}` })]);
+    const g = el("div", { class: "grafico" }); box.append(g); P.append(box);
+    const W = Math.max(280, g.clientWidth || 460), esq = 64, dir = 14, topo = 6, linha = 30, H = topo + linha * DADOS.bases.length + 30;
+    const x = v => esq + (W - esq - dir) * v / xmax;
+    const s = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `AE médio por quantificador, batches de ${t}` });
+    for (const tk of ticks(xmax)) { s.append(sv("line", { x1: x(tk), x2: x(tk), y1: topo, y2: H - 24, stroke: cor("--grid"), "stroke-width": 1 }));
+      const tx = sv("text", { x: x(tk), y: H - 8, "text-anchor": "middle" }); tx.textContent = tk.toLocaleString("pt-BR", { minimumFractionDigits: 2 }); s.append(tx); }
+    DADOS.bases.forEach((b, i) => { const y = topo + linha * i + linha / 2, m = DADOS.medias[t][b];
+      const rt = sv("text", { x: 0, y: y + 4, class: "rot" }); rt.textContent = b; s.append(rt);
+      s.append(sv("line", { x1: x(m.bruto), x2: x(m.iso_soma), y1: y, y2: y, stroke: cor("--s-base"), "stroke-width": 2, "stroke-linecap": "round", opacity: .55 }));
+      for (const se of SERIES) { const cx = x(m[se.v]); s.append(marcador(se.forma, cx, y, 5, cor(se.cor)));
+        const alvo = sv("circle", { cx, cy: y, r: 11, fill: "transparent", tabindex: 0 });
+        const linhas = [`${b} · ${ROT[se.v]}`, `AE médio ${fmtAE(m[se.v])} (batch ${t})`];
+        if (se.v !== "bruto") linhas.push(`${fmtPct(m[se.v] / m.bruto - 1)} em relação ao sem calibração`);
+        alvo.addEventListener("mouseenter", ev => mostrar(ev, linhas)); alvo.addEventListener("mousemove", ev => mostrar(ev, linhas));
+        alvo.addEventListener("mouseleave", esconder); alvo.addEventListener("focus", () => { const r = alvo.getBoundingClientRect(); mostrar({ clientX: r.right, clientY: r.bottom }, linhas); });
+        alvo.addEventListener("blur", esconder); s.append(alvo); } });
+    const ax = sv("text", { x: W - dir, y: H - 8, "text-anchor": "end" }); ax.textContent = ""; s.append(ax);
+    g.append(s);
+  }
+}
+
+/* ---------- gráfico 2: dataset a dataset ---------- */
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
+function graficoDist() {
+  const [a, b] = comp.split("|"), ia = DADOS.variantes.indexOf(a) + 3, ib = DADOS.variantes.indexOf(b) + 3;
+  const linhasDS = DADOS.por_dataset[tam];
+  const G = document.getElementById("g-dist"); G.replaceChildren();
+  legendaSerie("leg-dist", [{ rotulo: `${ROT[a]} erra menos`, desenho: (x, y) => sv("circle", { cx: x, cy: y, r: 4, fill: cor("--gain") }) },
+    { rotulo: `${ROT[a]} erra mais`, desenho: (x, y) => sv("circle", { cx: x, cy: y, r: 4, fill: cor("--loss") }) },
+    { rotulo: "mediana", desenho: (x, y) => sv("line", { x1: x, x2: x, y1: y - 7, y2: y + 7, stroke: cor("--fg"), "stroke-width": 2 }) }]);
+  const pts = linhasDS.map(r => ({ ds: r[0], C: r[1], base: r[2], va: r[ia], vb: r[ib], q: Math.log2(r[ia] / r[ib]) })).filter(p => isFinite(p.q));
+  const lim = Math.min(2.5, Math.max(1, ...pts.map(p => Math.abs(p.q))) * 1.05);
+  const W = Math.max(300, G.clientWidth || 900), esq = 64, dir = 14, topo = 6, linha = 34, H = topo + linha * DADOS.bases.length + 30;
+  const clamp = q => Math.max(-lim, Math.min(lim, q)), x = q => esq + (W - esq - dir) * (clamp(q) + lim) / (2 * lim);
+  const s = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Variação por dataset: ${ROT[a]} contra ${ROT[b]}, batches de ${tam}` });
+  for (const r of [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4]) { const q = Math.log2(r); if (Math.abs(q) > lim) continue;
+    s.append(sv("line", { x1: x(q), x2: x(q), y1: topo, y2: H - 24, stroke: r === 1 ? cor("--muted") : cor("--grid"), "stroke-width": r === 1 ? 1.2 : 1 }));
+    const tx = sv("text", { x: x(q), y: H - 8, "text-anchor": "middle" }); tx.textContent = r === 1 ? "0%" : fmtPct(r - 1).replace(",0", ""); s.append(tx); }
+  DADOS.bases.forEach((base, i) => { const y0 = topo + linha * i + linha / 2;
+    const rt = sv("text", { x: 0, y: y0 + 4, class: "rot" }); rt.textContent = base; s.append(rt);
+    const ps = pts.filter(p => p.base === base);
+    for (const p of ps) { const cy = y0 + (hash(p.ds) - 0.5) * (linha - 12), cx = x(p.q);
+      const c = sv("circle", { cx, cy, r: 3.6, fill: cor(p.q < 0 ? "--gain" : "--loss"), opacity: .85, stroke: cor("--surface"), "stroke-width": 1 }); s.append(c);
+      const alvo = sv("circle", { cx, cy, r: 8, fill: "transparent" });
+      const L = [`${p.ds} (${p.C} classes) · ${base}`, `${ROT[a]}: ${fmtAE(p.va)}`, `${ROT[b]}: ${fmtAE(p.vb)}`, `variação ${fmtPct(p.va / p.vb - 1)}`];
+      alvo.addEventListener("mouseenter", ev => mostrar(ev, L)); alvo.addEventListener("mousemove", ev => mostrar(ev, L)); alvo.addEventListener("mouseleave", esconder); s.append(alvo); }
+    const qs = ps.map(p => p.q).sort((u, v) => u - v), med = qs.length % 2 ? qs[(qs.length - 1) / 2] : (qs[qs.length / 2 - 1] + qs[qs.length / 2]) / 2;
+    s.append(sv("line", { x1: x(med), x2: x(med), y1: y0 - linha / 2 + 4, y2: y0 + linha / 2 - 4, stroke: cor("--fg"), "stroke-width": 2, "stroke-linecap": "round" })); });
+  G.append(s);
+}
+
+/* ---------- tabelas ---------- */
+function pill(r) { if (!r.sig) return el("span", { class: "pill", text: "sem diferença significativa" });
+  return r.delta < 0 ? el("span", { class: "pill ok", text: "▼ menor, significativo" }) : el("span", { class: "pill bad", text: "▲ maior, significativo" }); }
+function tabelaComp(a, b) {
+  const rows = DADOS.testes[tam][`${a}|${b}`];
+  const t = el("table"), cab = el("tr");
+  for (const h of ["Quantificador", `AE ${ROT[a]}`, `AE ${ROT[b]}`, "Variação", "Ganha/perde", "p (Holm)", "Conclusão"]) cab.append(el("th", { scope: "col", text: h }));
+  t.append(el("thead", {}, [cab])); const tb = el("tbody");
+  for (const r of rows) { const tr = el("tr");
+    tr.append(el("td", { text: r.base }), el("td", { class: "num", text: fmtAE(r.a) }), el("td", { class: "num", text: fmtAE(r.b) }),
+      el("td", { class: "num", text: fmtPct(r.delta) }), el("td", { class: "num", text: `${r.ganha}/${r.perde}` }),
+      el("td", { class: "num", text: fmtP(r.p) }), el("td", {}, [pill(r)])); tb.append(tr); }
+  t.append(tb); return el("div", { class: "tabela" }, [t]);
+}
+function tabelas() {
+  const T = document.getElementById("testes"); T.replaceChildren();
+  const blocos = [["A calibração isotônica ajuda?", [["iso_soma", "bruto"]]],
+    ["Normalização combinada contra isolada", [["firat", "iso_soma"], ["iso_firat", "iso_soma"]]],
+    ["Controle: projeção no simplex contra divisão pela soma", [["iso_proj", "iso_soma"]]]];
+  for (const [titulo, cs] of blocos) { const d = el("div", {}, [el("h3", { text: `${titulo} (batches de ${tam})` })]);
+    for (const [a, b] of cs) { if (cs.length > 1) d.append(el("p", { class: "sub", text: `${ROT_LONGO[a]} × ${ROT_LONGO[b]}` })); d.append(tabelaComp(a, b)); } T.append(d); }
+  const det = el("details", {}, [el("summary", { text: "Outras comparações com o quantificador sem calibração" })]);
+  for (const [a, b] of [["iso_proj", "bruto"], ["firat", "bruto"], ["iso_firat", "bruto"]]) {
+    det.append(el("p", { class: "sub", text: `${ROT_LONGO[a]} × sem calibração`, style: "margin-top:14px" }), tabelaComp(a, b)); }
+  T.append(det);
+}
+function tabelaFM() {
+  const t = el("table"), cab = el("tr");
+  for (const h of ["Dataset", "Classes", "FM do mlquantify (quali)", "mlquantify com a regra da matriz nos dois lados", "FM de Friedman, código do Firat (exp_058)"]) cab.append(el("th", { scope: "col", text: h }));
+  t.append(el("thead", {}, [cab])); const tb = el("tbody");
+  for (const r of DADOS.fm) { const tr = el("tr");
+    tr.append(el("td", { text: r.dataset }), el("td", { class: "num", text: r.C }), el("td", { class: "num", text: fmtAE(r.ml) }),
+      el("td", { class: "num", text: fmtAE(r.corrigido) }), el("td", { class: "num", text: fmtAE(r.firat) })); tb.append(tr); }
+  t.append(tb); document.getElementById("t-fm-tab").replaceChildren(t);
+}
+function metodo() {
+  const itens = [["Pergunta", "Reunião de 30/11/2026: unir o QCal (regressão isotônica sobre a estimativa do quantificador; Lorena, Maletzke e Zalewski) ao arcabouço do Firat (2016) no multiclasse, comparando normalização isolada e combinada."],
+    ["Dados", `${DADOS.n_esperados} datasets multiclasse (UCI via QuaPy e CSVs locais), ${DADOS.classes[0]} a ${DADOS.classes[1]} classes, ${DADOS.n_rep} repetições; protocolo do exp_055/056 sem alteração.`],
+    ["Classificador", "Regressão logística; divisão 70/30 estratificada; escores de treino por validação cruzada em 5 partes."],
+    ["Quantificadores-base", "CC, PCC, EMQ, KDEyML e os seis do Firat (AC, PACC, FM, MS, MM, HDy), com bins, limiares e perdas do código R do autor."],
+    ["Calibração (QCal)", "3 divisões 70/30 do treino; em cada uma, 1100 batches de validação do mesmo tamanho dos de teste; os pares (estimativa, prevalência real) ajustam a calibração."],
+    ...DADOS.variantes.map(v => [ROT[v], ROT_LONGO[v] + "."]),
+    ["Batches de teste", `1000 por repetição, sorteados pelo protocolo UPP. Os de 500 são os mesmos da qualificação (comparação pareada); os de 100 são os do artigo do QCal.`],
+    ["Medida", "AE de cada batch (média do erro absoluto entre as classes), média nos 1000 batches de cada repetição, média das repetições: um valor por dataset. Gráficos mostram a média entre os datasets."],
+    ["Testes", "Wilcoxon pareado bilateral por dataset, α = 0,05, correção de Holm entre os 10 quantificadores de cada comparação."]];
+  document.getElementById("metodo").replaceChildren(...itens.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })]));
+  const dt = new Date(DADOS.gerado);
+  document.getElementById("rodape").textContent = `Gerado por gerar_pagina.py a partir de resultados/medias.csv em ${dt.toLocaleString("pt-BR")}. Código: experiments/exp_058 (calibracao_multiclasse), branch quali.`;
+}
+
+/* ---------- controles ---------- */
+function controles() {
+  const S = document.getElementById("seg-batch"); S.replaceChildren();
+  for (const t of TAMS) { const bt = el("button", { type: "button", "aria-pressed": String(t === tam), text: t });
+    bt.addEventListener("click", () => { tam = t; try { localStorage.setItem("exp058-batch", t); } catch (e) {} controles(); graficoDist(); tabelas(); }); S.append(bt); }
+  const sel = document.getElementById("sel-comp");
+  if (!sel.options.length) { for (const [a, b] of COMPS) sel.append(el("option", { value: `${a}|${b}`, text: `${ROT[a]} × ${ROT[b]}` }));
+    sel.value = comp; sel.addEventListener("change", () => { comp = sel.value; graficoDist(); }); }
+}
+try { const s = localStorage.getItem("exp058-batch"); if (s && TAMS.includes(s)) tam = s; } catch (e) {}
+function tudo() { status(); achados(); controles(); graficoMedias(); graficoDist(); tabelas(); tabelaFM(); metodo(); }
+tudo();
+let largura = innerWidth;
+new ResizeObserver(() => { if (Math.abs(innerWidth - largura) > 4) { largura = innerWidth; graficoMedias(); graficoDist(); } }).observe(document.body);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { graficoMedias(); graficoDist(); });
+new MutationObserver(() => { graficoMedias(); graficoDist(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
