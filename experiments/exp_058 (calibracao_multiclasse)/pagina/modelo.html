@@ -93,7 +93,7 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rul
   </section>
 
   <div class="controles" role="group" aria-label="Tamanho do batch">
-    <label id="l-batch">Tamanho do batch (gráfico dataset a dataset e tabelas)</label>
+    <label id="l-batch">Tamanho do batch (boxplots, gráfico dataset a dataset e tabelas)</label>
     <div class="seg" id="seg-batch" aria-labelledby="l-batch"></div>
   </div>
 
@@ -102,6 +102,17 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rul
     <p class="sub">Média do AE entre os datasets, para cada quantificador-base e forma de calibração. A linha liga o quantificador sem calibração à versão com isotônica e divisão pela soma.</p>
     <div class="legenda" id="leg-medias"></div>
     <div class="paineis" id="paineis-medias"></div>
+  </section>
+
+  <section aria-labelledby="t-box" id="sec-box">
+    <h2 id="t-box">Boxplots</h2>
+    <p class="sub">Cada caixa é a distribuição entre os datasets (cada dataset entra com a média das 30 repetições): mediana, quartis, bigodes até 1,5 vez a distância interquartil e pontos além disso. A projeção no simplex fica de fora por ser quase igual à divisão pela soma. Batch escolhido no seletor acima.</p>
+    <h3 style="margin-top:16px" id="t-box-ae">Erro de cada quantificador (escala log)</h3>
+    <div class="legenda" id="leg-box-ae"></div>
+    <div class="grafico" id="g-box-ae"></div>
+    <h3 style="margin-top:22px" id="t-box-var">Variação em relação ao sem calibração (abaixo de 0%, a calibração erra menos)</h3>
+    <div class="legenda" id="leg-box-var"></div>
+    <div class="grafico" id="g-box-var"></div>
   </section>
 
   <section aria-labelledby="t-dist" id="sec-dist">
@@ -276,6 +287,48 @@ function graficoDist() {
   G.append(s);
 }
 
+
+/* ---------- boxplots ---------- */
+function quartis(v) { const a = [...v].sort((x, y) => x - y), q = p => { const i = (a.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return a[lo] + (a[hi] - a[lo]) * (i - lo); };
+  const q1 = q(.25), q3 = q(.75), iqr = q3 - q1, lo = a.find(x => x >= q1 - 1.5 * iqr), hi = [...a].reverse().find(x => x <= q3 + 1.5 * iqr);
+  return { q1, med: q(.5), q3, lo, hi, fora: a.filter(x => x < lo || x > hi), n: a.length }; }
+function boxplot(id, series, valores, eixo, rotTick, ticksY, descr) {
+  const G = document.getElementById(id); G.replaceChildren();
+  const W = Math.max(320, G.clientWidth || 900), esq = 58, dir = 8, topo = 8, H = 300, base = H - 26;
+  const todos = DADOS.bases.flatMap(b => series.flatMap(se => valores(b, se.v))).map(eixo);
+  const ymin = Math.min(...todos), ymax = Math.max(...todos), pad = (ymax - ymin) * .04;
+  const y = v => topo + (base - topo) * (1 - (eixo(v) - ymin + pad) / (ymax - ymin + 2 * pad));
+  const passo = (W - esq - dir) / DADOS.bases.length, larg = Math.min(18, passo * .8 / series.length);
+  const s = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": descr });
+  for (const tk of ticksY) { const yy = y(tk); if (yy < topo - 1 || yy > base + 1) continue;
+    s.append(sv("line", { x1: esq, x2: W - dir, y1: yy, y2: yy, stroke: tk === rotTick.zero ? cor("--muted") : cor("--grid"), "stroke-width": tk === rotTick.zero ? 1.2 : 1 }));
+    const tx = sv("text", { x: esq - 6, y: yy + 4, "text-anchor": "end" }); tx.textContent = rotTick.f(tk); s.append(tx); }
+  DADOS.bases.forEach((b, i) => { const cx0 = esq + passo * (i + .5);
+    const rt = sv("text", { x: cx0, y: H - 8, "text-anchor": "middle", class: "rot" }); rt.textContent = b; s.append(rt);
+    series.forEach((se, j) => { const v = valores(b, se.v), Q = quartis(v), c = cor(se.cor);
+      const cx = cx0 + (j - (series.length - 1) / 2) * larg * 1.15;
+      s.append(sv("line", { x1: cx, x2: cx, y1: y(Q.lo), y2: y(Q.hi), stroke: c, "stroke-width": 1.2 }));
+      s.append(sv("rect", { x: cx - larg / 2, y: y(Q.q3), width: larg, height: Math.max(1, y(Q.q1) - y(Q.q3)), rx: 2, fill: c, opacity: .85 }));
+      s.append(sv("line", { x1: cx - larg / 2, x2: cx + larg / 2, y1: y(Q.med), y2: y(Q.med), stroke: cor("--fg"), "stroke-width": 2 }));
+      for (const f of Q.fora) s.append(sv("circle", { cx, cy: y(f), r: 2.2, fill: c, opacity: .7 }));
+      const alvo = sv("rect", { x: cx - larg / 2 - 2, y: topo, width: larg + 4, height: base - topo, fill: "transparent" });
+      const L = [`${b} · ${ROT[se.v]} (batch ${tam})`, `mediana ${rotTick.v(Q.med)}`, `quartis ${rotTick.v(Q.q1)} a ${rotTick.v(Q.q3)}`, `${Q.n} datasets; ${Q.fora.length} além dos bigodes`];
+      alvo.addEventListener("mouseenter", ev => mostrar(ev, L)); alvo.addEventListener("mousemove", ev => mostrar(ev, L)); alvo.addEventListener("mouseleave", esconder); s.append(alvo); }); });
+  G.append(s);
+}
+function graficoBox() {
+  const linhas = DADOS.por_dataset[tam], col = v => DADOS.variantes.indexOf(v) + 3;
+  const vals = (b, v) => linhas.filter(r => r[2] === b).map(r => r[col(v)]);
+  legendaSerie("leg-box-ae", SERIES.map(se => ({ rotulo: ROT[se.v], desenho: (x, y) => sv("rect", { x: x - 6, y: y - 6, width: 12, height: 12, rx: 2, fill: cor(se.cor) }) })));
+  boxplot("g-box-ae", SERIES, vals, Math.log10, { f: v => v.toLocaleString("pt-BR"), v: fmtAE, zero: null },
+    [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5], `Boxplot do AE por quantificador, batches de ${tam}`);
+  const S3 = SERIES.slice(1);
+  legendaSerie("leg-box-var", S3.map(se => ({ rotulo: ROT[se.v], desenho: (x, y) => sv("rect", { x: x - 6, y: y - 6, width: 12, height: 12, rx: 2, fill: cor(se.cor) }) })));
+  const razao = (b, v) => linhas.filter(r => r[2] === b).map(r => r[col(v)] / r[col("bruto")]);
+  boxplot("g-box-var", S3, razao, Math.log2, { f: r => r === 1 ? "0%" : fmtPct(r - 1).replace(",0", ""), v: r => fmtPct(r - 1), zero: 1 },
+    [0.125, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4], `Boxplot da variação em relação ao sem calibração, batches de ${tam}`);
+}
+
 /* ---------- tabelas ---------- */
 function pill(r) { if (!r.sig) return el("span", { class: "pill", text: "sem diferença significativa" });
   return r.delta < 0 ? el("span", { class: "pill ok", text: "▼ menor, significativo" }) : el("span", { class: "pill bad", text: "▲ maior, significativo" }); }
@@ -330,16 +383,16 @@ function metodo() {
 function controles() {
   const S = document.getElementById("seg-batch"); S.replaceChildren();
   for (const t of TAMS) { const bt = el("button", { type: "button", "aria-pressed": String(t === tam), text: t });
-    bt.addEventListener("click", () => { tam = t; try { localStorage.setItem("exp058-batch", t); } catch (e) {} controles(); graficoDist(); tabelas(); }); S.append(bt); }
+    bt.addEventListener("click", () => { tam = t; try { localStorage.setItem("exp058-batch", t); } catch (e) {} controles(); graficoBox(); graficoDist(); tabelas(); }); S.append(bt); }
   const sel = document.getElementById("sel-comp");
   if (!sel.options.length) { for (const [a, b] of COMPS) sel.append(el("option", { value: `${a}|${b}`, text: `${ROT[a]} × ${ROT[b]}` }));
     sel.value = comp; sel.addEventListener("change", () => { comp = sel.value; graficoDist(); }); }
 }
 try { const s = localStorage.getItem("exp058-batch"); if (s && TAMS.includes(s)) tam = s; } catch (e) {}
-function tudo() { status(); achados(); controles(); graficoMedias(); graficoDist(); tabelas(); tabelaFM(); metodo(); }
+function tudo() { status(); achados(); controles(); graficoMedias(); graficoBox(); graficoDist(); tabelas(); tabelaFM(); metodo(); }
 tudo();
 let largura = innerWidth;
-new ResizeObserver(() => { if (Math.abs(innerWidth - largura) > 4) { largura = innerWidth; graficoMedias(); graficoDist(); } }).observe(document.body);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { graficoMedias(); graficoDist(); });
-new MutationObserver(() => { graficoMedias(); graficoDist(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+new ResizeObserver(() => { if (Math.abs(innerWidth - largura) > 4) { largura = innerWidth; graficoMedias(); graficoBox(); graficoDist(); } }).observe(document.body);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { graficoMedias(); graficoBox(); graficoDist(); });
+new MutationObserver(() => { graficoMedias(); graficoBox(); graficoDist(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 </script>

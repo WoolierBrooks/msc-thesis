@@ -191,3 +191,19 @@ python analisar.py`.
   exp_058 é a do código R do Firat, fiel à definição de Friedman.
 - Um artefato vazio do tipo "Data" (https://claude.ai/artifact/9Cyz2kprWddjizven2mqNR) foi criado e
   abandonado em favor da página gerada por script; apagar se o aluno quiser.
+
+## exp_058 completo (05/12/2026)
+
+- Isolet rodado de novo (30 tarefas em 1 h, sem falhas): 40 datasets × 30 repetições completos.
+- Pareamento com a quali nas 1200 tarefas (`resultados/conferencia.txt`): CC, PCC e EMQ iguais até
+  3e-8; KDEyML com diferença por batch de mediana 2e-5, e o AE médio daqui nunca acima do da quali
+  (o SLSQP do mlquantify às vezes para longe do ótimo); vetores de validação iguais a algum de
+  teste: no máximo 1,2% (3 classes, acaso).
+- Com os 40 datasets (`resultados/relatorio.md`): batch 100, a isotônica + soma reduz o AE dos 10
+  quantificadores, todos com significância; batch 500, reduz a média dos 10, mas com significância
+  só em CC, PCC, EMQ e HDy (o KDEyML deixou de ser significativo com o isolet). A combinada do
+  Firat erra mais que a isolada: 10 de 10 com significância no batch 100 e 9 de 10 no batch 500
+  (PCC sem diferença significativa). Projeção × soma: diferenças de −2,0% a +1,2%; no batch 500 a
+  projeção erra um pouco mais, com significância, em 6 de 10.
+- Boxplots: `gerar_boxplots.py` gera `figuras/boxplot_ae_b{100,500}` e
+  `figuras/boxplot_variacao_b{100,500}` (PDF e PNG); os mesmos boxplots estão na página.
