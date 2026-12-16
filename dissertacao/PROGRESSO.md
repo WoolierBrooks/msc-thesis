@@ -207,3 +207,23 @@ python analisar.py`.
   projeção erra um pouco mais, com significância, em 6 de 10.
 - Boxplots: `gerar_boxplots.py` gera `figuras/boxplot_ae_b{100,500}` e
   `figuras/boxplot_variacao_b{100,500}` (PDF e PNG); os mesmos boxplots estão na página.
+
+## exp_059: isotônica com perda L1 (16/12/2026)
+
+Pedido do orientador, repassado pelo aluno: "teste a isotônica com perda L1". Lido como a
+regressão isotônica ajustada com erro absoluto (mediana por trecho) no lugar do quadrático (média
+por trecho). `experiments/exp_059 (isotonica_l1)/` lê as estimativas gravadas pelo exp_058 (sem
+alterá-las) e recalcula só a calibração: 1200 tarefas em 6,8 min com 32 processos (máquina livre).
+Detalhes e conferência no README da pasta.
+
+- L1 × L2 com divisão pela soma: sem diferença significativa em nenhum dos 10 quantificadores, nos
+  dois tamanhos de batch (variação do AE médio de −0,5% a +0,6%).
+- Com a normalização combinada (Firat), a L1 é um pouco pior que a L2 (+0,2% a +4,5%), e a
+  combinada continua pior que a isolada.
+- Achado da conferência: arredondar as estimativas para float32 muda a normalização combinada do
+  Firat em até 0,028 no AE médio de um dataset; a isotônica + soma muda no máximo 1,5e-5. A solução
+  do Firat sobre as predições é sensível a perturbações mínimas.
+- Figura para o orientador: `figuras/l1_vs_l2.{pdf,png}`.
+- Pendente com o aluno: se a leitura do pedido está certa. A outra leitura possível ("o Firat com
+  perda L1", como no MM) não foi rodada; daria para fazer do mesmo jeito, sem refazer
+  classificadores.
