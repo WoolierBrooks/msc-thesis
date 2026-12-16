@@ -93,7 +93,7 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rul
   </section>
 
   <div class="controles" role="group" aria-label="Tamanho do batch">
-    <label id="l-batch">Tamanho do batch (boxplots, gráfico dataset a dataset e tabelas)</label>
+    <label id="l-batch">Tamanho do batch (boxplots, gráfico dataset a dataset, tabelas e seção da isotônica L1)</label>
     <div class="seg" id="seg-batch" aria-labelledby="l-batch"></div>
   </div>
 
@@ -132,6 +132,15 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rul
     <div class="bloco" id="testes" style="margin-top:16px"></div>
   </section>
 
+  <section aria-labelledby="t-l1" id="sec-l1">
+    <h2 id="t-l1">Isotônica com perda L1 (exp_059)</h2>
+    <p class="sub">A isotônica usada acima ajusta cada trecho da correção pela média dos pontos (perda L2, erro quadrático). Com perda L1 (erro absoluto), cada trecho recebe a mediana. O exp_059 recalculou a calibração com a L1 sobre as mesmas estimativas gravadas no exp_058, sem refazer os classificadores, e comparou as duas nos mesmos batches. Batch escolhido no seletor acima.</p>
+    <h3 style="margin-top:16px">Variação do erro da L1 em relação à L2 (abaixo de 0%, a L1 erra menos)</h3>
+    <div class="legenda" id="leg-box-l1"></div>
+    <div class="grafico" id="g-box-l1"></div>
+    <div class="bloco" id="tab-l1" style="margin-top:16px"></div>
+  </section>
+
   <section aria-labelledby="t-fm" id="sec-fm">
     <h2 id="t-fm">FM: de quem é e qual implementação</h2>
     <p>O FM é o método de <b>Friedman</b> (2014), não do Firat. O Firat o reescreveu no seu arcabouço (Tabela 1 do artigo), com o indicador 1[escore da classe ≥ prevalência de treino da classe] e mínimos quadrados no simplex. Os resultados acima usam essa implementação, a do código R do autor, que segue a definição de Friedman.</p>
@@ -151,10 +160,13 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rul
 <script>
 const DADOS = /*DADOS*/null;
 const ROT = { bruto: "sem calibração", iso_soma: "isotônica + soma", iso_proj: "isotônica + projeção",
-  firat: "Firat (combinada)", iso_firat: "isotônica + Firat" };
+  firat: "Firat (combinada)", iso_firat: "isotônica + Firat",
+  iso_l1_soma: "isotônica L1 + soma", iso_l1_firat: "isotônica L1 + Firat" };
 const ROT_LONGO = { bruto: "sem calibração", iso_soma: "isotônica + divisão pela soma (normalização isolada)",
   iso_proj: "isotônica + projeção no simplex", firat: "Firat sobre as predições (normalização combinada)",
-  iso_firat: "isotônica + Firat (as duas ideias)" };
+  iso_firat: "isotônica + Firat (as duas ideias)",
+  iso_l1_soma: "isotônica L1 (mediana por trecho) + divisão pela soma",
+  iso_l1_firat: "isotônica L1 + Firat" };
 const SERIES = [
   { v: "bruto", cor: "--s-base", forma: "anel" },
   { v: "iso_soma", cor: "--s1", forma: "circulo" },
@@ -226,6 +238,8 @@ function achados() {
       const x = DADOS.medias[t][b][v]; if (!best || x < best.x) best = { b, v, x }; }
     return `batch ${t}: ${best.b} + ${ROT[best.v]} (${fmtAE(best.x)})`; });
   partes.push(["Menor erro médio", `A combinação com menor AE médio entre os datasets é ${melhor.join("; ")}.`]);
+  if (DADOS.l1) { const r = TAMS.flatMap(t => DADOS.l1.testes[t]["iso_l1_soma|iso_soma"]), ds = r.map(x => x.delta);
+    partes.push(["Isotônica L1 × L2", `Com divisão pela soma, ajustar a isotônica pela mediana (perda L1) em vez da média (perda L2) dá o mesmo erro: variação de ${fmtPct(Math.min(...ds))} a ${fmtPct(Math.max(...ds))}, com diferença significativa em ${r.filter(x => x.sig).length} de ${r.length} comparações (exp_059).`]); }
   for (const [k, t] of partes) A.append(el("div", { class: "achado" }, [el("span", { class: "k", text: k }), el("p", { text: t })]));
 }
 
@@ -332,8 +346,8 @@ function graficoBox() {
 /* ---------- tabelas ---------- */
 function pill(r) { if (!r.sig) return el("span", { class: "pill", text: "sem diferença significativa" });
   return r.delta < 0 ? el("span", { class: "pill ok", text: "▼ menor, significativo" }) : el("span", { class: "pill bad", text: "▲ maior, significativo" }); }
-function tabelaComp(a, b) {
-  const rows = DADOS.testes[tam][`${a}|${b}`];
+function tabelaComp(a, b, fonte) {
+  const rows = (fonte || DADOS.testes)[tam][`${a}|${b}`];
   const t = el("table"), cab = el("tr");
   for (const h of ["Quantificador", `AE ${ROT[a]}`, `AE ${ROT[b]}`, "Variação", "Ganha/perde", "p (Holm)", "Conclusão"]) cab.append(el("th", { scope: "col", text: h }));
   t.append(el("thead", {}, [cab])); const tb = el("tbody");
@@ -342,6 +356,25 @@ function tabelaComp(a, b) {
       el("td", { class: "num", text: fmtPct(r.delta) }), el("td", { class: "num", text: `${r.ganha}/${r.perde}` }),
       el("td", { class: "num", text: fmtP(r.p) }), el("td", {}, [pill(r)])); tb.append(tr); }
   t.append(tb); return el("div", { class: "tabela" }, [t]);
+}
+/* ---------- isotônica L1 (exp_059) ---------- */
+function secaoL1() {
+  const S = document.getElementById("sec-l1");
+  if (!DADOS.l1) { S.hidden = true; return; }
+  const L = DADOS.l1, linhas = L.por_dataset[tam], col = v => L.variantes.indexOf(v) + 2;
+  const ref = { iso_l1_soma: "iso_soma", iso_l1_firat: "iso_firat" };
+  const S2 = [{ v: "iso_l1_soma", cor: "--s1", rot: "com divisão pela soma (normalização isolada)" },
+    { v: "iso_l1_firat", cor: "--s2", rot: "com a normalização combinada (Firat)" }];
+  legendaSerie("leg-box-l1", S2.map(se => ({ rotulo: se.rot, desenho: (x, y) => sv("rect", { x: x - 6, y: y - 6, width: 12, height: 12, rx: 2, fill: cor(se.cor) }) })));
+  const razao = (b, v) => linhas.filter(r => r[1] === b).map(r => r[col(v)] / r[col(ref[v])]);
+  boxplot("g-box-l1", S2, razao, Math.log2, { f: r => r === 1 ? "0%" : fmtPct(r - 1).replace(",0", ""), v: r => fmtPct(r - 1), zero: 1 },
+    [0.8, 0.9, 0.95, 1, 1.05, 1.1, 1.25], `Variação do erro da isotônica L1 em relação à L2, batches de ${tam}`);
+  const T = document.getElementById("tab-l1"); T.replaceChildren();
+  T.append(el("div", {}, [el("h3", { text: `Isotônica L1 contra L2, com divisão pela soma (batches de ${tam})` }), tabelaComp("iso_l1_soma", "iso_soma", L.testes)]));
+  const det = el("details", {}, [el("summary", { text: "Com a normalização combinada (Firat), e a L1 contra o sem calibração" })]);
+  det.append(el("p", { class: "sub", text: `${ROT_LONGO.iso_l1_firat} × ${ROT_LONGO.iso_firat}`, style: "margin-top:14px" }), tabelaComp("iso_l1_firat", "iso_firat", L.testes),
+    el("p", { class: "sub", text: `${ROT_LONGO.iso_l1_soma} × sem calibração`, style: "margin-top:14px" }), tabelaComp("iso_l1_soma", "bruto", L.testes));
+  T.append(det);
 }
 function tabelas() {
   const T = document.getElementById("testes"); T.replaceChildren();
@@ -373,26 +406,27 @@ function metodo() {
     ...DADOS.variantes.map(v => [ROT[v], ROT_LONGO[v] + "."]),
     ["Batches de teste", `1000 por repetição, sorteados pelo protocolo UPP. Os de 500 são os mesmos da qualificação (comparação pareada); os de 100 são os do artigo do QCal.`],
     ["Medida", "AE de cada batch (média do erro absoluto entre as classes), média nos 1000 batches de cada repetição, média das repetições: um valor por dataset. Gráficos mostram a média entre os datasets."],
-    ["Testes", "Wilcoxon pareado bilateral por dataset, α = 0,05, correção de Holm entre os 10 quantificadores de cada comparação."]];
+    ["Testes", "Wilcoxon pareado bilateral por dataset, α = 0,05, correção de Holm entre os 10 quantificadores de cada comparação."],
+    ["Isotônica L1 (exp_059)", "Mesma calibração com a isotônica ajustada pela mediana de cada trecho (erro absoluto) em vez da média (erro quadrático), sobre as estimativas gravadas no exp_058; mesmos batches e mesmos testes."]];
   document.getElementById("metodo").replaceChildren(...itens.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })]));
   const dt = new Date(DADOS.gerado);
-  document.getElementById("rodape").textContent = `Gerado por gerar_pagina.py a partir de resultados/medias.csv em ${dt.toLocaleString("pt-BR")}. Código: experiments/exp_058 (calibracao_multiclasse), branch quali.`;
+  document.getElementById("rodape").textContent = `Gerado por gerar_pagina.py a partir de resultados/medias.csv do exp_058 e do exp_059 em ${dt.toLocaleString("pt-BR")}. Código: experiments/exp_058 (calibracao_multiclasse) e experiments/exp_059 (isotonica_l1), branch quali.`;
 }
 
 /* ---------- controles ---------- */
 function controles() {
   const S = document.getElementById("seg-batch"); S.replaceChildren();
   for (const t of TAMS) { const bt = el("button", { type: "button", "aria-pressed": String(t === tam), text: t });
-    bt.addEventListener("click", () => { tam = t; try { localStorage.setItem("exp058-batch", t); } catch (e) {} controles(); graficoBox(); graficoDist(); tabelas(); }); S.append(bt); }
+    bt.addEventListener("click", () => { tam = t; try { localStorage.setItem("exp058-batch", t); } catch (e) {} controles(); graficoBox(); graficoDist(); tabelas(); secaoL1(); }); S.append(bt); }
   const sel = document.getElementById("sel-comp");
   if (!sel.options.length) { for (const [a, b] of COMPS) sel.append(el("option", { value: `${a}|${b}`, text: `${ROT[a]} × ${ROT[b]}` }));
     sel.value = comp; sel.addEventListener("change", () => { comp = sel.value; graficoDist(); }); }
 }
 try { const s = localStorage.getItem("exp058-batch"); if (s && TAMS.includes(s)) tam = s; } catch (e) {}
-function tudo() { status(); achados(); controles(); graficoMedias(); graficoBox(); graficoDist(); tabelas(); tabelaFM(); metodo(); }
+function tudo() { status(); achados(); controles(); graficoMedias(); graficoBox(); graficoDist(); tabelas(); secaoL1(); tabelaFM(); metodo(); }
 tudo();
 let largura = innerWidth;
-new ResizeObserver(() => { if (Math.abs(innerWidth - largura) > 4) { largura = innerWidth; graficoMedias(); graficoBox(); graficoDist(); } }).observe(document.body);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { graficoMedias(); graficoBox(); graficoDist(); });
-new MutationObserver(() => { graficoMedias(); graficoBox(); graficoDist(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+new ResizeObserver(() => { if (Math.abs(innerWidth - largura) > 4) { largura = innerWidth; graficoMedias(); graficoBox(); graficoDist(); secaoL1(); } }).observe(document.body);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { graficoMedias(); graficoBox(); graficoDist(); secaoL1(); });
+new MutationObserver(() => { graficoMedias(); graficoBox(); graficoDist(); secaoL1(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 </script>

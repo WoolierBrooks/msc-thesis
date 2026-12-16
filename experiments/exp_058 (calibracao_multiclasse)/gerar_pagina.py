@@ -1,6 +1,7 @@
 """Gera a página de resultados do exp_058 (pagina/calibracao_multiclasse.html).
 
-Lê resultados/medias.csv (+ resultados_kdey/medias.csv) e conferencia_fm.md, calcula médias e
+Lê resultados/medias.csv (+ resultados_kdey/medias.csv), conferencia_fm.md e, quando existe, os
+resultados do exp_059 (isotônica L1), calcula médias e
 testes com as funções de analisar.py e injeta os números em pagina/modelo.html. Nada é digitado à
 mão: para atualizar a página, rode de novo `python gerar_pagina.py`.
 """
@@ -10,6 +11,7 @@ import os
 import re
 
 import numpy as np
+import pandas as pd
 
 import analisar as A
 
@@ -49,6 +51,16 @@ def tabela_fm():
     return out
 
 
+V_L1 = ["bruto", "iso_soma", "iso_l1_soma", "iso_firat", "iso_l1_firat"]
+COMP_L1 = [("iso_l1_soma", "iso_soma"), ("iso_l1_firat", "iso_firat"), ("iso_l1_soma", "bruto")]
+
+
+def linhas_teste(T):
+    return [dict(base=r.base, a=float(r.ae_a), b=float(r.ae_b), delta=float(r.delta),
+                 ganha=int(r.ganha), perde=int(r.perde), n=int(r.n), p=float(r.p_holm),
+                 sig=bool(r.p_holm < A.ALFA)) for r in T.itertuples()]
+
+
 def main():
     d = A.carregar(os.path.join(HERE, "resultados"))
     todos = esperados()
@@ -66,16 +78,23 @@ def main():
         t = str(int(tam))
         out["medias"][t] = {b: {v: float(W.xs(b, level="base")[v].mean()) for v in VARIANTES}
                             for b in A.BASES}
-        out["testes"][t] = {}
-        for a, b in COMPARACOES:
-            T = A.testes(W, a, b)
-            out["testes"][t][f"{a}|{b}"] = [
-                dict(base=r.base, a=float(r.ae_a), b=float(r.ae_b), delta=float(r.delta),
-                     ganha=int(r.ganha), perde=int(r.perde), n=int(r.n), p=float(r.p_holm),
-                     sig=bool(r.p_holm < A.ALFA)) for r in T.itertuples()]
+        out["testes"][t] = {f"{a}|{b}": linhas_teste(A.testes(W, a, b)) for a, b in COMPARACOES}
         out["por_dataset"][t] = [[nome_curto(ds), int(C[ds]), base] +
                                  [round(float(W.loc[(ds, base), v]), 6) for v in VARIANTES]
                                  for ds, base in W.index]
+    # exp_059 (isotônica L1), quando os resultados existem
+    arq_l1 = os.path.join(os.path.dirname(HERE), "exp_059 (isotonica_l1)", "resultados", "medias.csv")
+    if os.path.exists(arq_l1):
+        d1 = pd.read_csv(arq_l1)
+        out["l1"] = dict(variantes=V_L1, n_datasets=int(d1["dataset"].nunique()), testes={},
+                         por_dataset={})
+        for tam, g in d1.groupby("batch"):
+            W = A.por_dataset(g)
+            t = str(int(tam))
+            out["l1"]["testes"][t] = {f"{a}|{b}": linhas_teste(A.testes(W, a, b)) for a, b in COMP_L1}
+            out["l1"]["por_dataset"][t] = [[nome_curto(ds), base] +
+                                           [round(float(W.loc[(ds, base), v]), 6) for v in V_L1]
+                                           for ds, base in W.index]
     modelo = open(os.path.join(HERE, "pagina", "modelo.html"), encoding="utf-8").read()
     html = modelo.replace("/*DADOS*/null", json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     with open(os.path.join(HERE, "pagina", "calibracao_multiclasse.html"), "w", encoding="utf-8") as f:
