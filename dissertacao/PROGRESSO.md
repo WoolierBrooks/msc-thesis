@@ -227,3 +227,21 @@ Detalhes e conferência no README da pasta.
 - Pendente com o aluno: se a leitura do pedido está certa. A outra leitura possível ("o Firat com
   perda L1", como no MM) não foi rodada; daria para fazer do mesmo jeito, sem refazer
   classificadores.
+
+## exp_060: calibração por regressão linear direta, A·p̂ + b (17/12/2026)
+
+Pedido do orientador: em vez do Firat ao pé da letra (p̂ ≈ X·p, invertido), aprender
+p_real ≈ A·p̂ + b nos pares de validação, sem restrição do simplex, renormalizando no final.
+`experiments/exp_060 (calibracao_linear)/` (ver README): mesmas estimativas gravadas do exp_058,
+1200 tarefas em 8,3 min com 10 processos (máquina dividida com outros dois usuários).
+
+- A·p̂ + b reduz o erro dos 10 quantificadores (significativo em 10/10 com batch 100 e 5/10 com
+  batch 500) e é muito melhor que o Firat ao pé da letra (−22% a −37%, significativo em 20/20).
+- Contra a isotônica + soma: empate em 16 de 20 comparações; melhor no PCC, pior no HDy com batch 500.
+- Ligar as classes (A cheia contra uma reta por classe) só ajuda o PCC.
+- Detalhe numérico: [p̂, 1] é degenerada (as estimativas somam 1); a primeira rodada, com o corte
+  padrão do lstsq, gerou coeficientes de até 1e9 em 95 tarefas por causa do arredondamento float32;
+  a rodada final usa pseudo-inversa com corte relativo de 1e-6 (primeira rodada guardada à parte).
+- Resposta ao orientador sobre o MRQ (conferida no código do exp_056): os batches de treinamento do
+  regressor são sorteados do treino inteiro, com escores out-of-fold de 5 partes; não há batches por
+  fold nem empilhamento de meta-tabelas; o EM da metacaracterística usa o prior do treino inteiro.
