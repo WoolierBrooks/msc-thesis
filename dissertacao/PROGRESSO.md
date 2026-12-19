@@ -265,7 +265,7 @@ p_real ≈ A·p̂ + b nos pares de validação, sem restrição do simplex, reno
   dos ranks (0,19 nos diagramas CD da mesma pasta; 0,6 no clustering e 1,6 nos demais, e 0,90, nos
   boxplots de MAE), sem justificativa. Conferido: só com esse fator as 22 medianas batem. Sem o
   fator, nenhum método de clustering erra menos que o CC em nenhum dos 16 datasets; o melhor deles
-  (AffinityPropagation) tem rank mediano 11. Corrigido em `ranks_sem_fator.md` e
-  `figuras/rank_boxplot_sem_fator.{pdf,png}` (script `ranks_sem_fator.py`); o notebook ficou como
+  (AffinityPropagation) tem rank mediano 11. Corrigido em `relatorio_ranks.md` e
+  `figuras/boxplot_ranks.{pdf,png}` (script `gerar_ranks.py`); o notebook ficou como
   estava. Varridos os notebooks e scripts de experiments/: só o do exp_042 escala erro por
   constante. As figuras de boxplots_por_classe não devem ser usadas.
