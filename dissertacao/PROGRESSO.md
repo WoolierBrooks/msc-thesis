@@ -245,3 +245,18 @@ p_real ≈ A·p̂ + b nos pares de validação, sem restrição do simplex, reno
 - Resposta ao orientador sobre o MRQ (conferida no código do exp_056): os batches de treinamento do
   regressor são sorteados do treino inteiro, com escores out-of-fold de 5 partes; não há batches por
   fold nem empilhamento de meta-tabelas; o EM da metacaracterística usa o prior do treino inteiro.
+
+## Perguntas do orientador sobre experimentos antigos (18–19/12/2026)
+
+- LLP (exp_046): resumo dos quantificadores sobre o EPRM, com o DyS, em
+  `experiments/exp_046 (llp)/resumo_eprm_quantificadores.md` (gerado por script). Ressalva: o
+  oráculo usa LR com class_weight="balanced", que prejudica o EMQ e o PCC dele.
+- exp_042 (clusters), conferido no código: cada instância de teste vai para um cluster pelo predict
+  nativo (centro, exemplar ou componente mais provável) ou, sem predict, pelo centroide mais
+  próximo (média dos pontos de treino); nunca pela borda. O clustering roda direto nos atributos
+  padronizados, sem rótulo. O AffinityPropagation não teve tratamento especial; refeito o ajuste com
+  as mesmas sementes (`diagnostico_affinity.md`), ele acha de 48 a 259 clusters (k = nº de classes
+  nos outros), acerta mais que o KMeans nos 16 datasets e não convergiu em 3 (ainda assim devolveu
+  clusters). O exp_042 ficou incompleto: 16 de 24 datasets, 1 repetição, FM do mlquantify com bug.
+- Possível pedido futuro: atribuição pela borda (ponto de treino mais próximo) para os algoritmos de
+  densidade e o Spectral; não rodado.
