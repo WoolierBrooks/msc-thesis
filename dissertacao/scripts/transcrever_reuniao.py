@@ -4,8 +4,10 @@ Mesmo procedimento das reuniões da quali (quali/reuniao_2026-11-1x), com o voca
 atual no prompt inicial.
 
 Uso (o ambiente conda "voz" tem faster-whisper, mas falha por falta da libcublas.so.12; o venv
-montado na quali traz as bibliotecas CUDA 12, que precisam ir para o LD_LIBRARY_PATH):
-    V=~/.claude/jobs/b5a15289/tmp/venv_whisper; N=$V/lib/python3.13/site-packages/nvidia
+~/.venvs/whisper traz as bibliotecas CUDA 12, que precisam ir para o LD_LIBRARY_PATH; para
+recriá-lo: python -m venv ~/.venvs/whisper && ~/.venvs/whisper/bin/pip install faster-whisper
+nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*" nvidia-cuda-nvrtc-cu12):
+    V=~/.venvs/whisper; N=$V/lib/python3.13/site-packages/nvidia
     LD_LIBRARY_PATH=$N/cublas/lib:$N/cudnn/lib:$N/cuda_nvrtc/lib $V/bin/python \
         transcrever_reuniao.py <audio> <pasta_saida>
 O modelo large-v3 já está no cache do Hugging Face; 39 min de áudio levam cerca de 8 min na GPU.

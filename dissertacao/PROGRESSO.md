@@ -16,7 +16,11 @@ Histórico da qualificação: [../quali/PROGRESSO.md](../quali/PROGRESSO.md).
 | D5 Multiclasse | aguarda D1–D4 | |
 | C1 Reunião de 30/11: transcrição e resumo | concluída | 02/12/2026 |
 | C2 exp_058: calibração multiclasse (QCal + Firat), código e piloto | concluída | 02/12/2026 |
-| C3 exp_058: rodada completa (40 datasets × 30 repetições, batches de 500 e 100) | 39 datasets prontos; isolet rodando de novo (04/12) | 04/12/2026 |
+| C3 exp_058: rodada completa (40 datasets × 30 repetições, batches de 500 e 100) | concluída | 05/12/2026 |
+| C4 exp_059: isotônica com perda L1 | concluída | 16/12/2026 |
+| C5 exp_060: calibração linear direta, A·p̂ + b | concluída | 17/12/2026 |
+| C6 Reunião de 16/12: transcrição, resumo e notas | concluída | 20/12/2026 |
+| C7 exp_061: isotônica depois da correção conjunta; linear com restrição do simplex | concluída | 20/12/2026 |
 
 D1, D3 e D4 (metacaracterísticas) ficam suspensas desde a reunião de 30/11/2026 (confirmado pelo
 aluno em 02/12/2026); a prioridade passou a ser a linha C.
@@ -269,3 +273,29 @@ p_real ≈ A·p̂ + b nos pares de validação, sem restrição do simplex, reno
   `figuras/boxplot_ranks.{pdf,png}` (script `gerar_ranks.py`); o notebook ficou como
   estava. Varridos os notebooks e scripts de experiments/: só o do exp_042 escala erro por
   constante. As figuras de boxplots_por_classe não devem ser usadas.
+
+## Reunião de 16/12/2026 e exp_061 (20/12/2026)
+
+Áudio baixado do Drive (12-16-2026 16.53.m4a, 43 min) e transcrito com o Whisper large-v3
+(`dissertacao/reuniao_2026-12-16/`: transcricao.md, passe1 e passe2; resumo e notas em resumo.md).
+O venv do Whisper foi recriado em `~/.venvs/whisper` (o antigo, numa pasta temporária, sumiu).
+
+- Pedido experimental da reunião: "coloca a isotônica depois do Firat", para corrigir o resíduo.
+  Perdas: L2 para a matriz, L1 para a isotônica. A mensagem de 17/12 (já atendida no exp_060)
+  veio depois de o orientador revisar o código.
+- exp_061 (`experiments/exp_061 (calibracao_dois_estagios)/`, ver README): isotônica L1 depois do
+  Firat e depois da linear direta, e a linear direta com restrição do simplex (M·p̂ com colunas no
+  simplex; proposta do assistente para o "inicialmente" da mensagem). Mesmas estimativas do
+  exp_058; 1200 tarefas em 25,7 min com 32 processos; referências idênticas às do exp_059/060.
+- Resultados: o Firat → isotônica erra 23% a 34% menos que o Firat sozinho, mas perde para a
+  isotônica + soma em 8 de 10 quantificadores (ganha no PCC). A isotônica depois da linear direta
+  não muda nada (empate em 19 de 20). A restrição do simplex piora muito o CC e o PCC (uma matriz
+  de transição só mistura; desfazer o encolhimento para o prior exige coeficientes negativos) e
+  ajuda pouco nos demais. Nenhuma correção que liga as classes supera a isotônica por classe de
+  forma geral; o ganho consistente é só no PCC.
+- Conferência da restrição do simplex: 1,5% dos ajustes pararam no limite de iterações (quase
+  todos no internet_usage). Refeitos com até 2 milhões de iterações, o AE de teste muda no máximo
+  7e-9 na média e 6e-7 num batch (`conferencia_convergencia.md`): sem efeito nos resultados.
+- Pendente com o aluno: (1) manter ou não a variante com restrição do simplex; (2) ICML (resumo
+  em 14/01 e artigo em 22/01, segundo a reunião; datas a conferir): ir ou não, e por qual caminho
+  (sequência de metacaracterísticas com modelo não agregativo, ou o "meta-EMQ").
