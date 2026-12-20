@@ -47,6 +47,7 @@ assistente para o "inicialmente" da mensagem, e o aluno decide se fica.
     python rodar.py --workers 32          # 25,7 min com 32 processos (20/12/2026)
     python conferir_convergencia.py --workers 32
     python analisar.py && python gerar_figura.py
+    python analisar_por_quantificador.py  # tabela por quantificador, com o bruto (pedido do orientador)
 
 ## Conferências
 
@@ -62,6 +63,10 @@ assistente para o "inicialmente" da mensagem, e o aluno decide se fica.
   no máximo 7,3e-9 na média e 5,9e-7 num batch: o limite de iterações não afeta os resultados.
 
 ## Resultados (`resultados/relatorio.md`, `figuras/dois_estagios.{pdf,png}`)
+
+Avaliação por quantificador, a pedido do orientador: `resultados/por_quantificador.md`. Para
+cada quantificador e variante, incluindo o bruto (raw): MAE médio e mediano entre os datasets e
+Wilcoxon contra o bruto e contra a isotônica L1 + soma.
 
 Testes de Wilcoxon pareados por dataset, com Holm entre os 10 quantificadores, α = 0,05.
 "Empate" quer dizer diferença não significativa. Os números estão em "Destaques por comparação",
