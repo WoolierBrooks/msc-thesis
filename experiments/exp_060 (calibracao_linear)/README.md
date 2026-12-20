@@ -46,7 +46,7 @@ melhora um pouco. O corte não foi escolhido pelo resultado do teste.
 
 - A·p̂ + b × sem calibração: menor nos 10 quantificadores; significativo em 10 de 10 com batch
   100 e em 5 de 10 com batch 500 (CC, PCC, EMQ, HDy, KDEyML).
-- A·p̂ + b × Firat ao pé da letra: menor em todos, de −22% a −37%, significativo em 20 de 20.
+- A·p̂ + b × Firat: menor em todos, de −22% a −37%, significativo em 20 de 20.
 - A·p̂ + b × isotônica + soma: sem diferença significativa em 16 de 20 comparações; melhor no PCC
   (−6,4% com batch 100 e −11,9% com batch 500, significativo); pior no HDy com batch 500 (+4,2%,
   significativo).

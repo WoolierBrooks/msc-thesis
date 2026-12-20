@@ -2,7 +2,7 @@
 
 Mesmo formato da figura-resumo do exp_058: para cada quantificador-base, a variação do AE de cada
 dataset (média das 30 repetições) em relação ao quantificador sem calibração, com a isotônica por
-classe + soma, a regressão linear direta (A·p̂ + b, renormalizada) e o Firat ao pé da letra
+classe + soma, a regressão linear direta (A·p̂ + b, renormalizada) e o Firat
 (p̂ ≈ X·p, invertido no simplex). ▼/▲ marcam diferença significativa contra o sem calibração
 (Wilcoxon pareado, Holm entre os 10 quantificadores, alfa = 0,05), no sentido de quem ganha na
 maioria dos datasets.
@@ -21,7 +21,7 @@ A = AL.A
 HERE = os.path.dirname(os.path.abspath(__file__))
 SERIES = [("iso_soma", "isotônica por classe + soma", "#257de0"),
           ("lin_conj", "linear direta A·p̂ + b (proposta)", "#00b894"),
-          ("firat", "Firat ao pé da letra (p̂ ≈ X·p, invertido)", "#f47230")]
+          ("firat", "Firat (p̂ ≈ X·p, invertido)", "#f47230")]
 MARCAS = [0.25, 0.5, 0.75, 1, 1.5, 2]
 plt.rcParams.update({"font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False})
 
@@ -59,7 +59,7 @@ def main():
         ax.grid(axis="y", color="#e9eef2", linewidth=.8)
     eixos[-1].set_xticks(range(len(bases)), bases)
     n = d["dataset"].nunique()
-    fig.suptitle("Regressão direta A·p̂ + b: tão boa quanto a isotônica, bem melhor que o Firat ao pé da letra",
+    fig.suptitle("Regressão direta A·p̂ + b: tão boa quanto a isotônica, bem melhor que o Firat",
                  x=.01, ha="left", fontsize=12.5, fontweight="bold")
     fig.text(.01, .94, "Variação do erro de cada dataset em relação ao quantificador sem calibração; abaixo de 0% "
              "(faixa azul), a calibração erra menos.\n"

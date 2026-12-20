@@ -20,7 +20,7 @@ _spec.loader.exec_module(A)
 COMPARACOES = [
     ("lin_conj", "bruto", "Linear direta (A·p̂ + b) contra o quantificador sem calibração"),
     ("lin_conj", "iso_soma", "Linear direta (A·p̂ + b) contra isotônica por classe + soma"),
-    ("lin_conj", "firat", "Linear direta (A·p̂ + b) contra o Firat ao pé da letra (p̂ ≈ X·p, invertido)"),
+    ("lin_conj", "firat", "Linear direta (A·p̂ + b) contra o Firat (p̂ ≈ X·p, invertido)"),
     ("lin_conj", "lin_classe", "A cheia contra A diagonal (uma reta por classe): efeito de ligar as classes"),
     ("iso_lin_conj", "iso_soma", "Isotônica e depois A·z + b, contra isotônica + soma"),
     ("iso_soma", "bruto", "Referência: isotônica + soma contra o sem calibração (recalculada aqui)"),

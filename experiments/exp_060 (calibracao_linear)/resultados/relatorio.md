@@ -34,7 +34,7 @@
 | HDy | 0.0367 | 0.0364 | +0.8% | 11/29 | 1.4e-01 | sem diferença significativa |
 | KDEyML | 0.0339 | 0.0343 | -1.3% | 26/14 | 1.0e+00 | sem diferença significativa |
 
-### Linear direta (A·p̂ + b) contra o Firat ao pé da letra (p̂ ≈ X·p, invertido) (lin_conj × firat)
+### Linear direta (A·p̂ + b) contra o Firat (p̂ ≈ X·p, invertido) (lin_conj × firat)
 
 | base | AE lin_conj | AE firat | variação | ganha/perde | p (Holm) | conclusão |
 |---|---|---|---|---|---|---|
@@ -126,7 +126,7 @@
 | HDy | 0.0308 | 0.0295 | +4.2% | 9/31 | 3.8e-03 | maior (significativo) |
 | KDEyML | 0.0285 | 0.0283 | +0.6% | 21/19 | 1.0e+00 | sem diferença significativa |
 
-### Linear direta (A·p̂ + b) contra o Firat ao pé da letra (p̂ ≈ X·p, invertido) (lin_conj × firat)
+### Linear direta (A·p̂ + b) contra o Firat (p̂ ≈ X·p, invertido) (lin_conj × firat)
 
 | base | AE lin_conj | AE firat | variação | ganha/perde | p (Holm) | conclusão |
 |---|---|---|---|---|---|---|
