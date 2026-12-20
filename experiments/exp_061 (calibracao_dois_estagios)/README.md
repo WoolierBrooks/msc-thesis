@@ -21,7 +21,7 @@ quantificadores-base, batches de 100 e de 500.
 | `bruto` | estimativa do quantificador | exp_058 |
 | `iso_soma` | isotônica L2 por classe + divisão pela soma | exp_058 |
 | `iso_l1_soma` | isotônica L1 por classe + divisão pela soma | exp_059 |
-| `firat` | Firat ao pé da letra: p̂ ≈ X·p, invertido no simplex | exp_058 |
+| `firat` | Firat: p̂ ≈ X·p, invertido no simplex | exp_058 |
 | `lin_conj` | p ≈ A·p̂ + b, cortado em [0, 1] e dividido pela soma | exp_060 |
 | `firat_iso` | `firat` e depois isotônica L1 por classe + soma (o pedido da reunião) | nova |
 | `lin_iso` | `lin_conj` e depois isotônica L1 por classe + soma | nova |
@@ -77,8 +77,8 @@ no relatório.
      significativo em 20 de 20).
    - Contra a isotônica + soma: perde em 8 de 10, com os dois tamanhos (+2,1% a +3,0% com batch
      100; +3,1% a +4,5% com batch 500). Ganha no PCC (−6,3% e −13,0%) e empata no CC.
-   - Leitura: a isotônica depois corrige a maior parte do que o Firat errava, mas a correção
-     conjunta ao pé da letra continua atrás da isotônica sozinha.
+   - Leitura: a isotônica depois corrige a maior parte do que o Firat errava, mas o Firat
+     continua atrás da isotônica sozinha.
 2. **Linear direta e depois isotônica.**
    - Contra a linear direta sozinha: empate em 19 de 20 comparações (só o PCC melhora, −0,9%, com
      batch 100). Depois da correção linear, a isotônica não acha resíduo a corrigir.

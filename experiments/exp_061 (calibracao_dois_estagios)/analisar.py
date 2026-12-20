@@ -21,7 +21,7 @@ A = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(A)
 
 NOMES = {"bruto": "sem calibração", "iso_soma": "isotônica L2 + soma", "iso_l1_soma": "isotônica L1 + soma",
-         "firat": "Firat ao pé da letra", "lin_conj": "linear direta A·p̂ + b",
+         "firat": "Firat", "lin_conj": "linear direta A·p̂ + b",
          "firat_iso": "Firat → isotônica", "lin_iso": "linear direta → isotônica",
          "lin_simplex": "linear direta com simplex", "lin_simplex_iso": "linear com simplex → isotônica"}
 NOVAS = ["firat_iso", "lin_iso", "lin_simplex", "lin_simplex_iso"]

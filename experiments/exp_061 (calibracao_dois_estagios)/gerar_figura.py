@@ -18,7 +18,7 @@ import analisar as AN
 A = AN.A
 HERE = os.path.dirname(os.path.abspath(__file__))
 SERIES = [("iso_l1_soma", "isotônica por classe + soma", "#257de0"),
-          ("firat", "Firat ao pé da letra", "#f47230"),
+          ("firat", "Firat", "#f47230"),
           ("firat_iso", "Firat → isotônica", "#b04a8c"),
           ("lin_iso", "linear direta A·p̂ + b → isotônica", "#00a383")]
 MARCAS = [0.25, 0.5, 0.75, 1, 1.5, 2]

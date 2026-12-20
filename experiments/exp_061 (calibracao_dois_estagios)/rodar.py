@@ -18,7 +18,7 @@ Variantes
     bruto            estimativa do quantificador                                  (exp_058)
     iso_soma         isotônica L2 por classe + divisão pela soma                  (exp_058)
     iso_l1_soma      isotônica L1 por classe + divisão pela soma                  (exp_059)
-    firat            Firat ao pé da letra: p̂ ≈ X·p, invertido no simplex          (exp_058)
+    firat            Firat: p̂ ≈ X·p, invertido no simplex                         (exp_058)
     lin_conj         p ≈ A·p̂ + b, cortado em [0, 1] e dividido pela soma          (exp_060)
   novas:
     firat_iso        firat e depois isotônica L1 por classe + soma (o pedido da reunião)
