@@ -21,6 +21,7 @@ Histórico da qualificação: [../quali/PROGRESSO.md](../quali/PROGRESSO.md).
 | C5 exp_060: calibração linear direta, A·p̂ + b | concluída | 17/12/2026 |
 | C6 Reunião de 16/12: transcrição, resumo e notas | concluída | 20/12/2026 |
 | C7 exp_061: isotônica depois da correção conjunta; linear com restrição do simplex | concluída | 20/12/2026 |
+| C8 exp_062: correção que liga as classes, regularizada e não linear (para o ICML) | rodando desde 20/12 23h23 | 20/12/2026 |
 
 D1, D3 e D4 (metacaracterísticas) ficam suspensas desde a reunião de 30/11/2026 (confirmado pelo
 aluno em 02/12/2026); a prioridade passou a ser a linha C.
@@ -299,3 +300,20 @@ O venv do Whisper foi recriado em `~/.venvs/whisper` (o antigo, numa pasta tempo
 - Pendente com o aluno: (1) manter ou não a variante com restrição do simplex; (2) ICML (resumo
   em 14/01 e artigo em 22/01, segundo a reunião; datas a conferir): ir ou não, e por qual caminho
   (sequência de metacaracterísticas com modelo não agregativo, ou o "meta-EMQ").
+
+## exp_062: a correção que liga as classes, regularizada e não linear (lançado em 20/12/2026, 23h23)
+
+Pedido do aluno: fazer funcionar a ideia do Firat (ligar as classes) para o ICML, partindo das
+reuniões de 30/11 e 16/12, da mensagem de 17/12 e dos exp_058 a 061.
+`experiments/exp_062 (calibracao_acoplada)/` (ver README):
+- Ligação regularizada fora da diagonal, com força escolhida por validação cruzada entre as
+  divisões de validação: linear e log-linear com softmax (estilo ODIR; a referência da calibração
+  de Dirichlet ainda não está no .bib).
+- Ligação não linear: regressão de núcleo nas estimativas e boosting por classe, crescente na
+  própria estimativa.
+- Cada família tem um controle sem ligação.
+- Extensão: ligar também os 10 quantificadores (empilhamento), contra a isotônica do
+  quantificador escolhido na validação.
+- 32 processos; relatório e figura atualizados a cada 30 min (acompanhar.sh).
+- Decisões que ficam com o aluno: quais variantes entram no artigo. Os hiperparâmetros (grades)
+  foram fixados antes de ver o teste.
