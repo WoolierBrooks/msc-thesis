@@ -81,7 +81,11 @@ máxima da rodada. Os testes unitários (`testes_unitarios.py`) cobrem:
 Arquivos: `resultados/relatorio.md` (seções 1 a 5), `resultados/por_quantificador.md`,
 `figuras/ligacao.png` (todas as variantes em relação ao sem calibração) e
 `figuras/melhor_vs_isotonica.png` (só a melhor, a linear com ligação penalizada, contra a
-isotônica; `gerar_figura_melhor.py` escolhe a melhor pelos resultados). A rodada fez 1200 tarefas em 452 min com 32 processos; o log-linear
+isotônica; `gerar_figura_melhor.py` escolhe a melhor pelos resultados).
+
+Vitórias, empates e derrotas com a resolução do batch (pedido do orientador, 21/12): empate
+quando a diferença de erro de um batch é menor que 1/(2n), decidido batch a batch; ver
+`resultados/vde.md` (`analisar_vde.py`). A rodada fez 1200 tarefas em 452 min com 32 processos; o log-linear
 consumiu 154 das 241 h de CPU. As referências bateram exatamente com o exp_059 e o exp_060.
 
 1. **Linear com ligação penalizada (`lin_odir`): a única que supera a isotônica por classe.**

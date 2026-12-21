@@ -329,3 +329,12 @@ reuniões de 30/11 e 16/12, da mensagem de 17/12 e dos exp_058 a 061.
     isotônica do quantificador escolhido na validação, significativo nos dois tamanhos.
 - Pendente com o aluno: decidir com o orientador se o artigo do ICML segue pela ligação
   penalizada (efeito consistente, mas pequeno fora do PCC e do CC) e/ou pelo empilhamento.
+- Vitórias, empates e derrotas com a resolução do batch (pedido do orientador, 21/12;
+  `resultados/vde.md` do exp_062). Empate quando a diferença de AE de um batch é menor que
+  1/(2n), decidido batch a batch, porque a resolução 1/n é do batch.
+  - Linear com ligação penalizada × isotônica: 15,6% de vitórias, 73,3% de empates e 11,1% de
+    derrotas com batch 100; 32,1%, 46,7% e 21,1% com batch 500. Vence mais do que perde nos 10
+    quantificadores; no MS, quase empata.
+  - Pelo MAE médio de cada dataset, com batch 100 quase tudo empata (no máximo 7 vitórias em 40,
+    no PCC, e nenhuma derrota).
+  - O orientador achou "estranha a ideia de penalidade": falta explicar a ele.
