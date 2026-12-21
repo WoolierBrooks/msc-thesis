@@ -21,7 +21,7 @@ Histórico da qualificação: [../quali/PROGRESSO.md](../quali/PROGRESSO.md).
 | C5 exp_060: calibração linear direta, A·p̂ + b | concluída | 17/12/2026 |
 | C6 Reunião de 16/12: transcrição, resumo e notas | concluída | 20/12/2026 |
 | C7 exp_061: isotônica depois da correção conjunta; linear com restrição do simplex | concluída | 20/12/2026 |
-| C8 exp_062: correção que liga as classes, regularizada e não linear (para o ICML) | rodando desde 20/12 23h23 | 20/12/2026 |
+| C8 exp_062: correção que liga as classes, regularizada e não linear (para o ICML) | concluída (7,5 h, 32 processos) | 21/12/2026 |
 
 D1, D3 e D4 (metacaracterísticas) ficam suspensas desde a reunião de 30/11/2026 (confirmado pelo
 aluno em 02/12/2026); a prioridade passou a ser a linha C.
@@ -317,3 +317,15 @@ reuniões de 30/11 e 16/12, da mensagem de 17/12 e dos exp_058 a 061.
 - 32 processos; relatório e figura atualizados a cada 30 min (acompanhar.sh).
 - Decisões que ficam com o aluno: quais variantes entram no artigo. Os hiperparâmetros (grades)
   foram fixados antes de ver o teste.
+- Resultados (21/12; README e resultados/relatorio.md do exp_062):
+  - A linear com ligação penalizada fora da diagonal (força por validação cruzada) é a primeira
+    variante que liga as classes e supera a isotônica por classe + soma. É melhor em 8 de 10
+    quantificadores nos dois tamanhos e nunca pior. Com Holm entre todas as 60 comparações das 6
+    variantes, continua melhor em 3 (batch 100) e 5 (batch 500).
+  - Ganho grande no PCC (−7,7% e −13,7%) e no CC (−2,5% e −4,7%); de 1% a 3% nos demais.
+  - Os modelos não lineares não ajudaram: o log-linear e o núcleo pioram, e o boosting só ganha
+    no CC e no PCC.
+  - O empilhamento dos 10 quantificadores (só a própria classe) dá o menor erro: −3% contra a
+    isotônica do quantificador escolhido na validação, significativo nos dois tamanhos.
+- Pendente com o aluno: decidir com o orientador se o artigo do ICML segue pela ligação
+  penalizada (efeito consistente, mas pequeno fora do PCC e do CC) e/ou pelo empilhamento.

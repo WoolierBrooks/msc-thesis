@@ -75,3 +75,35 @@ máxima da rodada. Os testes unitários (`testes_unitarios.py`) cobrem:
 - os limites da ligação penalizada;
 - a saída no simplex;
 - a monotonicidade do boosting.
+
+## Resultados (21/12/2026)
+
+Arquivos: `resultados/relatorio.md` (seções 1 a 5), `resultados/por_quantificador.md` e
+`figuras/ligacao.png`. A rodada fez 1200 tarefas em 452 min com 32 processos; o log-linear
+consumiu 154 das 241 h de CPU. As referências bateram exatamente com o exp_059 e o exp_060.
+
+1. **Linear com ligação penalizada (`lin_odir`): a única que supera a isotônica por classe.**
+   - Melhor em 8 de 10 quantificadores com os dois tamanhos (Holm entre os 10), nunca pior. As
+     diferenças significativas vão de −1,4% a −7,7% com batch 100 e de −0,7% a −13,7% com batch
+     500; os maiores ganhos são no PCC e no CC.
+   - Com o Holm entre as 60 comparações das 6 variantes que ligam as classes (seção 4b),
+     continua melhor em 3 com batch 100 (CC, PCC, FM) e em 5 com batch 500 (CC, PCC, EMQ, PACC,
+     FM). Nunca é pior.
+   - Contra o controle sem ligação (uma reta por classe), é melhor nos 10 quantificadores com
+     batch 100 e em 4 com batch 500.
+   - A validação cruzada escolheu ligação intermediária em 72% e 65% dos casos (batch 100 e 500),
+     nenhuma em 21% e 30%, e livre em 7% e 5%.
+2. **Isotônica e depois ligação penalizada:** melhor só no CC e no PCC; pior no MS com batch 500.
+3. **Modelos não lineares:**
+   - o log-linear com softmax é pior que a isotônica em 8 de 10;
+   - o núcleo nas estimativas é pior em 8 de 10, de +11% a +25%;
+   - o boosting com todas as classes é melhor no CC e no PCC e, com batch 500, pior em 4.
+4. **Empilhamento dos 10 quantificadores: o menor erro do experimento.**
+   - Só com a própria classe, erra 3,0% (batch 100) e 3,2% (batch 500) menos que a isotônica
+     do quantificador escolhido na validação, com diferença significativa nos dois tamanhos.
+   - Ligar também as classes no empilhamento não acrescenta: a diferença não é significativa.
+
+**Resposta.** Ligar as classes supera a isotônica por classe quando a ligação é regularizada, com
+a força escolhida na validação. Sem regularização (exp_060), ou com estes modelos não lineares,
+não supera. O ganho é grande no PCC e no CC e pequeno, de 1% a 3%, nos quantificadores já
+ajustados.

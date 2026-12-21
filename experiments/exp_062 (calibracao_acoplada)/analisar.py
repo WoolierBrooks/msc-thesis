@@ -181,6 +181,30 @@ def main():
     out += ["", "Log-linear com ligação (dir_odir): fração de cada penalidade escolhida (maior = menos ligação).", ""]
     for tam, g in H.groupby("batch"):
         out.append(f"- batch {tam}: " + ", ".join(f"{k:g}: {v:.0%}" for k, v in g["dir_odir"].value_counts(normalize=True).sort_index().items()))
+    out += ["", "## 4b. Robustez: Holm entre todas as variantes que ligam as classes", "",
+            f"Foram testadas {len(LIGAM)} variantes que ligam as classes. Aqui, o p de cada comparação "
+            "com a isotônica por classe + soma é ajustado por Holm entre todas as "
+            f"{len(LIGAM)} × 10 comparações de cada tamanho de batch (mais rigoroso que o Holm só entre "
+            "os 10 quantificadores das seções anteriores). Também: em quantos datasets a variante erra "
+            "menos/mais e a variação do MAE mediano.", ""]
+    for tam, g in dB.groupby("batch"):
+        W = A.por_dataset(g)
+        bruto = []
+        for v in LIGAM:
+            for base in A.BASES:
+                x = W.xs(base, level="base")[[v, "iso_l1_soma"]].dropna()
+                dd = x[v] - x["iso_l1_soma"]
+                p = wilcoxon(x[v], x["iso_l1_soma"]).pvalue if (dd != 0).any() else 1.0
+                bruto.append((v, base, p, int((dd < 0).sum()), int((dd > 0).sum()),
+                              x[v].median() / x["iso_l1_soma"].median() - 1))
+        ph = A.holm([r[2] for r in bruto])
+        out.append(f"- batch {tam}:")
+        for v in LIGAM:
+            sel = [(r, p) for r, p in zip(bruto, ph) if r[0] == v]
+            mel = [f"{r[1]} ({r[3]}/{r[4]}; mediana {f(r[5])})" for r, p in sel if p < A.ALFA and r[3] > r[4]]
+            pio = [f"{r[1]} ({r[3]}/{r[4]})" for r, p in sel if p < A.ALFA and r[3] < r[4]]
+            out.append(f"  - {NOMES[v]}: melhor em {len(mel)}" + (f" ({'; '.join(mel)})" if mel else "")
+                       + f"; pior em {len(pio)}" + (f" ({'; '.join(pio)})" if pio else ""))
     out += ["", "## 5. Ligando também os quantificadores (uma predição por tarefa)", "",
             "sel_val: a isotônica + soma do quantificador com menor erro na validação cruzada (escolha "
             "sem olhar o teste). Holm entre as 5 comparações de cada tabela.", ""]
